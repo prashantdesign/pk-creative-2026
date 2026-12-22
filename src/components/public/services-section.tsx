@@ -1,14 +1,14 @@
 import React from 'react';
 import Link from 'next/link';
 import type { SiteContent } from '@/types';
-import { SERVICES } from '@/lib/copy';
+import { OLD_HEADINGS, SERVICES } from '@/lib/copy';
 import SectionHeader from '@/components/public/section-header';
 
 export default function ServicesSection({ content }: { content: SiteContent | null }) {
   return (
     <section id="services" className="bg-secondary py-16 md:py-24">
       <div className="container mx-auto px-4 md:px-6">
-        <SectionHeader title={content?.servicesSectionTitle || 'What I do'} />
+        <SectionHeader title={OLD_HEADINGS[content?.servicesSectionTitle || ''] || content?.servicesSectionTitle || 'Services'} />
         <ul className="border-t border-foreground/15">
           {SERVICES.map((s) => (
             <li key={s.href} className="border-b border-foreground/15">

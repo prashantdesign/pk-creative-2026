@@ -62,3 +62,15 @@ export function whatsappHref(content: SiteContent | null | undefined): string {
   if (value.startsWith('http')) return value;
   return `https://wa.me/${value.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hi Prashant, I would like to discuss a project.')}`;
 }
+
+/** "+917425081270" -> "+91 74250 81270"; anything else is shown as saved. */
+export function formatPhone(value: string): string {
+  const m = value.replace(/\s/g, '').match(/^\+91(\d{5})(\d{5})$/);
+  return m ? `+91 ${m[1]} ${m[2]}` : value;
+}
+
+/** Old CMS headings written for a bigger agency. */
+export const OLD_HEADINGS: Record<string, string> = {
+  "Websites We've Built": 'Recent websites',
+  'Our Services': 'Services',
+};

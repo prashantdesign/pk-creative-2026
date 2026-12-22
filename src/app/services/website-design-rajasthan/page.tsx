@@ -35,12 +35,12 @@ export default async function WebsiteDesignRajasthanPage() {
     },
     {
       title: 'SEO Structured Snippets',
-      description: 'JSON-LD schema configuration to index your room rates and reviews directly on Google Search.',
+      description: 'JSON-LD schema configuration so Google can read your property details.',
       icon: <Award className="h-6 w-6" />,
     },
     {
-      title: 'Zero Platform Cost',
-      description: 'No monthly fees. We write clean, optimized code that runs directly on free-tier platforms.',
+      title: 'No Booking Commission',
+      description: 'Enquiries from your own website come straight to you, with no commission per booking.',
       icon: <Coins className="h-6 w-6" />,
     },
     {
@@ -84,11 +84,11 @@ export default async function WebsiteDesignRajasthanPage() {
     },
     {
       question: 'Do you create portfolios for local handicraft boutiques?',
-      answer: 'Yes! We build stunning visual catalogs for boutique textile shops, jewelry designers, and craft studios in Rajasthan. These feature admin panels to manage collections.',
+      answer: 'Yes! We build visual catalogues for boutique textile shops, jewelry designers, and craft studios in Rajasthan. These feature admin panels to manage collections.',
     },
     {
       question: 'Will the website load fast in rural resort areas?',
-      answer: 'Absolutely. We code websites using Next.js and static site rendering, meaning pages load almost instantly even on slower mobile network connections in desert resort spots.',
+      answer: 'Absolutely. We code websites using Next.js and static site rendering, meaning pages stay quick even on slower mobile connections.',
     },
   ];
 
@@ -100,7 +100,7 @@ export default async function WebsiteDesignRajasthanPage() {
       area="Rajasthan"
       keywordTitle="Website Design Rajasthan"
       keywordSubtitle="Build custom direct-booking pages and responsive portfolios for hotels, homestays, and boutiques in Rajasthan starting at ₹10,000."
-      introductionText={`PK Creative is the leading design partner for the hospitality and tourism sectors in Rajasthan. We create beautiful, responsive website layouts that capture the unique cultural charm of Udaipur, Jaipur, Jodhpur, and Jaisalmer.
+      introductionText={`PK Creative builds websites for hotels, homestays, camps and local brands in Rajasthan, including Jawai, Udaipur, Jaipur, Jodhpur and Jaisalmer.
 
 If you own a heritage guesthouse, boutique homestay, or desert luxury camp, relying solely on high-commission travel portals drains your revenue. We provide direct room booking layouts and visual catalogs that direct clients straight to your inbox.`}
       features={features}

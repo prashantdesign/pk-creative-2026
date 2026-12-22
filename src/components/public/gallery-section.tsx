@@ -197,7 +197,7 @@ export default function GallerySection({ content, hideHeader = false }: GalleryS
                           onClick={() => setSelectedCategory(cat.id)}
                           className="rounded-full"
                         >
-                          {cat.name}
+                          {cat.name.replace(/\bAi\b/g, 'AI')}
                         </Button>
                     ))}
                 </div>

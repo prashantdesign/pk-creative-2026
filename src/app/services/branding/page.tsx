@@ -101,7 +101,7 @@ export default async function BrandingServicesPage() {
       keywordSubtitle="Build a lasting connection with your target clients through unified brand identity design systems starting at ₹10,000."
       introductionText={`A successful brand is more than just a logo—it is a unified customer experience. At PK Creative, we build complete corporate branding systems that reflect your values and create a professional first impression.
 
-From color psychology and customized typography to product packaging outlines and complete Brand Books, we help your business build trust and charge premium prices.`}
+From color psychology and customized typography to product packaging outlines and complete Brand Books, we help your business look consistent and trustworthy.`}
       features={features}
       processSteps={processSteps}
       faqs={faqs}

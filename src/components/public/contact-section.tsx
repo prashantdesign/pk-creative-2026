@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import type { SiteContent } from '@/types';
-import { COPY, SERVICES, plain, whatsappHref } from '@/lib/copy';
+import { COPY, SERVICES, formatPhone, plain, whatsappHref } from '@/lib/copy';
 
 const initialState: FormState = {
   message: '',
@@ -83,7 +83,7 @@ export default function ContactSection({ content, hideHeader = false }: { conten
                 <dt className="text-sm text-muted-foreground">WhatsApp</dt>
                 <dd>
                   <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="text-xl font-medium text-foreground underline underline-offset-4 hover:text-primary">
-                    {content?.socials?.whatsapp?.startsWith('http') ? 'Start a chat' : content?.socials?.whatsapp}
+                    {content?.socials?.whatsapp?.startsWith('http') ? 'Start a chat' : formatPhone(content?.socials?.whatsapp || '')}
                   </a>
                 </dd>
               </div>

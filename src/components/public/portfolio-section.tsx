@@ -15,6 +15,22 @@ interface PortfolioSectionProps {
   hideHeader?: boolean;
 }
 
+/** Entries that share a title are one job: show one tile and put all their images in it. */
+function groupByTitle(projects: Project[]): Project[] {
+  const groups = new Map<string, Project>();
+  for (const p of projects) {
+    const key = p.title?.trim().toLowerCase() || p.id;
+    const first = groups.get(key);
+    if (!first) {
+      groups.set(key, p);
+      continue;
+    }
+    const images = [...(first.projectImages || []), p.imageUrl, ...(p.projectImages || [])];
+    groups.set(key, { ...first, projectImages: Array.from(new Set(images.filter((i) => i && i !== first.imageUrl))) });
+  }
+  return Array.from(groups.values());
+}
+
 export default function PortfolioSection({ content, onProjectClick, hideHeader = false }: PortfolioSectionProps) {
   const firestore = useFirestore();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -32,8 +48,8 @@ export default function PortfolioSection({ content, onProjectClick, hideHeader =
 
   const filteredProjects = useMemo(() => {
     if (!projects) return [];
-    if (selectedCategory === 'all') return projects;
-    return projects.filter(p => p.projectCategoryId === selectedCategory);
+    const inCategory = selectedCategory === 'all' ? projects : projects.filter(p => p.projectCategoryId === selectedCategory);
+    return groupByTitle(inCategory);
   }, [projects, selectedCategory]);
 
   const isLoading = projectsLoading || categoriesLoading;
@@ -75,7 +91,7 @@ export default function PortfolioSection({ content, onProjectClick, hideHeader =
                   onClick={() => setSelectedCategory(cat.id)}
                   className="rounded-lg px-5"
                 >
-                  {cat.name}
+                  {cat.name.replace(/\bAi\b/g, 'AI')}
                 </Button>
               ))}
             </div>

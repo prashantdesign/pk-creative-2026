@@ -2,6 +2,8 @@ import React from 'react';
 import Header from '@/components/public/header';
 import Footer from '@/components/public/footer';
 import TeamGrid from './team-grid';
+import { getPublicCollection } from '@/lib/server-utils';
+import type { TeamMember } from '@/types';
 import PageHero from '@/components/public/page-hero';
 import JsonLd from '@/components/json-ld';
 import { buildMetadata, breadcrumbJsonLd, webPageJsonLd } from '@/lib/seo';
@@ -10,13 +12,14 @@ import { Metadata } from 'next';
 export const revalidate = 300;
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Meet the Team | Designers & Developers at PK Creative',
-  description: 'Meet the designers, developers and strategists behind PK Creative, a creative agency building premium digital experiences.',
+  title: 'Team | PK Creative, Ahmedabad',
+  description: 'The people behind PK Creative, a website and brand design studio in Ahmedabad.',
   path: '/team',
   keywords: ['PK Creative team', 'web designers', 'creative agency team India'],
 });
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  const members = await getPublicCollection<TeamMember>('pkcreative_teamMembers');
   return (
     <div className="flex min-h-screen flex-col">
       <JsonLd
@@ -28,11 +31,11 @@ export default function TeamPage() {
       <Header />
       <main id="main-content" className="flex-1 pb-16">
         <PageHero
-          title="Meet Our Team"
-          description="A collective of designers, strategists, and creators dedicated to building impactful digital experiences."
+          title="Who you'll work with"
+          description="The people who design and build your project."
         />
-        <section className="container mx-auto px-4 py-16 md:px-6 md:py-24">
-            <TeamGrid />
+        <section className="container mx-auto px-4 py-8 md:px-6">
+            <TeamGrid members={members} />
         </section>
       </main>
       <Footer />

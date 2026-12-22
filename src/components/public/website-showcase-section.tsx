@@ -2,14 +2,21 @@ import React from 'react';
 import Image from 'next/image';
 import type { SiteContent, WebsiteProject } from '@/types';
 import { optimizeImageUrl } from '@/lib/image-url';
+import { OLD_HEADINGS } from '@/lib/copy';
 import SectionHeader from '@/components/public/section-header';
 
 /** Screenshots kept in /public/work, one per site. Add a file here when a new site launches. */
 const SCREENSHOTS = [
   'captainsofjawai.com',
   'jawaimumal.com',
+  'lordsofjawai.com',
   'mahanaad.in',
   'pk.pkcreative.in',
+];
+
+/** Sites listed here even if not yet added under Websites in the admin panel. */
+const EXTRA_SITES: WebsiteProject[] = [
+  { id: 'lordsofjawai', name: 'Lords of Jawai', url: 'https://lordsofjawai.com/', order: 0 },
 ];
 
 function hostOf(url: string): string {
@@ -47,16 +54,17 @@ function SiteCard({ site, first }: { site: WebsiteProject; first: boolean }) {
 }
 
 export default function WebsiteShowcaseSection({ content, sites }: { content: SiteContent | null; sites: WebsiteProject[] }) {
-  if (sites.length === 0) return null;
+  const added = EXTRA_SITES.filter((extra) => !sites.some((s) => hostOf(s.url) === hostOf(extra.url)));
+  const all = [...sites, ...added];
 
   // Sites on our own domain are shown separately from client work
-  const own = sites.filter((s) => hostOf(s.url).endsWith('pkcreative.in'));
-  const clients = sites.filter((s) => !own.includes(s));
+  const own = all.filter((s) => hostOf(s.url).endsWith('pkcreative.in'));
+  const clients = all.filter((s) => !own.includes(s));
 
   return (
     <section id="websites" className="bg-background py-16 md:py-24">
       <div className="container mx-auto px-4 md:px-6">
-        <SectionHeader title={content?.websiteShowcaseTitle || "Websites we've built"} />
+        <SectionHeader title={OLD_HEADINGS[content?.websiteShowcaseTitle || ''] || content?.websiteShowcaseTitle || 'Recent websites'} />
         <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
           {clients.map((site, i) => (
             <SiteCard key={site.id} site={site} first={i < 2} />

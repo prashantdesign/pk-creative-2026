@@ -27,13 +27,13 @@ export default function WorkTabs() {
         </div>
         
         <TabsContent value="projects" className="mt-0 outline-none focus:ring-0">
-          <div className="-mt-16 sm:-mt-24">
+          <div className="pt-8 [&>section]:!py-0 [&_.container]:!px-0">
             <PortfolioSection content={siteContent || null} onProjectClick={(p) => setSelectedProject(p)} hideHeader={true} />
           </div>
         </TabsContent>
         
         <TabsContent value="gallery" className="mt-0 outline-none focus:ring-0">
-          <div className="-mt-16 sm:-mt-24">
+          <div className="pt-8 [&>section]:!py-0 [&_.container]:!px-0">
             <GallerySection content={siteContent || null} hideHeader={true} />
           </div>
         </TabsContent>
