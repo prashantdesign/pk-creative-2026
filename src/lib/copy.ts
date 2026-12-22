@@ -6,6 +6,7 @@
  * the admin panel overrides these defaults as usual.
  */
 import type { SiteContent } from '@/types';
+import { BUSINESS_ADDRESS } from '@/lib/seo';
 
 export const COPY = {
   heroTitle: 'Websites and brand design for businesses in Ahmedabad and Rajasthan',
@@ -61,6 +62,15 @@ export function whatsappHref(content: SiteContent | null | undefined): string {
   if (!value) return '';
   if (value.startsWith('http')) return value;
   return `https://wa.me/${value.replace(/[^0-9]/g, '')}?text=${encodeURIComponent('Hi Prashant, I would like to discuss a project.')}`;
+}
+
+/** Address lines, preferring what is saved under SEO & Analytics in the admin panel. */
+export function addressLines(content: SiteContent | null | undefined): [string, string] {
+  const seo = content?.seoSettings;
+  return [
+    seo?.streetAddress || BUSINESS_ADDRESS.street,
+    `${seo?.city || BUSINESS_ADDRESS.city}, ${seo?.region || BUSINESS_ADDRESS.region} ${seo?.postalCode || BUSINESS_ADDRESS.postalCode}`,
+  ];
 }
 
 /** "+917425081270" -> "+91 74250 81270"; anything else is shown as saved. */

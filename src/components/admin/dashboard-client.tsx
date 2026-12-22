@@ -84,8 +84,11 @@ export default function DashboardClient() {
     );
   }
 
-  const hour = new Date().getHours();
-  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  // Indian time, whatever time zone the device is set to
+  const hour = Number(
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', hourCycle: 'h23' }).format(new Date())
+  );
+  const greeting = hour >= 5 && hour < 12 ? 'Good morning' : hour >= 12 && hour < 17 ? 'Good afternoon' : 'Good evening';
   const scoreColor = seo.score >= 80 ? 'text-emerald-500' : seo.score >= 50 ? 'text-amber-500' : 'text-red-500';
   const stats = [
     { label: 'Projects', value: totalProjects, icon: Briefcase, href: '/pk-admin/projects' },
@@ -107,7 +110,7 @@ export default function DashboardClient() {
       <div className="relative overflow-hidden rounded-[1.75rem] bg-card p-6 md:p-8">
         <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="mb-1 flex items-center gap-2 text-sm font-medium text-primary"><Sparkles className="h-4 w-4" />{format(new Date(), 'EEEE, d MMMM yyyy')}</p>
+            <p className="mb-1 flex items-center gap-2 text-sm font-medium text-primary"><Sparkles className="h-4 w-4" />{new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date())}</p>
             <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">{greeting}, welcome back.</h2>
             <p className="mt-1 text-muted-foreground">
               {unreadMessages > 0 ? `You have ${unreadMessages} unread message${unreadMessages > 1 ? 's' : ''} waiting.` : 'Inbox is clear. Nice work.'}

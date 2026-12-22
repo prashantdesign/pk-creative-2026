@@ -4,7 +4,7 @@ import type { SiteContent } from '@/types';
 import { Linkedin, Twitter, Instagram, Mail, ArrowUp } from 'lucide-react';
 import Logo from '../logo';
 import { SERVICE_LINKS, FOOTER_EXTRA_LINKS } from '@/lib/seo';
-import { COPY, plain, whatsappHref } from '@/lib/copy';
+import { COPY, addressLines, plain, whatsappHref } from '@/lib/copy';
 
 import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
@@ -50,6 +50,11 @@ const Footer = ({ content: initialContent }: { content?: SiteContent | null }) =
           <p className="whitespace-pre-line text-sm text-muted-foreground">
             {plain(content?.footerDescription, COPY.footerDescription)}
           </p>
+          <address className="text-sm not-italic text-muted-foreground">
+            {addressLines(content).map((line) => (
+              <span key={line} className="block">{line}</span>
+            ))}
+          </address>
         </div>
 
         <div className="flex flex-col">

@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import type { SiteContent } from '@/types';
-import { COPY, SERVICES, formatPhone, plain, whatsappHref } from '@/lib/copy';
+import { COPY, SERVICES, addressLines, formatPhone, plain, whatsappHref } from '@/lib/copy';
 
 const initialState: FormState = {
   message: '',
@@ -95,8 +95,12 @@ export default function ContactSection({ content, hideHeader = false }: { conten
               </dd>
             </div>
             <div>
-              <dt className="text-sm text-muted-foreground">Based in</dt>
-              <dd className="text-xl font-medium text-foreground">Ahmedabad, India</dd>
+              <dt className="text-sm text-muted-foreground">Address</dt>
+              <dd className="text-xl font-medium text-foreground">
+                {addressLines(content).map((line) => (
+                  <span key={line} className="block">{line}</span>
+                ))}
+              </dd>
             </div>
           </dl>
         </div>

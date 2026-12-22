@@ -43,6 +43,9 @@ export const FOOTER_EXTRA_LINKS = [
   { label: 'Contact', href: '/contact' },
 ];
 
+/** Used wherever the admin panel's business address fields are empty. */
+export const BUSINESS_ADDRESS = { street: 'Jivraj Park', city: 'Ahmedabad', region: 'Gujarat', postalCode: '380051' };
+
 export const HOME_FAQS = [
   {
     question: 'What is your starting price for a website?',
@@ -102,10 +105,10 @@ export function organizationJsonLd(content?: SiteContent | null) {
     ],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: seo.streetAddress || undefined,
+      streetAddress: seo.streetAddress || BUSINESS_ADDRESS.street,
       addressLocality: seo.city || 'Ahmedabad',
       addressRegion: seo.region || 'Gujarat',
-      postalCode: seo.postalCode || undefined,
+      postalCode: seo.postalCode || BUSINESS_ADDRESS.postalCode,
       addressCountry: 'IN',
     },
     email: content?.socials?.email || seo.businessEmail || undefined,
