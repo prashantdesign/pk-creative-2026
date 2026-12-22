@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Poppins } from 'next/font/google';
+import { Inter, Bricolage_Grotesque } from 'next/font/google';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from '@/components/theme-provider';
-import ScrollProgress from '@/components/motion/scroll-progress';
 import FloatingContact from '@/components/public/floating-contact';
 import JsonLd from '@/components/json-ld';
 import { FirebaseClientProvider } from '@/firebase';
@@ -12,17 +11,16 @@ import { getInitialSiteContent } from '@/lib/server-utils';
 import {
   SITE_URL,
   SITE_NAME,
-  DEFAULT_TITLE,
-  DEFAULT_DESCRIPTION,
   DEFAULT_KEYWORDS,
   DEFAULT_OG_IMAGE,
   organizationJsonLd,
   websiteJsonLd,
 } from '@/lib/seo';
 import Script from 'next/script';
+import { COPY, plain } from '@/lib/copy';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const poppins = Poppins({ weight: ['400', '500', '600', '700', '800', '900'], subsets: ['latin'], variable: '--font-poppins', display: 'swap' });
+const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
 
 export const revalidate = 300;
 
@@ -40,8 +38,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const content = await getInitialSiteContent();
   const seo = content?.seoSettings || {};
 
-  const title = seo.metaTitle || DEFAULT_TITLE;
-  const description = seo.metaDescription || DEFAULT_DESCRIPTION;
+  const title = plain(seo.metaTitle, COPY.metaTitle);
+  const description = plain(seo.metaDescription, COPY.metaDescription);
   const keywords = seo.keywords ? seo.keywords.split(',').map((k) => k.trim()).filter(Boolean) : DEFAULT_KEYWORDS;
   const ogImage = seo.ogImageUrl || DEFAULT_OG_IMAGE;
 
@@ -129,7 +127,7 @@ export default async function RootLayout({
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <JsonLd data={[organizationJsonLd(content), websiteJsonLd(content)]} />
       </head>
-      <body className={`${inter.variable} ${poppins.variable} font-body antialiased`}>
+      <body className={`${inter.variable} ${display.variable} font-body antialiased`}>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10000] focus:rounded-full focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-foreground"
@@ -151,7 +149,6 @@ export default async function RootLayout({
         )}
         <FirebaseClientProvider>
           <ThemeProvider>
-            <ScrollProgress />
             {children}
             <FloatingContact whatsapp={whatsapp} />
             <Toaster />

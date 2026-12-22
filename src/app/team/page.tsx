@@ -28,7 +28,6 @@ export default function TeamPage() {
       <Header />
       <main id="main-content" className="flex-1 pb-16">
         <PageHero
-          eyebrow="The Agency"
           title="Meet Our Team"
           description="A collective of designers, strategists, and creators dedicated to building impactful digital experiences."
         />

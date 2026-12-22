@@ -42,7 +42,7 @@ export default async function BlogIndex() {
       />
       <Header content={siteContent} />
       <main id="main-content" className="flex-1 pb-16">
-        <PageHero eyebrow="Guides" title="Grow with better websites" description="Straight answers on website cost, SEO, branding and marketing, written for Indian businesses." />
+        <PageHero title="Grow with better websites" description="Straight answers on website cost, SEO, branding and marketing, written for Indian businesses." />
 
         <section aria-labelledby="topics" className="container mx-auto px-4 pt-4 md:px-6">
           <h2 id="topics" className="sr-only">Browse by topic</h2>

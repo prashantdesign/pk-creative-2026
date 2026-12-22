@@ -1,73 +1,43 @@
-'use client';
-
-import { optimizeImageUrl } from '@/lib/image-url';
 import React from 'react';
-import type { SiteContent } from '@/types';
 import Image from 'next/image';
-import { Reveal, TextReveal } from '@/components/motion/reveal';
+import type { SiteContent, TeamMember } from '@/types';
+import { COPY, ownImage, plain } from '@/lib/copy';
+import { optimizeImageUrl } from '@/lib/image-url';
 
-const FALLBACK_STATS = [
-  { value: '120+', label: 'Projects shipped' },
-  { value: '7+', label: 'Years in craft' },
-  { value: '98%', label: 'Client retention' },
-];
-
-const AboutSection = ({ content }: { content: SiteContent | null }) => {
-  const stats =
-    (content as any)?.stats?.length
-      ? ((content as any).stats as { value: string; label: string }[])
-      : FALLBACK_STATS;
+export default function AboutSection({ content, founder }: { content: SiteContent | null; founder?: TeamMember }) {
+  const photo = ownImage(content?.aboutImageUrl) || founder?.photoUrl;
+  const name = founder?.name || 'Prashant Kumar';
 
   return (
-    <section id="about" className="relative overflow-hidden bg-secondary py-24 md:py-32">
-
-      <div className="container relative z-10 mx-auto px-4 sm:px-6">
-        <div className="grid items-center gap-12 md:grid-cols-2 lg:gap-20">
-          <div className="space-y-6">
-            <Reveal className="mb-3 block text-sm font-semibold text-primary sm:text-base">
-              Who we are
-            </Reveal>
-            <TextReveal
-              as="h2"
-              text="About Us"
-              className="font-headline text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl md:text-6xl"
-            />
-            <Reveal
-              as="p"
-              delay={0.1}
-              className="whitespace-pre-wrap text-base leading-relaxed text-muted-foreground sm:text-lg"
-            >
-              {content?.aboutText ||
-                'We are a passionate team of designers and engineers with a love for building beautiful, intuitive digital experiences that move brands forward.'}
-            </Reveal>
-
-            <Reveal delay={0.15} className="grid grid-cols-3 gap-4 pt-4">
-              {stats.slice(0, 3).map((s) => (
-                <div key={s.label} className="rounded-2xl bg-background p-4">
-                  <div className="font-headline text-2xl font-extrabold text-primary sm:text-3xl">
-                    {s.value}
-                  </div>
-                  <div className="mt-1 text-xs text-muted-foreground sm:text-sm">{s.label}</div>
+    <section id="about" className="bg-secondary py-16 md:py-24">
+      <div className="container mx-auto grid items-center gap-10 px-4 md:grid-cols-[2fr_3fr] md:gap-16 md:px-6">
+        {photo && (
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-xl bg-background">
+            <Image src={optimizeImageUrl(photo, 800)} alt={`${name}, founder of PK Creative`} fill sizes="(max-width: 768px) 100vw, 40vw" className="object-cover" />
+          </div>
+        )}
+        <div>
+          <h2 className="font-headline text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">Who you'll work with</h2>
+          <p className="mt-6 max-w-xl whitespace-pre-line text-lg leading-relaxed text-muted-foreground">
+            {plain(content?.aboutText, COPY.aboutText)}
+          </p>
+          <p className="mt-6 font-medium text-foreground">
+            {name}
+            <span className="font-normal text-muted-foreground"> · {founder?.designation || 'Founder'}</span>
+          </p>
+          {/* Only figures entered in the admin panel are shown */}
+          {!!content?.stats?.length && (
+            <dl className="mt-8 flex flex-wrap gap-10">
+              {content.stats.map((s) => (
+                <div key={s.label}>
+                  <dt className="text-sm text-muted-foreground">{s.label}</dt>
+                  <dd className="font-headline text-3xl font-semibold text-foreground">{s.value}</dd>
                 </div>
               ))}
-            </Reveal>
-          </div>
-
-          <Reveal direction="left" className="mx-auto w-full max-w-sm md:max-w-none">
-            <div className="overflow-hidden rounded-[2rem] bg-background">
-              <Image
-                src={optimizeImageUrl(content?.aboutImageUrl, 1000) || '/pk_about_visual.webp'}
-                alt="About PK Creative"
-                width={520}
-                height={520}
-                className="h-auto w-full object-contain"
-              />
-            </div>
-          </Reveal>
+            </dl>
+          )}
         </div>
       </div>
     </section>
   );
-};
-
-export default AboutSection;
+}

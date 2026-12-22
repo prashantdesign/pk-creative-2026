@@ -22,7 +22,6 @@ export default function GalleryClient({ initialSiteContent }: { initialSiteConte
       <Header content={siteContent || undefined} />
       <main className="flex-grow">
         <PageHero
-          eyebrow="Showcase"
           title={siteContent?.gallerySectionTitle || 'Creative Gallery'}
           description={
             siteContent?.gallerySectionDescription ||

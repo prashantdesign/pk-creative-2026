@@ -1,177 +1,76 @@
-"use client";
-
-import { PKSectionLoader } from '@/components/pk-loader';
-import { imgSrc } from '@/lib/image-url';
-import React, { useMemo, useState, useEffect } from 'react';
-import type { SiteContent, WebsiteProject } from '@/types';
-import { useFirestore, useCollection } from '@/firebase';
-import { collection, query, orderBy } from 'firebase/firestore';
-import { Button } from '@/components/ui/button';
-import { ExternalLink } from 'lucide-react';
+import React from 'react';
 import Image from 'next/image';
-import { Skeleton } from '@/components/ui/skeleton';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-  type CarouselApi
-} from "@/components/ui/carousel";
+import type { SiteContent, WebsiteProject } from '@/types';
+import { optimizeImageUrl } from '@/lib/image-url';
 import SectionHeader from '@/components/public/section-header';
 
-const getFaviconUrl = (url: string) => {
+/** Screenshots kept in /public/work, one per site. Add a file here when a new site launches. */
+const SCREENSHOTS = [
+  'captainsofjawai.com',
+  'jawaimumal.com',
+  'mahanaad.in',
+  'pk.pkcreative.in',
+];
+
+function hostOf(url: string): string {
   try {
-    const domain = new URL(url).hostname;
-    // Clearbit Logo API returns high-quality logos for domains
-    return `https://logo.clearbit.com/${domain}`;
+    return new URL(url).hostname.replace(/^www\./, '');
   } catch {
-    return '';
+    return url;
   }
-};
+}
 
-const WebsiteCard = ({ 
-  website, 
-  index, 
-  current, 
-  api 
-}: { 
-  website: WebsiteProject; 
-  index: number; 
-  current: number; 
-  api: CarouselApi | undefined 
-}) => {
-  const [imgError, setImgError] = useState(false);
-  const displayLogo = website.logoUrl || getFaviconUrl(website.url);
-  const isActive = current === index;
-
+function SiteCard({ site, first }: { site: WebsiteProject; first: boolean }) {
+  const host = hostOf(site.url);
   return (
-    <CarouselItem 
-      className="pl-4 md:pl-8 basis-full sm:basis-[70%] md:basis-[50%] lg:basis-[40%] xl:basis-[35%] max-w-lg transition-transform duration-500"
-      onClick={() => api?.scrollTo(index)}
-    >
-      <div 
-        className={`group relative flex flex-col items-center justify-center p-8 rounded-2xl border transition-all duration-700 ease-out h-full cursor-pointer
-          ${isActive 
-            ? 'bg-secondary/80 border-primary/40 scale-100 sm:scale-110 shadow-2xl z-10 opacity-100' 
-            : 'bg-secondary/20 border-border/50 scale-90 sm:scale-95 opacity-50 hover:opacity-80'
-          }
-        `}
-      >
-        <div className={`w-full max-w-[200px] h-24 mb-6 rounded-2xl bg-background border flex items-center justify-center shadow-sm overflow-hidden p-4 transition-transform duration-700 ${isActive ? 'scale-110' : ''}`}>
-          {displayLogo && !imgError ? (
-            <img 
-               src={imgSrc(displayLogo, 400)} 
-               alt={`${website.name} logo`}
-               className="object-contain w-full h-full" 
-               loading="lazy"
-               onError={() => setImgError(true)}
-            />
-          ) : (
-            <span className="text-4xl font-bold text-muted-foreground tracking-tight">{website.name.charAt(0)}</span>
-          )}
-        </div>
-        
-        <h3 className={`font-bold mb-2 text-foreground text-center line-clamp-1 transition-all duration-700 ${isActive ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>
-          {website.name}
-        </h3>
-        
-        <a 
-          href={website.url} 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="text-sm text-muted-foreground mb-6 hover:text-primary transition-colors line-clamp-1 break-all text-center"
-          onClick={(e) => e.stopPropagation()}
-        >
-          {website.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-        </a>
-
-        <div className={`w-full mt-auto transition-all duration-700 ${isActive ? 'opacity-100 h-auto translate-y-0' : 'opacity-0 h-0 overflow-hidden translate-y-4'}`}>
-          <Button 
-            asChild 
-            variant="default" 
-            className="w-full mt-4"
-          >
-            <a href={website.url} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
-              Visit Website <ExternalLink className="ml-2 h-4 w-4" />
-            </a>
-          </Button>
-        </div>
+    <a href={site.url} target="_blank" rel="noopener noreferrer" className="group block">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-secondary">
+        {SCREENSHOTS.includes(host) ? (
+          <Image
+            src={`/work/${host}.webp`}
+            alt={`Home page of ${site.name}`}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            priority={first}
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+        ) : site.logoUrl ? (
+          <Image src={optimizeImageUrl(site.logoUrl, 600)} alt={`${site.name} logo`} fill sizes="50vw" className="object-contain p-12" />
+        ) : null}
       </div>
-    </CarouselItem>
+      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4">
+        <h3 className="font-headline text-xl font-semibold text-foreground group-hover:text-primary">{site.name}</h3>
+        <span className="text-sm text-muted-foreground">{host} ↗</span>
+      </div>
+    </a>
   );
-};
+}
 
-export default function WebsiteShowcaseSection({ content }: { content: SiteContent | null }) {
-  const firestore = useFirestore();
-  const [api, setApi] = useState<CarouselApi>();
-  const [current, setCurrent] = useState(0);
+export default function WebsiteShowcaseSection({ content, sites }: { content: SiteContent | null; sites: WebsiteProject[] }) {
+  if (sites.length === 0) return null;
 
-  const websitesQuery = useMemo(() => {
-    if (!firestore) return null;
-    return query(collection(firestore, 'pkcreative_websiteProjects'), orderBy('order', 'asc'));
-  }, [firestore]);
-
-  const { data: websites, isLoading } = useCollection<WebsiteProject>(websitesQuery);
-
-  useEffect(() => {
-    if (!api) {
-      return;
-    }
-
-    setCurrent(api.selectedScrollSnap());
-
-    api.on("select", () => {
-      setCurrent(api.selectedScrollSnap());
-    });
-  }, [api]);
-
-  const showSkeletons = (!websites || websites.length === 0) && isLoading;
-
-  if (!isLoading && (!websites || websites.length === 0)) {
-    return null;
-  }
+  // Sites on our own domain are shown separately from client work
+  const own = sites.filter((s) => hostOf(s.url).endsWith('pkcreative.in'));
+  const clients = sites.filter((s) => !own.includes(s));
 
   return (
-    <section id="website-showcase" className="overflow-hidden bg-background py-20 md:py-28">
+    <section id="websites" className="bg-background py-16 md:py-24">
       <div className="container mx-auto px-4 md:px-6">
-        <SectionHeader
-          eyebrow="Selected work"
-          title={content?.websiteShowcaseTitle || "Websites We've Built"}
-          description={
-            content?.websiteShowcaseDescription ||
-            'Explore some of our latest web design and development projects.'
-          }
-        />
-
-        {showSkeletons ? (
-          <PKSectionLoader label="Loading websites" minHeight={340} />
-        ) : (
-          <Carousel
-            opts={{
-              align: "center",
-              loop: true,
-            }}
-            setApi={setApi}
-            className="w-full max-w-7xl mx-auto"
-          >
-            <CarouselContent className="-ml-4 md:-ml-8 py-12">
-              {/* Artificially duplicate items if there are too few, to force Embla into a seamless infinite loop */}
-              {((websites && websites.length > 0 && websites.length < 5) ? [...websites, ...websites, ...websites, ...websites] : (websites || [])).map((website, index) => (
-                <WebsiteCard 
-                  key={`${website.id}-${index}`} 
-                  website={website} 
-                  index={index} 
-                  current={current} 
-                  api={api} 
-                />
+        <SectionHeader title={content?.websiteShowcaseTitle || "Websites we've built"} />
+        <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
+          {clients.map((site, i) => (
+            <SiteCard key={site.id} site={site} first={i < 2} />
+          ))}
+        </div>
+        {own.length > 0 && (
+          <>
+            <h3 className="mb-6 mt-16 text-sm font-semibold text-muted-foreground">Our own sites</h3>
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {own.map((site) => (
+                <SiteCard key={site.id} site={site} first={false} />
               ))}
-            </CarouselContent>
-            <div className="flex justify-center gap-4 mt-8">
-              <CarouselPrevious className="static transform-none h-12 w-12 border-primary/20 hover:bg-primary hover:text-primary-foreground transition-all active:scale-95" />
-              <CarouselNext className="static transform-none h-12 w-12 border-primary/20 hover:bg-primary hover:text-primary-foreground transition-all active:scale-95" />
             </div>
-          </Carousel>
+          </>
         )}
       </div>
     </section>

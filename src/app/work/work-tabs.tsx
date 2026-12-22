@@ -19,7 +19,7 @@ export default function WorkTabs() {
   return (
     <>
       <Tabs defaultValue="projects" className="w-full">
-        <div className="flex justify-center mb-8">
+        <div className="mb-8">
           <TabsList className="grid w-full max-w-md grid-cols-2">
             <TabsTrigger value="projects">Projects</TabsTrigger>
             <TabsTrigger value="gallery">Gallery</TabsTrigger>

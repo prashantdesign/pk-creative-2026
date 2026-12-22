@@ -1,14 +1,12 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { getInitialSiteContent } from '@/lib/server-utils';
+import { getInitialSiteContent, getPublicCollection } from '@/lib/server-utils';
 import Header from '@/components/public/header';
 import Footer from '@/components/public/footer';
 import AboutSection from '@/components/public/about-section';
-import SkillsSection from '@/components/public/skills-section';
-import ToolsSection from '@/components/public/tools-section';
-import StatsSection from '@/components/public/stats-section';
 import PageHero from '@/components/public/page-hero';
 import JsonLd from '@/components/json-ld';
+import type { TeamMember } from '@/types';
 import { buildMetadata, breadcrumbJsonLd, webPageJsonLd } from '@/lib/seo';
 
 export const revalidate = 300;
@@ -21,7 +19,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function AboutPage() {
-  const siteContent = await getInitialSiteContent();
+  const [siteContent, team] = await Promise.all([
+    getInitialSiteContent(),
+    getPublicCollection<TeamMember>('pkcreative_teamMembers'),
+  ]);
 
   if (siteContent?.isMaintenanceModeEnabled) {
     return (
@@ -44,15 +45,11 @@ export default async function AboutPage() {
       
       <main id="main-content" className="flex-grow">
         <PageHero
-          eyebrow="The Agency"
           title="About PK Creative"
-          description="Creative Solutions For Modern Brands. Discover our story, expert capabilities, and client-centric vision."
+          description="A small studio in Ahmedabad for websites and brand design."
         />
 
-        <AboutSection content={siteContent} />
-        <StatsSection content={siteContent} />
-        <SkillsSection content={siteContent} />
-        <ToolsSection content={siteContent} />
+        <AboutSection content={siteContent} founder={team[0]} />
       </main>
 
       <Footer content={siteContent} />

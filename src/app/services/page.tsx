@@ -41,7 +41,6 @@ export default async function ServicesIndexPage() {
       <Header content={siteContent} />
       <main id="main-content" className="flex-1 pb-16">
         <PageHero
-          eyebrow="What we do"
           title="Services Built To Grow Your Brand"
           description="From a first website to a full brand and search presence, everything under one creative roof."
         />

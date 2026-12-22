@@ -47,27 +47,27 @@ export const HOME_FAQS = [
   {
     question: 'What is your starting price for a website?',
     answer:
-      'Our custom website designs start at ₹10,000. Unlike traditional templates, this baseline package includes a fully integrated, custom admin panel (CMS) so you can easily manage and update your content without touching code.',
+      'Websites start at ₹10,000. That includes a custom design and an admin panel, so you can change your own text and photos without code.',
   },
   {
     question: 'What features are included in the ₹10k package?',
     answer:
-      'The starter package covers a custom layout design, responsive mobile optimization, a secure contact form, fundamental SEO indexing, and an intuitive administrative dashboard to update website texts, images, and links.',
+      'A layout designed for your business, a version that works properly on phones, a contact form, basic SEO setup and an admin panel to change text, images and links.',
   },
   {
     question: 'Do you offer e-commerce and complex web applications?',
     answer:
-      'Absolutely! We design and develop e-commerce systems, database integrations, client portals, and custom web platforms. These are custom-quoted depending on your design pages, transactional needs, and module complexity.',
+      'Yes. Online shops, client portals and custom web apps are quoted separately, based on the pages and features you need.',
   },
   {
     question: 'How long does a website project take to deliver?',
     answer:
-      'A standard landing page or business website typically takes 7 to 10 business days to design and launch. Large-scale web applications or specialized e-commerce setups usually take 3 to 6 weeks depending on details.',
+      'A landing page or business website usually takes 7 to 10 business days. Web apps and online shops usually take 3 to 6 weeks.',
   },
   {
     question: 'Will my website rank on Google?',
     answer:
-      'Every site we build ships with clean semantic markup, fast Core Web Vitals, structured data (JSON-LD), an XML sitemap and Search Console setup, which gives you the strongest technical foundation for ranking. Rankings also depend on content and competition, and our SEO service covers that ongoing work.',
+      'I set up the technical basics on every site: clean pages, fast loading, structured data, a sitemap and Google Search Console. Ranking also depends on your content and competition, which is ongoing SEO work. Nobody can promise a position.',
   },
 ];
 
