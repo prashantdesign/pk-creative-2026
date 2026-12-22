@@ -18,7 +18,7 @@
  * - /contactMessages: A private collection to store user-submitted contact form messages.
  *
  * Key Security Decisions:
- * - Admin Role Assumption: There is no explicit admin role system defined. For rapid prototyping, we treat any user authenticated via a non-anonymous provider (e.g., email/password) as an administrator with full write privileges. This should be replaced with a more robust system (like custom claims) for production.
+ * - Admin allowlist: only accounts with a document in /pkcreative_admins/{uid} have admin access.
  * - Public Read Access: To support the public-facing portfolio, all content except contact messages is world-readable.
  * - Secure Contact Form: The `/contactMessages` collection is designed as a secure "dropbox". Anyone can write into it, but nobody can read its contents except for administrators, preventing data leaks. List operations are disabled for the public.
  * - No User Listing: The rules do not depend on a `/users` collection, thus avoiding any possibility of listing user accounts.
@@ -42,13 +42,13 @@ service cloud.firestore {
     }
 
     /**
-     * Checks if the user is an administrator.
-     * For prototyping, any non-anonymous authenticated user is considered an admin.
-     * TODO: Replace with a more secure mechanism like custom claims for production
-     * (e.g., `request.auth.token.admin == true`).
+     * Admins are only the accounts listed in /pkcreative_admins/{uid}.
+     * Add that document in the Firebase console BEFORE publishing these rules,
+     * or the admin panel will be locked out. No client can write the list.
      */
     function isAdmin() {
-      return isSignedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous';
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/pkcreative_admins/$(request.auth.uid));
     }
 
     /**
@@ -65,6 +65,17 @@ service cloud.firestore {
      */
     function isValidContactMessageCreate() {
       return !('isRead' in request.resource.data) || request.resource.data.isRead == false;
+    }
+
+    /** Same limits as the contact form, so direct API writes cannot bypass them. */
+    function isWithinContactLimits() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['name', 'email', 'message', 'phone', 'services', 'isRead', 'timestamp'])
+        && data.name is string && data.name.size() <= 100
+        && data.email is string && data.email.size() <= 200
+        && data.message is string && data.message.size() <= 5000
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 30))
+        && (!('services' in data) || (data.services is list && data.services.size() <= 20));
     }
 
     // -------------------------------------------------------------------------
@@ -157,7 +168,7 @@ service cloud.firestore {
 
     match /pkcreative_contactMessages/{messageId} {
       allow read: if isAdmin();
-      allow create: if isValidContactMessageCreate();
+      allow create: if isValidContactMessageCreate() && isWithinContactLimits();
       allow update, delete: if isAdmin() && isExistingDoc();
     }
 

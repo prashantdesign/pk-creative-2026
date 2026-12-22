@@ -18,6 +18,19 @@ npm run dev                   # http://localhost:9002
 3. **Domains**: add `pkcreative.in` (primary) and `www.pkcreative.in`. Choose which host is primary under Vercel Domains (the site declares `https://pkcreative.in` as canonical, so make the apex primary and let Vercel redirect www to it). Do not add a second redirect in code, it can cause a loop.
 4. Deploy. Public pages are statically generated and refresh from Firestore every 5 minutes (ISR), so admin edits go live without a redeploy.
 
+### Contact form email
+
+Set these in Vercel (Production and Preview), then redeploy:
+`SMTP_HOST`, `SMTP_PORT` (587 or 465), `SMTP_USER`, `SMTP_PASS`, and optionally `SMTP_SENDER` and `ADMIN_EMAIL`.
+Without them, messages are still saved but Vercel cannot read the admin panel's SMTP settings, so no email is sent.
+
+### Firestore rules (not deployed by Vercel)
+
+1. Firebase console → Authentication → Users: copy the User UID of each admin (including the `CRON_ADMIN_EMAIL` account, if used).
+2. Firestore → create collection `pkcreative_admins`, one document per admin, with the UID as the document ID.
+3. Only then publish `firestore.rules`.
+4. Authentication → Settings → User actions: turn off "Enable create (sign-up)".
+
 ### Instagram scheduler (optional)
 `/api/cron/instagram` checks for due posts. It requires `Authorization: Bearer $CRON_SECRET`.
 Vercel Cron on the Hobby plan only supports daily schedules; on Pro add to `vercel.json`:

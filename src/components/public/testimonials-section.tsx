@@ -14,8 +14,19 @@ interface TestimonialsSectionProps {
   content: SiteContent | null;
 }
 
+const SAMPLE_QUOTES = [
+  'PK Creative completely transformed our online presence.',
+  'Their branding work was phenomenal.',
+  'Professional, creative, and highly dedicated. The new website they developed for us',
+];
+
+function isSampleTestimonial(quote: string) {
+  return SAMPLE_QUOTES.some((sample) => quote.trim().startsWith(sample));
+}
+
 export default function TestimonialsSection({ content }: TestimonialsSectionProps) {
-  const testimonials = content?.testimonials;
+  // Never publish the sample quotes that earlier demo seeding saved to the database
+  const testimonials = content?.testimonials?.filter((t) => !isSampleTestimonial(t.content));
   if (!testimonials || testimonials.length === 0) return null;
 
   return (

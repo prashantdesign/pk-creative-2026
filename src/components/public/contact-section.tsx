@@ -139,6 +139,11 @@ export default function ContactSection({ content, hideHeader = false }: { conten
               className={`p-5 sm:p-8 md:p-12 bg-white dark:bg-card/50 flex flex-col justify-center ${state.error ? 'animate-shake' : ''}`}
             >
               <form ref={formRef} action={formAction} className="space-y-4 sm:space-y-6">
+                {/* Honeypot: hidden from people, filled in by spam bots */}
+                <div aria-hidden="true" className="absolute -left-[9999px]">
+                  <label htmlFor="hp_field">Leave this field empty</label>
+                  <input id="hp_field" name="hp_field" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
                 <input type="hidden" name="services" value={JSON.stringify(selectedServices)} />
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
@@ -149,7 +154,7 @@ export default function ContactSection({ content, hideHeader = false }: { conten
                       <Input 
                         id="name" 
                         autoComplete="name" 
-                        name="name" 
+                        name="name" maxLength={100} 
                         type="text" 
                         placeholder="John Doe" 
                         className="pl-10 sm:pl-12 h-12 sm:h-14 bg-[#fcfcfd] dark:bg-zinc-900/50 border-border/85 focus:border-primary/50 focus:bg-background transition-all rounded-xl sm:rounded-2xl text-sm sm:text-base placeholder:text-muted-foreground/50" 
@@ -164,7 +169,7 @@ export default function ContactSection({ content, hideHeader = false }: { conten
                       <Input 
                         id="email" 
                         autoComplete="email" 
-                        name="email" 
+                        name="email" maxLength={200} 
                         type="email" 
                         placeholder="john@example.com" 
                         className="pl-10 sm:pl-12 h-12 sm:h-14 bg-[#fcfcfd] dark:bg-zinc-900/50 border-border/85 focus:border-primary/50 focus:bg-background transition-all rounded-xl sm:rounded-2xl text-sm sm:text-base placeholder:text-muted-foreground/50" 
@@ -182,7 +187,7 @@ export default function ContactSection({ content, hideHeader = false }: { conten
                       <Input 
                         id="phone"
                         autoComplete="tel" 
-                        name="phone" 
+                        name="phone" maxLength={30} 
                         type="tel" 
                         placeholder="+91 98765 43210" 
                         className="pl-10 sm:pl-12 h-12 sm:h-14 bg-[#fcfcfd] dark:bg-zinc-900/50 border-border/85 focus:border-primary/50 focus:bg-background transition-all rounded-xl sm:rounded-2xl text-sm sm:text-base placeholder:text-muted-foreground/50" 
@@ -232,7 +237,7 @@ export default function ContactSection({ content, hideHeader = false }: { conten
                     <PenLine className="absolute left-3.5 top-3.5 sm:left-4 sm:top-4 h-4 w-4 sm:h-5 sm:w-5 text-muted-foreground/60" />
                     <Textarea 
                       id="message" 
-                      name="message" 
+                      name="message" maxLength={5000} 
                       placeholder="Tell us about your project..." 
                       className="pl-10 sm:pl-12 pt-3 sm:pt-4 min-h-[120px] sm:min-h-[160px] bg-[#fcfcfd] dark:bg-zinc-900/50 border-border/85 focus:border-primary/50 focus:bg-background transition-all text-sm sm:text-base rounded-xl sm:rounded-2xl resize-y placeholder:text-muted-foreground/50" 
                       required 
