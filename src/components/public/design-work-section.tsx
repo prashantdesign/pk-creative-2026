@@ -1,49 +1,28 @@
 import React from 'react';
 import Link from 'next/link';
-import type { Project } from '@/types';
-import { imgSrc } from '@/lib/image-url';
+import type { WorkItem } from '@/lib/projects';
 import SectionHeader from '@/components/public/section-header';
+import WorkTile from '@/components/public/work-tile';
 
-export default function DesignWorkSection({ projects }: { projects: Project[] }) {
-  // One tile per job: several entries often share a title
-  const seen = new Set<string>();
-  const picks = projects
-    .filter((p) => {
-      const key = p.title?.trim().toLowerCase();
-      if (!p.imageUrl || !key || seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    })
-    .slice(0, 6);
-
-  if (picks.length === 0) return null;
+export default function DesignWorkSection({ items }: { items: WorkItem[] }) {
+  if (items.length === 0) return null;
+  // Five pieces fill the mosaic exactly: one large, four small
+  const mosaic = items.length >= 5;
+  const picks = items.slice(0, mosaic ? 5 : 4);
 
   return (
-    <section id="design-work" className="bg-background py-16 md:py-24">
-      <div className="container mx-auto px-4 md:px-6">
-        <SectionHeader title="Print, packaging and social" />
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-8">
-          {picks.map((p) => (
-            <li key={p.id}>
-              <Link href="/work" className="group block">
-                <div className="aspect-square overflow-hidden rounded-xl bg-secondary">
-                  <img
-                    src={imgSrc(p.imageUrl, 800)}
-                    alt={p.title.trim()}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                  />
-                </div>
-                <p className="mt-2 text-sm font-medium text-foreground group-hover:text-primary">{p.title.trim()}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <Link href="/work" className="mt-10 inline-flex min-h-11 items-center font-medium text-primary underline underline-offset-4">
-          See all work
-        </Link>
+    <section id="design-work" className="bg-background">
+      <div className="wrap flex flex-wrap items-end justify-between gap-x-8">
+        <SectionHeader title="Print, packaging and social" className="!mb-6" />
+        <Link href="/work" className="btn btn-line mb-8 md:mb-6">See all work</Link>
       </div>
+      <ul className={`mt-2 grid grid-cols-2 ${mosaic ? 'md:grid-cols-4' : 'md:grid-cols-2'}`}>
+        {picks.map((item, i) => (
+          <li key={item.slug} className={mosaic && i === 0 ? 'col-span-2 row-span-2' : ''}>
+            <WorkTile item={item} width={mosaic && i === 0 ? 1280 : 800} className="aspect-square h-full w-full" />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

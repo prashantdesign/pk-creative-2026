@@ -1,102 +1,81 @@
 'use client';
 
-import React, { useEffect, useRef, useState, useActionState } from 'react';
-import { useFormStatus } from 'react-dom';
+import React, { useActionState, useEffect, useRef, useState } from 'react';
 import { submitContactForm, type FormState } from '@/lib/actions';
-import { useToast } from '@/hooks/use-toast';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
 import type { SiteContent } from '@/types';
 import { COPY, SERVICES, addressLines, formatPhone, plain, whatsappHref } from '@/lib/copy';
+import { BRIEF_EVENT, type BriefDetail } from '@/components/public/brief-builder';
 
-const initialState: FormState = {
-  message: '',
-  error: false,
-};
+const initialState: FormState = { message: '', error: false };
+const EMPTY = { name: '', phone: '', email: '', message: '' };
+const LINK = 'text-xl font-bold underline decoration-2 underline-offset-4 hover:decoration-4 [overflow-wrap:anywhere]';
 
-const FIELD = 'h-12 rounded-lg bg-background text-base';
+export default function ContactSection({ content, asPage = false }: { content?: SiteContent | null; asPage?: boolean }) {
+  const [state, formAction, pending] = useActionState(submitContactForm, initialState);
+  // Held in state so nothing typed is lost if sending fails
+  const [values, setValues] = useState(EMPTY);
+  const [services, setServices] = useState<string[]>([]);
+  const [handled, setHandled] = useState(state);
+  const status = useRef<HTMLDivElement>(null);
 
-function SubmitButton() {
-  const { pending } = useFormStatus();
-  return (
-    <Button type="submit" disabled={pending} className="h-12 w-full rounded-lg text-base font-medium sm:w-auto sm:px-10">
-      {pending ? 'Sending…' : 'Send message'}
-    </Button>
-  );
-}
-
-export default function ContactSection({ content, hideHeader = false }: { content?: SiteContent | null; hideHeader?: boolean }) {
-  const [state, formAction] = useActionState(submitContactForm, initialState);
-  const [selectedServices, setSelectedServices] = useState<string[]>([]);
-  const [errorCount, setErrorCount] = useState(0);
-  const { toast } = useToast();
-  const formRef = useRef<HTMLFormElement>(null);
-
-  const availableServices = SERVICES.map((s) => s.title);
-
-  const handleServiceToggle = (service: string) => {
-    setSelectedServices(prev => 
-      prev.includes(service) ? prev.filter(s => s !== service) : [...prev, service]
-    );
-  };
+  if (state !== handled) {
+    setHandled(state);
+    if (state.message && !state.error) {
+      setValues(EMPTY);
+      setServices([]);
+    }
+  }
 
   useEffect(() => {
-    if (state.message) {
-      if (state.error) {
-        setErrorCount(prev => prev + 1);
-        toast({
-          variant: 'destructive',
-          title: 'Error',
-          description: state.message,
-        });
-      } else {
-        toast({
-          title: 'Success!',
-          description: state.message,
-        });
-        formRef.current?.reset();
-        setSelectedServices([]);
-      }
-    }
-  }, [state, toast]);
+    if (state.message) status.current?.focus();
+  }, [state]);
+
+  // "Put this in the contact form" in the pricing section
+  useEffect(() => {
+    const onBrief = (e: Event) => {
+      const { message, service } = (e as CustomEvent<BriefDetail>).detail;
+      setValues((v) => ({ ...v, message }));
+      setServices((s) => (s.includes(service) ? s : [...s, service]));
+    };
+    window.addEventListener(BRIEF_EVENT, onBrief);
+    return () => window.removeEventListener(BRIEF_EVENT, onBrief);
+  }, []);
+
+  const set = (key: keyof typeof EMPTY) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setValues((v) => ({ ...v, [key]: e.target.value }));
+  const toggle = (service: string) =>
+    setServices((all) => (all.includes(service) ? all.filter((s) => s !== service) : [...all, service]));
 
   const whatsapp = whatsappHref(content);
   const email = content?.socials?.email || 'info@pkcreative.in';
+  const Heading = asPage ? 'h1' : 'h2';
 
   return (
-    <section id="contact" className="scroll-mt-20 bg-secondary py-16 md:py-24">
-      <div className="container mx-auto grid gap-10 px-4 md:grid-cols-[2fr_3fr] md:gap-16 md:px-6">
+    <section id="contact" className={`tone-violet ${asPage ? 'pb-20 pt-10 md:pb-28 md:pt-16' : 'band'}`}>
+      <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.15fr]">
         <div>
-          {!hideHeader && (
-            <>
-              <h2 className="font-headline text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
-                {plain(content?.contactSectionTitle, COPY.contactTitle)}
-              </h2>
-              <p className="mt-4 text-lg text-muted-foreground">{plain(content?.contactSectionDescription, COPY.contactDescription)}</p>
-            </>
-          )}
-          <dl className={hideHeader ? 'space-y-5' : 'mt-8 space-y-5'}>
+          <Heading className="display display-xl">{plain(content?.contactSectionTitle, COPY.contactTitle)}</Heading>
+          <p className="mt-5 max-w-md text-xl leading-relaxed text-muted-foreground">
+            {plain(content?.contactSectionDescription, COPY.contactDescription)}
+          </p>
+          <dl className="mt-10 space-y-6">
             {whatsapp && (
               <div>
-                <dt className="text-sm text-muted-foreground">WhatsApp</dt>
+                <dt className="text-muted-foreground">WhatsApp</dt>
                 <dd>
-                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="text-xl font-medium text-foreground underline underline-offset-4 hover:text-primary">
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={LINK}>
                     {content?.socials?.whatsapp?.startsWith('http') ? 'Start a chat' : formatPhone(content?.socials?.whatsapp || '')}
                   </a>
                 </dd>
               </div>
             )}
             <div>
-              <dt className="text-sm text-muted-foreground">Email</dt>
-              <dd>
-                <a href={`mailto:${email}`} className="text-xl font-medium text-foreground underline underline-offset-4 hover:text-primary">{email}</a>
-              </dd>
+              <dt className="text-muted-foreground">Email</dt>
+              <dd><a href={`mailto:${email}`} className={LINK}>{email}</a></dd>
             </div>
             <div>
-              <dt className="text-sm text-muted-foreground">Address</dt>
-              <dd className="text-xl font-medium text-foreground">
+              <dt className="text-muted-foreground">Address</dt>
+              <dd className="text-xl font-bold">
                 {addressLines(content).map((line) => (
                   <span key={line} className="block">{line}</span>
                 ))}
@@ -105,56 +84,74 @@ export default function ContactSection({ content, hideHeader = false }: { conten
           </dl>
         </div>
 
-        <form key={errorCount} ref={formRef} action={formAction} className={`space-y-5 ${state.error ? 'animate-shake' : ''}`}>
-          {/* Honeypot: hidden from people, filled in by spam bots */}
-          <div aria-hidden="true" className="absolute -left-[9999px]">
-            <label htmlFor="hp_field">Leave this field empty</label>
-            <input id="hp_field" name="hp_field" type="text" tabIndex={-1} autoComplete="off" />
-          </div>
-          <input type="hidden" name="services" value={JSON.stringify(selectedServices)} />
+        <form action={formAction} className="tone-paper relative space-y-6 self-start rounded-3xl p-5 sm:p-8 lg:p-10">
+          {state.message && (
+            <div
+              ref={status}
+              tabIndex={-1}
+              role={state.error ? 'alert' : 'status'}
+              className={`rounded-xl p-4 font-medium outline-none ${state.error ? 'animate-shake bg-red-100 text-red-900' : 'tone-lilac'}`}
+            >
+              {state.message}
+              {state.error && whatsapp && (
+                <>
+                  {' '}
+                  You can also <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="font-bold underline">message me on WhatsApp</a>.
+                </>
+              )}
+            </div>
+          )}
 
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="name">Name</Label>
-              <Input id="name" name="name" autoComplete="name" maxLength={100} required className={FIELD} />
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div>
+              <label htmlFor="name" className="mb-1.5 block font-bold">Name</label>
+              <input id="name" name="name" autoComplete="name" maxLength={100} required value={values.name} onChange={set('name')} className="field" />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="phone">Phone (optional)</Label>
-              <Input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={30} className={FIELD} />
+            <div>
+              <label htmlFor="phone" className="mb-1.5 block font-bold">Phone <span className="font-normal text-muted-foreground">(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={30} value={values.phone} onChange={set('phone')} className="field" />
             </div>
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input id="email" name="email" type="email" autoComplete="email" maxLength={200} required className={FIELD} />
+          <div>
+            <label htmlFor="email" className="mb-1.5 block font-bold">Email</label>
+            <input id="email" name="email" type="email" autoComplete="email" maxLength={200} required value={values.email} onChange={set('email')} className="field" />
           </div>
 
           <fieldset>
-            <legend className="mb-2 text-sm font-medium">What do you need?</legend>
+            <legend className="mb-2 font-bold">What do you need?</legend>
             <div className="flex flex-wrap gap-2">
-              {availableServices.map((service) => (
-                <button
-                  key={service}
-                  type="button"
-                  aria-pressed={selectedServices.includes(service)}
-                  onClick={() => handleServiceToggle(service)}
-                  className={`min-h-10 rounded-lg border px-4 text-sm ${
-                    selectedServices.includes(service)
-                      ? 'border-foreground bg-foreground text-background'
-                      : 'border-input bg-background text-foreground hover:border-foreground'
-                  }`}
-                >
-                  {service}
+              {SERVICES.map(({ title }) => (
+                <button key={title} type="button" aria-pressed={services.includes(title)} onClick={() => toggle(title)} className="chip">
+                  {title}
                 </button>
               ))}
             </div>
           </fieldset>
 
-          <div className="space-y-2">
-            <Label htmlFor="message">Message</Label>
-            <Textarea id="message" name="message" maxLength={5000} required className="min-h-[140px] rounded-lg bg-background text-base" />
+          <div>
+            <label htmlFor="message" className="mb-1.5 block font-bold">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              maxLength={5000}
+              required
+              rows={5}
+              value={values.message}
+              onChange={set('message')}
+              className="field resize-y py-3 leading-relaxed"
+            />
           </div>
 
-          <SubmitButton />
+          <button type="submit" disabled={pending} className="btn btn-solid w-full">
+            {pending ? 'Sending…' : 'Send message'}
+          </button>
+
+          {/* Honeypot: hidden from people, filled in by spam bots */}
+          <div aria-hidden="true" className="absolute -left-[9999px] !m-0">
+            <label htmlFor="hp_field">Leave this field empty</label>
+            <input id="hp_field" name="hp_field" type="text" tabIndex={-1} autoComplete="off" />
+          </div>
+          <input type="hidden" name="services" value={JSON.stringify(services)} />
         </form>
       </div>
     </section>

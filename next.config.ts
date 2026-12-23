@@ -67,6 +67,10 @@ const withSerwist = withSerwistInit({
   swSrc: 'src/app/sw.ts',
   swDest: 'public/sw.js',
   disable: process.env.NODE_ENV === 'development',
+  // Precache only what every visitor needs. Without these two lines the worker downloads every
+  // image in /public and the whole admin panel in the background on a first visit.
+  globPublicPatterns: ['icon-*.png'],
+  exclude: [/pk-admin/, /\.map$/, /^manifest.*\.js$/],
 });
 
 export default withSerwist(nextConfig);

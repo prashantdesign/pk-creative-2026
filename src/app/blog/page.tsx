@@ -5,8 +5,7 @@ import { getInitialSiteContent } from '@/lib/server-utils';
 import { buildMetadata, breadcrumbJsonLd, webPageJsonLd, absoluteUrl } from '@/lib/seo';
 import { POSTS, postsByCategory } from '@/lib/posts';
 import { CATEGORIES } from '@/content/categories';
-import Header from '@/components/public/header';
-import Footer from '@/components/public/footer';
+import SiteShell from '@/components/public/site-shell';
 import PageHero from '@/components/public/page-hero';
 import PostCard from '@/components/blog/post-card';
 import JsonLd from '@/components/json-ld';
@@ -28,7 +27,7 @@ export default async function BlogIndex() {
   const siteContent = await getInitialSiteContent();
   const latest = POSTS.slice(0, 12);
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <SiteShell content={siteContent} tone="sky">
       <JsonLd
         data={[
           webPageJsonLd({ name: 'Guides', description: 'PK Creative guides', path: '/blog', type: 'CollectionPage' }),
@@ -40,16 +39,14 @@ export default async function BlogIndex() {
           breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/blog' }]),
         ]}
       />
-      <Header content={siteContent} />
-      <main id="main-content" className="flex-1 pb-16">
-        <PageHero title="Grow with better websites" description="Straight answers on website cost, SEO, branding and marketing, written for Indian businesses." />
+        <PageHero tone="sky" title="Grow with better websites" description="Straight answers on website cost, SEO, branding and marketing, written for Indian businesses." />
 
-        <section aria-labelledby="topics" className="container mx-auto px-4 pt-4 md:px-6">
+        <section aria-labelledby="topics" className="wrap pt-10">
           <h2 id="topics" className="sr-only">Browse by topic</h2>
-          <ul className="flex flex-wrap justify-center gap-2">
+          <ul className="flex flex-wrap gap-2">
             {CATEGORIES.map((c) => (
               <li key={c.slug}>
-                <Link href={`/blog/category/${c.slug}`} className="inline-flex min-h-10 items-center rounded-full border border-border px-4 text-sm font-medium transition-colors hover:border-primary/40 hover:text-primary">
+                <Link href={`/blog/category/${c.slug}`} className="chip">
                   {c.name} <span className="ml-2 text-xs text-muted-foreground">{postsByCategory(c.slug).length}</span>
                 </Link>
               </li>
@@ -57,18 +54,18 @@ export default async function BlogIndex() {
           </ul>
         </section>
 
-        <section aria-labelledby="latest" className="container mx-auto px-4 py-12 md:px-6">
-          <h2 id="latest" className="mb-6 font-headline text-2xl font-bold tracking-tight">Latest guides</h2>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {latest.map((p, i) => <PostCard key={p.slug} post={p} index={i} />)}
+        <section aria-labelledby="latest" className="wrap py-12">
+          <h2 id="latest" className="display display-lg mb-8">Latest guides</h2>
+          <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+            {latest.map((p) => <PostCard key={p.slug} post={p} />)}
           </div>
         </section>
 
-        <div className="container mx-auto space-y-12 px-4 md:px-6">
+        <div className="wrap space-y-12">
           {CATEGORIES.map((c) => (
             <section key={c.slug} aria-labelledby={`cat-${c.slug}`}>
-              <div className="mb-4 flex flex-wrap items-end justify-between gap-2 border-b border-border pb-3">
-                <h2 id={`cat-${c.slug}`} className="font-headline text-xl font-bold tracking-tight">{c.name}</h2>
+              <div className="mb-4 flex flex-wrap items-end justify-between gap-2 border-b-2 border-foreground pb-3">
+                <h2 id={`cat-${c.slug}`} className="display display-md">{c.name}</h2>
                 <Link href={`/blog/category/${c.slug}`} className="text-sm font-semibold text-primary hover:underline">All {c.name.toLowerCase()} guides</Link>
               </div>
               <ul className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
@@ -79,8 +76,6 @@ export default async function BlogIndex() {
             </section>
           ))}
         </div>
-      </main>
-      <Footer content={siteContent} />
-    </div>
+    </SiteShell>
   );
 }

@@ -1,7 +1,12 @@
 import React from 'react';
-import type { SiteContent } from '@/types';
-import Header from '@/components/public/header';
-import Footer from '@/components/public/footer';
+import Link from 'next/link';
+import type { SiteContent, WebsiteProject } from '@/types';
+import { getPublicCollection, getWorkItems } from '@/lib/server-utils';
+import { toSiteItems } from '@/lib/sites';
+import SiteShell from '@/components/public/site-shell';
+import ServiceVisual from '@/components/public/service-visual';
+import Steps from '@/components/public/steps';
+import FAQSection from '@/components/public/faq-section';
 import JsonLd from '@/components/json-ld';
 import SectionHeader from '@/components/public/section-header';
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd, webPageJsonLd, SERVICE_LINKS } from '@/lib/seo';
@@ -39,7 +44,7 @@ interface SeoServicePageProps {
   area?: string;
 }
 
-export default function SeoServicePage({
+export default async function SeoServicePage({
   siteContent,
   keywordTitle,
   keywordSubtitle,
@@ -51,17 +56,13 @@ export default function SeoServicePage({
   description,
   area,
 }: SeoServicePageProps) {
-  if (siteContent?.isMaintenanceModeEnabled) {
-    return (
-      <div className="flex flex-col min-h-screen items-center justify-center text-center p-4">
-        <h1 className="text-4xl font-bold tracking-tight mb-4">Under Maintenance</h1>
-        <p className="text-muted-foreground">This site is being updated. Please check back soon.</p>
-      </div>
-    );
-  }
+  const [websites, items] = await Promise.all([
+    getPublicCollection<WebsiteProject>('pkcreative_websiteProjects'),
+    getWorkItems(),
+  ]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <SiteShell content={siteContent} tone="lilac">
       <JsonLd
         data={[
           webPageJsonLd({ name: keywordTitle, description, path }),
@@ -74,95 +75,77 @@ export default function SeoServicePage({
           ]),
         ]}
       />
-      <Header content={siteContent} />
 
-      <main id="main-content" className="flex-grow">
-        <section className="pb-12 pt-8 sm:pb-16 sm:pt-12">
-          <div className="container mx-auto px-4 md:px-6">
-            <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-              <a href="/" className="hover:text-primary">Home</a>
-              <span aria-hidden>/</span>
-              <a href="/services" className="hover:text-primary">Services</a>
+      <section className="tone-lilac overflow-clip">
+        <div className="wrap grid items-center gap-x-10 gap-y-10 pb-14 pt-6 md:pb-20 lg:grid-cols-2">
+          <div>
+            <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-muted-foreground">
+              <Link href="/services" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Services</Link>
               <span aria-hidden>/</span>
               <span className="text-foreground" aria-current="page">{keywordTitle}</span>
             </nav>
-            <h1 className="max-w-4xl font-headline text-4xl font-semibold tracking-tight text-foreground sm:text-6xl">{keywordTitle}</h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">{keywordSubtitle}</p>
+            <h1 className="display display-xl text-balance">{keywordTitle}</h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">{keywordSubtitle}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="/#contact" className="inline-flex min-h-12 items-center rounded-lg bg-primary px-6 font-medium text-primary-foreground hover:brightness-110">
-                Get a free quote
-              </a>
-              <a href="/work" className="inline-flex min-h-12 items-center rounded-lg border border-foreground/25 px-6 font-medium hover:border-foreground">
-                See our work
-              </a>
-            </div>
-            <p className="mt-10 max-w-2xl whitespace-pre-line border-t border-border pt-8 leading-relaxed text-foreground">{introductionText}</p>
-          </div>
-        </section>
-
-        <section className="bg-secondary py-16 md:py-20">
-          <div className="container mx-auto px-4 md:px-6">
-            <SectionHeader title="What you get" />
-            <dl className="grid gap-x-12 md:grid-cols-2">
-              {features.map((f) => (
-                <div key={f.title} className="border-t border-foreground/15 py-5">
-                  <dt className="font-headline text-lg font-semibold text-foreground">{f.title}</dt>
-                  <dd className="mt-1 text-muted-foreground">{f.description}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-
-        <section className="py-16 md:py-20">
-          <div className="container mx-auto px-4 md:px-6">
-            <SectionHeader title="How it goes" />
-            <ol className="max-w-3xl">
-              {processSteps.map((step, i) => (
-                <li key={step.title} className="grid grid-cols-[2.5rem_1fr] border-t border-border py-5">
-                  <span className="font-headline text-lg font-semibold text-muted-foreground">{i + 1}</span>
-                  <div>
-                    <h3 className="font-headline text-lg font-semibold text-foreground">{step.title}</h3>
-                    <p className="mt-1 text-muted-foreground">{step.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section className="py-16 md:py-20">
-          <div className="container mx-auto px-4 md:px-6">
-            <SectionHeader title="Questions people ask" />
-            <div className="max-w-3xl border-t border-border">
-              {faqs.map((faq) => (
-                <details key={faq.question} className="group border-b border-border">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-medium hover:text-primary [&::-webkit-details-marker]:hidden">
-                    {faq.question}
-                    <span aria-hidden className="text-2xl leading-none text-muted-foreground group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="whitespace-pre-line pb-5 leading-relaxed text-muted-foreground">{faq.answer}</p>
-                </details>
-              ))}
+              <Link href="/contact" className="btn btn-solid">Get a free quote</Link>
+              <Link href="/work" className="btn btn-line">See the work</Link>
             </div>
           </div>
-        </section>
+          <ServiceVisual path={path} sites={toSiteItems(websites)} items={items} />
+        </div>
+      </section>
 
-        <section className="bg-secondary py-12">
-          <div className="container mx-auto px-4 md:px-6">
-            <h2 className="mb-4 font-headline text-xl font-semibold">Other services</h2>
-            <ul className="grid grid-cols-2 gap-x-6 md:grid-cols-3">
-              {SERVICE_LINKS.filter((l) => l.href !== path).map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="flex min-h-11 items-center text-sm underline-offset-4 hover:text-primary hover:underline">{l.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      </main>
+      <section className="band">
+        <div className="wrap">
+          <p className="max-w-4xl whitespace-pre-line text-xl leading-relaxed md:text-2xl md:leading-relaxed">{introductionText}</p>
+        </div>
+      </section>
 
-      <Footer content={siteContent} />
-    </div>
+      <section className="tone-ink band">
+        <div className="wrap">
+          <SectionHeader title="What you get" />
+          <dl className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((f) => (
+              <div key={f.title}>
+                <dt className="font-headline text-xl font-extrabold tracking-tight">
+                  <span aria-hidden className="mb-4 block text-primary [&_svg]:h-8 [&_svg]:w-8">{f.icon}</span>
+                  {f.title}
+                </dt>
+                <dd className="mt-2 leading-relaxed text-muted-foreground">{f.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap">
+          <SectionHeader title="How it goes" />
+          <Steps steps={processSteps} />
+        </div>
+      </section>
+
+      <section className="tone-orange py-14 md:py-20">
+        <div className="wrap flex flex-wrap items-center justify-between gap-6">
+          <h2 className="display display-lg max-w-2xl">Tell me about your business</h2>
+          <Link href="/contact" className="btn btn-solid">Get a free quote</Link>
+        </div>
+      </section>
+
+      <FAQSection faqs={faqs} />
+
+      <section className="tone-lilac py-14 md:py-20">
+        <div className="wrap">
+          <h2 className="display display-md mb-6">Other services</h2>
+          <ul className="flex flex-wrap gap-3">
+            {SERVICE_LINKS.filter((l) => l.href !== path).map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="chip">{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </SiteShell>
   );
 }

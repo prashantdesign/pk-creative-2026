@@ -6,8 +6,7 @@ import { getInitialSiteContent } from '@/lib/server-utils';
 import { buildMetadata, breadcrumbJsonLd, faqJsonLd, absoluteUrl, SITE_URL } from '@/lib/seo';
 import { POSTS, getPost, wordCount } from '@/lib/posts';
 import { getCategory } from '@/content/categories';
-import Header from '@/components/public/header';
-import Footer from '@/components/public/footer';
+import SiteShell from '@/components/public/site-shell';
 import JsonLd from '@/components/json-ld';
 import RichText, { slugifyHeading } from '@/components/blog/rich-text';
 import { ArrowRight, Clock } from 'lucide-react';
@@ -42,7 +41,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   const sibling = post.related.filter((r) => r.href.startsWith('/blog/'));
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <SiteShell content={siteContent}>
       <JsonLd
         data={[
           {
@@ -70,23 +69,21 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           ]),
         ]}
       />
-      <Header content={siteContent} />
-      <main id="main-content" className="flex-1 pb-20">
-        <article className="container mx-auto max-w-3xl px-4 py-12 md:px-6 md:py-20">
-          <nav aria-label="Breadcrumb" className="mb-6 text-xs text-muted-foreground">
+        <article className="mx-auto w-full max-w-[46rem] px-4 pb-24 pt-8 md:px-6 md:pt-14">
+          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
             <Link href="/" className="hover:text-primary">Home</Link> / <Link href="/blog" className="hover:text-primary">Guides</Link> /{' '}
             <Link href={`/blog/category/${cat.slug}`} className="hover:text-primary">{cat.name}</Link>
           </nav>
-          <h1 className="font-headline text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl">{post.title}</h1>
+          <h1 className="display text-balance text-[clamp(2.1rem,5vw,3.5rem)]">{post.title}</h1>
           <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
             <Clock className="h-4 w-4" aria-hidden />
             <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
             <span>·</span> <span>{post.readMinutes} min read</span> <span>·</span> <span>By PK Creative</span>
           </p>
-          <p className="mt-8 text-lg leading-relaxed text-foreground/90"><RichText text={post.intro} /></p>
+          <p className="mt-8 text-xl leading-relaxed"><RichText text={post.intro} /></p>
 
           {post.sections.length > 3 && (
-            <nav aria-label="In this article" className="mt-8 rounded-2xl border border-border bg-secondary/30 p-5">
+            <nav aria-label="In this article" className="mt-8 rounded-2xl bg-secondary p-5 md:p-6">
               <p className="text-sm font-semibold">In this article</p>
               <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-muted-foreground">
                 {post.sections.map((s) => (
@@ -98,12 +95,12 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
           {post.sections.map((s) => (
             <section key={s.heading} className="mt-10" aria-labelledby={slugifyHeading(s.heading)}>
-              <h2 id={slugifyHeading(s.heading)} className="scroll-mt-24 font-headline text-2xl font-bold tracking-tight">{s.heading}</h2>
+              <h2 id={slugifyHeading(s.heading)} className="display display-md scroll-mt-24">{s.heading}</h2>
               {s.body.map((para, i) => (
-                <p key={i} className="mt-3 leading-relaxed text-muted-foreground"><RichText text={para} /></p>
+                <p key={i} className="mt-4 text-[1.0625rem] leading-relaxed text-foreground/85"><RichText text={para} /></p>
               ))}
               {s.list && (
-                <ul className="mt-4 list-disc space-y-2 pl-6 text-muted-foreground marker:text-primary">
+                <ul className="mt-4 list-disc space-y-2 pl-6 text-[1.0625rem] leading-relaxed text-foreground/85 marker:text-primary">
                   {s.list.map((li) => <li key={li}><RichText text={li} /></li>)}
                 </ul>
               )}
@@ -112,7 +109,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
           {post.faq && post.faq.length > 0 && (
             <section className="mt-12" aria-labelledby="faq">
-              <h2 id="faq" className="font-headline text-2xl font-bold tracking-tight">Frequently asked questions</h2>
+              <h2 id="faq" className="display display-md">Frequently asked questions</h2>
               <dl className="mt-4 divide-y divide-border">
                 {post.faq.map((f) => (
                   <div key={f.q} className="py-4">
@@ -130,16 +127,16 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
             ))}
           </ul>
 
-          <aside className="mt-14 rounded-3xl border border-primary/30 bg-primary/5 p-6 sm:p-8">
-            <h2 className="font-headline text-xl font-bold">Want this done for you?</h2>
+          <aside className="mt-14 tone-violet rounded-3xl p-6 sm:p-10">
+            <h2 className="display display-md">Want this done for you?</h2>
             <p className="mt-2 text-muted-foreground">PK Creative builds fast websites from ₹10,000 with an admin panel and SEO basics included. Tell us what you need and get a free quote within one business day.</p>
-            <Link href="/contact" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground">
+            <Link href="/contact" className="btn btn-solid mt-6">
               Get a free quote <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
             {internal.length > 0 && (
               <div className="mt-6 flex flex-wrap gap-3 text-sm">
                 {internal.map((r) => (
-                  <Link key={r.href} href={r.href} className="rounded-full border border-border px-4 py-1.5 hover:border-primary/40 hover:text-primary">{r.label}</Link>
+                  <Link key={r.href} href={r.href} className="chip">{r.label}</Link>
                 ))}
               </div>
             )}
@@ -147,7 +144,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
           {(sibling.length > 0 || moreInCategory.length > 0) && (
             <section className="mt-12" aria-labelledby="keep-reading">
-              <h2 id="keep-reading" className="font-headline text-xl font-bold">Keep reading</h2>
+              <h2 id="keep-reading" className="display display-md">Keep reading</h2>
               <ul className="mt-4 space-y-2">
                 {(sibling.length ? sibling : moreInCategory.map((p) => ({ label: p.title, href: `/blog/${p.slug}` }))).map((r) => (
                   <li key={r.href}><Link href={r.href} className="text-primary hover:underline">{r.label}</Link></li>
@@ -157,8 +154,6 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
             </section>
           )}
         </article>
-      </main>
-      <Footer content={siteContent} />
-    </div>
+    </SiteShell>
   );
 }

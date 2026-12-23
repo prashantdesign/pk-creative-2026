@@ -2,8 +2,8 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { getInitialSiteContent } from '@/lib/server-utils';
 import { buildMetadata, breadcrumbJsonLd, webPageJsonLd } from '@/lib/seo';
-import Header from '@/components/public/header';
-import Footer from '@/components/public/footer';
+import SiteShell from '@/components/public/site-shell';
+import { ServiceRows } from '@/components/public/services-section';
 import PageHero from '@/components/public/page-hero';
 import JsonLd from '@/components/json-ld';
 
@@ -18,8 +18,8 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const services = [
-  { title: 'Website Design in Ahmedabad', href: '/services/website-design-ahmedabad', text: 'Custom, fast websites with a built-in admin panel for Ahmedabad businesses.' },
-  { title: 'Website Design in Rajasthan', href: '/services/website-design-rajasthan', text: 'Booking-ready websites for hotels, homestays and local brands across Rajasthan.' },
+  { title: 'Websites, Ahmedabad', href: '/services/website-design-ahmedabad', text: 'Custom, fast websites with a built-in admin panel for Ahmedabad businesses.' },
+  { title: 'Websites, Rajasthan', href: '/services/website-design-rajasthan', text: 'Booking-ready websites for hotels, homestays and local brands across Rajasthan.' },
   { title: 'UI/UX Design', href: '/services/ui-ux-design', text: 'Screens, user flows and prototypes, planned before any code is written.' },
   { title: 'Branding', href: '/services/branding', text: 'Logo, colours, type and the rules for using them.' },
   { title: 'Graphic Design', href: '/services/graphic-design', text: 'Packaging, print, social creatives and campaign visuals.' },
@@ -30,34 +30,23 @@ const services = [
 export default async function ServicesIndexPage() {
   const siteContent = await getInitialSiteContent();
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <SiteShell content={siteContent} tone="lilac">
       <JsonLd
         data={[
           webPageJsonLd({ name: 'Services', description: 'All PK Creative services', path: '/services', type: 'CollectionPage' }),
           breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }]),
         ]}
       />
-      <Header content={siteContent} />
-      <main id="main-content" className="flex-1 pb-16">
         <PageHero
+          tone="lilac"
           title="Services"
           description="Websites, branding, design, social media and SEO. Pick one, or ask for them together."
         />
-        <section className="container mx-auto px-4 pb-12 md:px-6">
-          <ul className="border-t border-border">
-            {services.map((s) => (
-              <li key={s.href} className="border-b border-border">
-                <a href={s.href} className="group grid gap-1 py-6 md:grid-cols-[1fr_1.5fr_auto] md:items-baseline md:gap-8">
-                  <h2 className="font-headline text-2xl font-semibold group-hover:text-primary">{s.title}</h2>
-                  <p className="text-muted-foreground">{s.text}</p>
-                  <span aria-hidden className="hidden text-muted-foreground group-hover:text-primary md:block">→</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+        <section className="tone-lilac pb-20 md:pb-32">
+          <div className="wrap">
+            <ServiceRows services={services} heading="h2" />
+          </div>
         </section>
-      </main>
-      <Footer content={siteContent} />
-    </div>
+    </SiteShell>
   );
 }

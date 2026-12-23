@@ -1,5 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { FirebaseClientProvider } from '@/firebase';
+import { ThemeProvider } from '@/components/theme-provider';
+import { Toaster } from '@/components/ui/toaster';
 import ClientAdminLayout from './client-layout';
 
 export const metadata: Metadata = {
@@ -9,5 +12,13 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return <ClientAdminLayout>{children}</ClientAdminLayout>;
+  // Firebase, the live theme and toasts are only needed here: public pages are plain server-rendered HTML.
+  return (
+    <FirebaseClientProvider>
+      <ThemeProvider>
+        <ClientAdminLayout>{children}</ClientAdminLayout>
+        <Toaster />
+      </ThemeProvider>
+    </FirebaseClientProvider>
+  );
 }

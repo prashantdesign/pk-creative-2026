@@ -1,41 +1,81 @@
 import React from 'react';
-import Header from '@/components/public/header';
-import Footer from '@/components/public/footer';
-import { Metadata } from 'next';
-import WorkTabs from './work-tabs';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import type { WebsiteProject } from '@/types';
+import { getInitialSiteContent, getPublicCollection, getWorkItems } from '@/lib/server-utils';
+import { toSiteItems } from '@/lib/sites';
+import { absoluteUrl, buildMetadata, breadcrumbJsonLd, webPageJsonLd } from '@/lib/seo';
+import SiteShell from '@/components/public/site-shell';
 import PageHero from '@/components/public/page-hero';
+import SectionHeader from '@/components/public/section-header';
+import { SiteGrid } from '@/components/public/site-card';
+import WorkGrid from '@/components/public/work-grid';
 import JsonLd from '@/components/json-ld';
-import { buildMetadata, breadcrumbJsonLd, webPageJsonLd } from '@/lib/seo';
 
 export const revalidate = 300;
 
 export const metadata: Metadata = buildMetadata({
   title: 'Our Work | Website, Branding & Design Portfolio | PK Creative',
-  description: 'Browse the PK Creative portfolio: websites, branding, UI/UX and graphic design projects delivered for modern brands across India.',
+  description: 'Browse the PK Creative portfolio: websites for hotels, safaris and a music academy, plus notebook, T-shirt and social media design.',
   path: '/work',
   keywords: ['web design portfolio', 'branding portfolio', 'PK Creative projects'],
 });
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const [content, websites, items] = await Promise.all([
+    getInitialSiteContent(),
+    getPublicCollection<WebsiteProject>('pkcreative_websiteProjects'),
+    getWorkItems(),
+  ]);
+  const sites = toSiteItems(websites);
+  const clients = sites.filter((s) => !s.own);
+  const own = sites.filter((s) => s.own);
+
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <SiteShell content={content} tone="ink">
       <JsonLd
         data={[
           webPageJsonLd({ name: 'Our Work', description: 'PK Creative portfolio', path: '/work', type: 'CollectionPage' }),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(`/work/${p.slug}`), name: p.title })),
+          },
           breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }]),
         ]}
       />
-      <Header />
-      <main id="main-content" className="flex-1 pb-16">
-        <PageHero
-          title="Work"
-          description="Packaging, print, social media and identity work."
-        />
-        <section className="container mx-auto px-4 py-12 md:px-6 md:py-16">
-            <WorkTabs />
+      <PageHero tone="ink" title="Work" description="Websites you can visit, and print, packaging and social design.">
+        <div className="flex flex-wrap gap-3">
+          <a href="#websites" className="btn btn-solid">Websites</a>
+          {items.length > 0 && <a href="#design" className="btn btn-line">Design</a>}
+          <Link href="/gallery" className="btn btn-line">Gallery</Link>
+        </div>
+      </PageHero>
+
+      <section id="websites" className="band">
+        <div className="wrap">
+          <SectionHeader title="Websites" />
+          <SiteGrid sites={clients} />
+        </div>
+      </section>
+
+      {items.length > 0 && (
+        <section id="design" className="band tone-lilac">
+          <div className="wrap">
+            <SectionHeader title="Print, packaging and social" />
+            <WorkGrid items={items} />
+          </div>
         </section>
-      </main>
-      <Footer />
-    </div>
+      )}
+
+      {own.length > 0 && (
+        <section id="own" className="band">
+          <div className="wrap">
+            <SectionHeader title="My own sites" />
+            <SiteGrid sites={own} />
+          </div>
+        </section>
+      )}
+    </SiteShell>
   );
 }

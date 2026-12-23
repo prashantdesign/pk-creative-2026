@@ -1,8 +1,7 @@
 import React from 'react';
-import Header from '@/components/public/header';
-import Footer from '@/components/public/footer';
+import SiteShell from '@/components/public/site-shell';
 import TeamGrid from './team-grid';
-import { getPublicCollection } from '@/lib/server-utils';
+import { getInitialSiteContent, getPublicCollection } from '@/lib/server-utils';
 import type { TeamMember } from '@/types';
 import PageHero from '@/components/public/page-hero';
 import JsonLd from '@/components/json-ld';
@@ -19,26 +18,23 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function TeamPage() {
-  const members = await getPublicCollection<TeamMember>('pkcreative_teamMembers');
+  const [siteContent, members] = await Promise.all([getInitialSiteContent(), getPublicCollection<TeamMember>('pkcreative_teamMembers')]);
   return (
-    <div className="flex min-h-screen flex-col">
+    <SiteShell content={siteContent} tone="sky">
       <JsonLd
         data={[
           webPageJsonLd({ name: 'Our Team', description: 'The PK Creative team', path: '/team', type: 'AboutPage' }),
           breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Team', path: '/team' }]),
         ]}
       />
-      <Header />
-      <main id="main-content" className="flex-1 pb-16">
         <PageHero
+          tone="sky"
           title="Who you'll work with"
           description="The people who design and build your project."
         />
-        <section className="container mx-auto px-4 py-8 md:px-6">
+        <section className="wrap py-14 md:py-20">
             <TeamGrid members={members} />
         </section>
-      </main>
-      <Footer />
-    </div>
+    </SiteShell>
   );
 }

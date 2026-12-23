@@ -1,28 +1,39 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
 import { getInitialSiteContent } from '@/lib/server-utils';
-import { SERVICE_LINKS } from '@/lib/seo';
-import Header from '@/components/public/header';
-import Footer from '@/components/public/footer';
+import SiteShell from '@/components/public/site-shell';
 
 export const metadata: Metadata = { title: 'Page not found | PK Creative', robots: { index: false, follow: true } };
 
 export default async function NotFound() {
-  const siteContent = await getInitialSiteContent();
+  const content = await getInitialSiteContent();
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <Header content={siteContent} />
-      <main id="main-content" className="container mx-auto flex flex-1 flex-col items-center justify-center px-4 py-24 text-center">
-        <p className="font-headline text-7xl font-semibold text-primary sm:text-8xl">404</p>
-        <h1 className="mt-4 font-headline text-3xl font-semibold tracking-tight sm:text-4xl">Page not found</h1>
-        <p className="mt-3 max-w-md text-muted-foreground">The page you are looking for does not exist or has moved. Try one of these instead.</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <a href="/" className="rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground">Back to home</a>
-          {SERVICE_LINKS.slice(0, 4).map((l) => (
-            <a key={l.href} href={l.href} className="rounded-lg border border-border px-5 py-3 text-sm font-medium hover:border-primary/40 hover:text-primary">{l.label}</a>
-          ))}
+    <SiteShell content={content} tone="violet">
+      <section className="tone-violet overflow-clip">
+        <div className="wrap grid items-center gap-12 py-14 md:grid-cols-[1.2fr_1fr] md:py-24">
+          <div>
+            <h1 className="display display-xl">This page doesn&apos;t exist</h1>
+            <p className="mt-5 max-w-md text-xl leading-relaxed text-muted-foreground">
+              It may have moved, or the link may be wrong. The notebook has a point, though.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/" className="btn btn-solid">Go to the home page</Link>
+              <Link href="/work" className="btn btn-line">See the work</Link>
+              <Link href="/services" className="btn btn-line">Services</Link>
+            </div>
+          </div>
+          <Image
+            src="/desk/notebook-orange.webp"
+            alt="Orange notebook with the words The best is yet to come"
+            width={620}
+            height={865}
+            priority
+            sizes="(max-width: 767px) 60vw, 26rem"
+            className="mx-auto h-auto w-[60%] max-w-[26rem] rotate-6 drop-shadow-2xl md:w-full"
+          />
         </div>
-      </main>
-      <Footer content={siteContent} />
-    </div>
+      </section>
+    </SiteShell>
   );
 }

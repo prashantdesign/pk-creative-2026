@@ -8,14 +8,14 @@ export default function TeamGrid({ members }: { members: TeamMember[] }) {
   }
 
   return (
-    <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-8 lg:grid-cols-4">
+    <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {members.map((m) => (
         <li key={m.id}>
           {m.photoUrl && (
-            <img src={imgSrc(m.photoUrl, 600)} alt={m.name} className="aspect-[4/5] w-full rounded-xl bg-secondary object-cover" />
+            <img src={imgSrc(m.photoUrl, 600)} alt={m.name} className="aspect-[4/5] w-full rounded-2xl bg-secondary object-cover" />
           )}
-          <h2 className="mt-3 font-headline text-lg font-semibold">{m.name}</h2>
-          <p className="text-sm text-muted-foreground">{m.designation}</p>
+          <h2 className="display display-md mt-4">{m.name}</h2>
+          <p className="text-lg text-muted-foreground">{m.designation}</p>
         </li>
       ))}
     </ul>

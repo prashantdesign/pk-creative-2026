@@ -5,7 +5,7 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 240 3% 12%;
+    --foreground: 262 34% 10%;
 
     --card: 0 0% 100%;
     --card-foreground: 240 3% 12%;
@@ -14,7 +14,8 @@
     --popover-foreground: 240 3% 12%;
 
     --primary: 258 100% 58%;
-    --primary-text: 258 100% 58%;
+    --primary-text: 258 100% 54%;
+    --primary-hover: 258 84% 48%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 240 5% 96%;
@@ -29,8 +30,8 @@
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 240 6% 88%;
-    --input: 240 6% 84%;
+    --border: 262 14% 88%;
+    --input: 262 10% 58%;
     --ring: 258 100% 58%;
 
     --radius: 1.25rem;
@@ -46,8 +47,8 @@
   }
 
   .dark {
-    --background: 0 0% 0%;
-    --foreground: 240 5% 96%;
+    --background: 262 40% 5%;
+    --foreground: 262 30% 96%;
 
     --card: 240 3% 11%;
     --card-foreground: 240 5% 96%;
@@ -57,7 +58,8 @@
 
     /* Button fills need white-on-violet >= 4.5:1 (5.38); violet text needs a lighter tone on the dark page (6.1:1) */
     --primary: 258 100% 62%;
-    --primary-text: 258 100% 74%;
+    --primary-text: 258 100% 78%;
+    --primary-hover: 258 100% 68%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 240 3% 11%;
@@ -115,13 +117,6 @@
   h1 { text-wrap: balance; }
   h2, h3 { text-wrap: balance; }
 
-  .animation-delay-300 {
-    animation-delay: 300ms;
-  }
-  .animation-delay-600 {
-    animation-delay: 600ms;
-  }
-
   .no-animations * {
     animation: none !important;
     transition: none !important;
@@ -138,22 +133,6 @@
   @keyframes loader-in { from { opacity: 0; } to { opacity: 1; } }
   .animate-loader-in { animation: loader-in 0.25s ease-out 0.3s both; }
 
-  @keyframes fade-in-up {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .animate-fade-in-up {
-    animation: fade-in-up 0.5s ease-out forwards;
-    opacity: 0;
-  }
-
   @keyframes shake {
     0%, 100% { transform: translateX(0); }
     25% { transform: translateX(-6px); }
@@ -163,23 +142,7 @@
     animation: shake 0.2s ease-in-out 0s 2;
   }
 
-  /* ---- Marquee ---- */
-  @keyframes marquee-x {
-    from { transform: translateX(0); }
-    to { transform: translateX(calc(-100% - var(--gap, 3rem))); }
-  }
-
-  /* ---- Gradient / brand text ---- */
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(120deg, hsl(var(--foreground)) 0%, hsl(var(--foreground)) 35%, hsl(var(--primary)) 100%);
-  }
-  .text-gradient-primary {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(120deg, hsl(258 100% 68%), hsl(280 90% 66%), hsl(230 90% 66%));
-  }
-
-  /* ---- Decorative backgrounds ---- */
+  /* ---- Admin login background ---- */
   .bg-grid {
     background-image:
       linear-gradient(to right, hsl(var(--border) / 0.6) 1px, transparent 1px),
@@ -188,32 +151,8 @@
     -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
     mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
   }
-  .bg-dots {
-    background-image: radial-gradient(hsl(var(--muted-foreground) / 0.25) 1px, transparent 1px);
-    background-size: 22px 22px;
-  }
-  .bg-noise {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
-  }
-
-  /* ---- Glow helpers ---- */
-  .glow-primary {
-    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.14), 0 20px 60px -18px hsl(var(--primary) / 0.4);
-  }
-  .glow-ring:hover {
-    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.35), 0 24px 70px -20px hsl(var(--primary) / 0.55);
-  }
-
-  /* ---- Misc ---- */
-  .perspective-1000 { perspective: 1000px; }
-  .preserve-3d { transform-style: preserve-3d; }
-  .backface-hidden { backface-visibility: hidden; }
-
   /* ---- Light, CSS-only motion (no JS, never hides content before load) ---- */
   @media (prefers-reduced-motion: no-preference) {
-    @keyframes hero-settle { from { transform: scale(1.045); } to { transform: scale(1); } }
-    .hero-settle { animation: hero-settle 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
-
     @keyframes card-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     .card-rise { animation: card-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 70ms); }
 
@@ -231,4 +170,174 @@
       transition-duration: 0.001ms !important;
     }
   }
+}
+
+/* ------------------------------------------------------------------------- */
+/* Public site                                                               */
+/* ------------------------------------------------------------------------- */
+
+@layer components {
+  /* One content width and gutter for every section */
+  .wrap {
+    width: 100%;
+    max-width: 86rem;
+    margin-inline: auto;
+    padding-inline: max(clamp(1rem, 4vw, 3.5rem), env(safe-area-inset-left, 0px));
+  }
+  .band { padding-block: clamp(4rem, 9vw, 8rem); }
+
+  .display {
+    @apply font-headline font-extrabold text-foreground;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+  .display-xl { font-size: clamp(2.5rem, 5.6vw, 5.25rem); line-height: 0.98; }
+  .display-lg { font-size: clamp(2.1rem, 4.6vw, 4rem); }
+  .display-md { font-size: clamp(1.5rem, 2.4vw, 2.1rem); letter-spacing: -0.025em; line-height: 1.1; }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 text-base font-bold;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.6; cursor: progress; }
+  .btn-solid { @apply bg-primary text-primary-foreground; }
+  .btn-solid:hover { background: hsl(var(--primary-hover)); }
+  .btn-line { @apply text-foreground; border: 1.5px solid hsl(var(--foreground) / 0.35); }
+  .btn-line:hover { border-color: hsl(var(--foreground)); }
+
+  .chip {
+    @apply inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-[0.9375rem] font-medium text-foreground;
+    border: 1.5px solid hsl(var(--foreground) / 0.25);
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .chip:hover { border-color: hsl(var(--foreground)); }
+  .chip[aria-pressed='true'], .chip[aria-checked='true'], .chip:has(input:checked) {
+    background: hsl(var(--foreground));
+    border-color: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+  .chip:has(input:focus-visible) { outline: 3px solid hsl(var(--ring)); outline-offset: 2px; }
+
+  .field {
+    @apply w-full rounded-xl px-4 text-base text-foreground;
+    background: hsl(var(--field, var(--background)));
+    border: 1.5px solid hsl(var(--input));
+    min-height: 3.25rem;
+  }
+  .field:focus { outline: 3px solid hsl(var(--ring) / 0.45); border-color: hsl(var(--ring)); }
+  .field[aria-invalid='true'] { border-color: hsl(var(--destructive)); }
+
+  .site a:focus-visible, .site button:focus-visible, .site summary:focus-visible {
+    outline: 3px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  /* --- Colour fields. Each one re-points the theme tokens, so anything placed inside just works.
+         The colours come from the work: violet is the brand, the rest are notebook covers. --- */
+  .tone-violet, .tone-lilac, .tone-orange, .tone-sky, .tone-ink, .tone-page, .tone-paper {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+  .tone-violet {
+    --background: 258 100% 58%; --foreground: 0 0% 100%; --muted-foreground: 256 100% 93%;
+    --primary: 0 0% 100%; --primary-foreground: 258 90% 40%; --primary-hover: 258 100% 94%; --primary-text: 0 0% 100%;
+    --border: 256 100% 74%; --input: 256 100% 82%; --ring: 0 0% 100%; --field: 258 84% 50%; --secondary: 258 84% 50%;
+  }
+  .tone-lilac {
+    --background: 274 66% 87%; --foreground: 262 42% 13%; --muted-foreground: 264 26% 29%;
+    --primary: 262 42% 13%; --primary-foreground: 0 0% 100%; --primary-hover: 262 42% 24%; --primary-text: 258 90% 42%;
+    --border: 268 34% 70%; --ring: 258 100% 45%; --secondary: 274 60% 81%;
+  }
+  .tone-orange {
+    --background: 27 88% 60%; --foreground: 262 42% 11%; --muted-foreground: 262 34% 17%;
+    --primary: 262 42% 11%; --primary-foreground: 0 0% 100%; --primary-hover: 262 42% 24%; --primary-text: 262 42% 11%;
+    --border: 24 62% 44%; --ring: 262 42% 11%; --secondary: 27 84% 54%;
+  }
+  .tone-sky {
+    --background: 189 54% 78%; --foreground: 262 42% 11%; --muted-foreground: 262 26% 25%;
+    --primary: 262 42% 11%; --primary-foreground: 0 0% 100%; --primary-hover: 262 42% 24%; --primary-text: 258 90% 38%;
+    --border: 190 32% 56%; --ring: 258 100% 45%; --secondary: 189 48% 71%;
+  }
+  .tone-ink {
+    --background: 262 38% 8%; --foreground: 262 40% 97%; --muted-foreground: 260 16% 72%;
+    --primary: 258 100% 62%; --primary-foreground: 0 0% 100%; --primary-hover: 258 100% 68%; --primary-text: 258 100% 80%;
+    --border: 262 20% 24%; --input: 262 14% 46%; --ring: 258 100% 78%; --secondary: 262 28% 14%;
+  }
+  /* A white sheet laid on a colour field */
+  .tone-paper {
+    --background: 0 0% 100%; --foreground: 262 34% 10%; --muted-foreground: 262 8% 38%;
+    --primary: 258 100% 58%; --primary-foreground: 0 0% 100%; --primary-hover: 258 84% 48%; --primary-text: 258 100% 54%;
+    --border: 262 14% 88%; --input: 262 10% 58%; --ring: 258 100% 58%; --field: 0 0% 100%; --secondary: 262 24% 96%;
+  }
+  .dark .tone-lilac {
+    --background: 268 34% 17%; --foreground: 270 60% 95%; --muted-foreground: 268 24% 76%;
+    --primary: 274 66% 87%; --primary-foreground: 262 42% 13%; --primary-hover: 0 0% 100%; --primary-text: 274 80% 84%;
+    --border: 268 22% 32%; --ring: 274 66% 87%; --secondary: 268 30% 23%;
+  }
+  .dark .tone-orange {
+    --background: 22 62% 21%; --foreground: 30 80% 95%; --muted-foreground: 28 44% 80%;
+    --primary: 27 88% 62%; --primary-foreground: 262 42% 11%; --primary-hover: 27 92% 72%; --primary-text: 27 88% 68%;
+    --border: 22 40% 34%; --ring: 27 88% 62%; --secondary: 22 54% 27%;
+  }
+  .dark .tone-sky {
+    --background: 194 44% 16%; --foreground: 189 50% 94%; --muted-foreground: 189 24% 76%;
+    --primary: 189 54% 78%; --primary-foreground: 262 42% 11%; --primary-hover: 0 0% 100%; --primary-text: 189 54% 78%;
+    --border: 194 28% 30%; --ring: 189 54% 78%; --secondary: 194 38% 22%;
+  }
+
+  /* --- The desk: real pieces that can be picked up and moved --- */
+  .desk { position: relative; container-type: inline-size; user-select: none; -webkit-user-select: none; }
+  .desk-item {
+    position: absolute;
+    left: var(--mx); top: var(--my); width: var(--mw);
+    transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--r, 0deg));
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    touch-action: pan-y;
+    -webkit-touch-callout: none;
+  }
+  .desk-item[data-held='true'] { transition: none; }
+  .desk-item > * { transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  .desk-item:hover > * { scale: 1.025; }
+  .desk-item[data-held='true'] > * { scale: 1.05; }
+  .desk-item img { -webkit-user-drag: none; }
+  .desk-item .cutout { filter: drop-shadow(0 14px 16px rgb(18 6 48 / 0.38)); }
+  .desk-item[data-phone='off'] { display: none; }
+  @media (min-width: 768px) {
+    .desk-item, .desk-item[data-phone='off'] { display: block; left: var(--x); top: var(--y); width: var(--w); }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .desk[data-live='true'] .desk-item { cursor: grab; }
+    .desk[data-live='true'] .desk-item[data-held='true'] { cursor: grabbing; }
+  }
+
+  /* --- Device frames --- */
+  .browser { overflow: hidden; border-radius: 0.7rem; background: #fff; box-shadow: 0 24px 48px -18px rgb(18 6 48 / 0.5), 0 0 0 1px rgb(18 6 48 / 0.12); }
+  .browser-bar { display: flex; align-items: center; gap: 0.4rem; height: 1.75rem; padding-inline: 0.75rem; background: #ece9f1; color: #4a4356; font-size: 0.75rem; }
+  .browser-bar i { width: 0.55rem; height: 0.55rem; border-radius: 99px; background: #c5bfd0; }
+  .browser-bar span { margin-inline: auto; padding-right: 2.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .phone { overflow: hidden; border-radius: 9% / 4.4%; border: 0.34rem solid #17131f; background: #17131f; box-shadow: 0 24px 40px -14px rgb(18 6 48 / 0.55); }
+  .phone img { border-radius: 6% / 3%; }
+
+  /* The page inside the frame scrolls as the frame crosses the screen, or on hover where that is unsupported */
+  .frame-view { position: relative; overflow: hidden; container-type: size; }
+  .frame-view img { position: absolute; inset: 0 0 auto 0; width: 100%; height: auto; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes page-scroll { from { transform: translateY(0); } to { transform: translateY(calc(-100% + 100cqh)); } }
+  @keyframes half-scroll { from { transform: translateY(0); } to { transform: translateY(calc((-100% + 100cqh) * 0.6)); } }
+  @supports (animation-timeline: view()) {
+    .site-card { view-timeline: --card block; }
+    .site-card .frame-view img { animation: half-scroll linear both; animation-timeline: --card; animation-range: contain 25% exit 60%; }
+  }
+  @supports not (animation-timeline: view()) {
+    .site-card .frame-view img { transition: transform 5s cubic-bezier(0.3, 0, 0.3, 1); }
+    .site-card:hover .frame-view img, .site-card:focus-within .frame-view img { transform: translateY(calc((-100% + 100cqh) * 0.6)); }
+  }
+
+  /* Pieces drop onto the desk. Text is never animated, so nothing waits to be read. */
+  @keyframes desk-drop { from { opacity: 0; translate: 0 -36px; rotate: 5deg; } to { opacity: 1; translate: 0 0; rotate: 0deg; } }
+  .desk[data-drop='true'] .desk-item { animation: desk-drop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i) * 80ms); }
 }
