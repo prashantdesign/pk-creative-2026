@@ -27,7 +27,17 @@ export default function Motion() {
       el.setAttribute('data-wait', '');
       seen.observe(el);
     });
+    // Soft light under the pointer on `.spot` tiles
+    const light = (e: PointerEvent) => {
+      const tile = e.pointerType === 'mouse' && (e.target as Element).closest?.<HTMLElement>('.spot');
+      if (!tile) return;
+      const box = tile.getBoundingClientRect();
+      tile.style.setProperty('--mx', `${e.clientX - box.left}px`);
+      tile.style.setProperty('--my', `${e.clientY - box.top}px`);
+    };
+    document.addEventListener('pointermove', light, { passive: true });
     return () => {
+      document.removeEventListener('pointermove', light);
       seen.disconnect();
       waiting.forEach((el) => el.removeAttribute('data-wait'));
     };

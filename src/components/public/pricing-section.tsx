@@ -1,4 +1,5 @@
 import React from 'react';
+import Words from '@/components/public/words';
 import { Layout, MessageSquareText, Search, Smartphone, SquarePen } from 'lucide-react';
 import type { SiteContent } from '@/types';
 import BriefBuilder from '@/components/public/brief-builder';
@@ -19,8 +20,8 @@ export default function PricingSection({ content }: { content: SiteContent | nul
   return (
     <section id="pricing" className="tone-mist band">
       <div className="wrap">
-        <div className="reveal text-center">
-          <h2 className="display text-[clamp(2.75rem,8.4vw,7rem)] !tracking-[-0.045em]">Websites from ₹10,000</h2>
+        <div className="reveal by-word grow text-center">
+          <h2 className="display text-[clamp(2.75rem,8.4vw,7rem)] !tracking-[-0.045em]"><Words text="Websites from ₹10,000" /></h2>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
             That covers a landing page or business website, usually live in 7 to 10 business days. Online shops and web apps are
             quoted after we talk, and usually take 3 to 6 weeks.
@@ -30,12 +31,12 @@ export default function PricingSection({ content }: { content: SiteContent | nul
         <ul className="mb-20 mt-14 grid grid-cols-2 gap-x-6 gap-y-10 md:mb-28 md:grid-cols-5">
           {INCLUDED.map(({ icon: Icon, text }, i) => (
             <li key={text} className={`reveal text-center ${i === 4 ? 'col-span-2 md:col-span-1' : ''}`} style={{ '--i': i } as React.CSSProperties}>
-              <Icon aria-hidden strokeWidth={1.4} className="mx-auto h-9 w-9 text-primary" />
+              <Icon aria-hidden strokeWidth={1.4} className="draw mx-auto h-9 w-9 text-primary" />
               <p className="mx-auto mt-4 max-w-[11rem] text-balance font-medium leading-snug">{text}</p>
             </li>
           ))}
         </ul>
-        <h3 className="display display-lg reveal mb-8 text-center md:mb-12">Tell me what you have in mind</h3>
+        <h3 className="display display-lg reveal by-word mb-8 text-center md:mb-12"><Words text="Tell me what you have in mind" /></h3>
         <div className="reveal"><BriefBuilder whatsappNumber={number} /></div>
       </div>
     </section>

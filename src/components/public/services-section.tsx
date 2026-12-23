@@ -25,8 +25,8 @@ export function ServiceTiles({ services, heading: Heading = 'h3' }: { services: 
         const wide = services.length === 7 && (i < 2 || i > 4);
         return (
           <li key={s.href} className={`reveal ${wide ? 'lg:col-span-3' : 'lg:col-span-2'}`} style={{ '--i': i % 3 } as React.CSSProperties}>
-            <Link href={s.href} className="tile group flex h-full flex-col p-7 transition-transform duration-700 ease-out-expo hover:scale-[1.02] md:p-8">
-              <Icon aria-hidden strokeWidth={1.5} className="h-10 w-10 text-primary" />
+            <Link href={s.href} className="tile spot group flex h-full flex-col p-7 transition-transform duration-700 ease-out-expo hover:scale-[1.02] md:p-8">
+              <Icon aria-hidden strokeWidth={1.5} className="draw h-10 w-10 text-primary" />
               <Heading className="display display-md mt-10">{s.title}</Heading>
               <p className="mt-2 leading-relaxed text-muted-foreground">{s.text}</p>
               <span className="more mt-auto pt-6"><MoreLabel>Learn more<span className="sr-only"> about {s.title}</span></MoreLabel></span>

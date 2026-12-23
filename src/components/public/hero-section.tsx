@@ -1,4 +1,5 @@
 import React from 'react';
+import Words from '@/components/public/words';
 import { WhatsAppIcon } from '@/components/public/icons';
 import Image from 'next/image';
 import type { SiteContent } from '@/types';
@@ -20,7 +21,7 @@ export default function HeroSection({ content, sites }: { content: SiteContent |
 
   const copy = (
     <div className="stage-copy wrap">
-      <h1 className="display display-xl settle mx-auto max-w-5xl">{plain(content?.heroTitle, COPY.heroTitle)}</h1>
+      <h1 className="display display-xl settle-words mx-auto max-w-5xl"><Words text={plain(content?.heroTitle, COPY.heroTitle)} /></h1>
       <p className="settle mx-auto mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-muted-foreground md:text-[1.3125rem]" style={{ '--i': 1 } as React.CSSProperties}>
         {plain(content?.heroSubtitle, COPY.heroSubtitle)}
       </p>

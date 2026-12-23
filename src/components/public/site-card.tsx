@@ -8,7 +8,7 @@ import { Laptop, Phone } from '@/components/public/frames';
 /** One website: name on top, the site itself on a device below. The page scrolls as you pass it. */
 export default function SiteCard({ site }: { site: SiteItem }) {
   return (
-    <a href={site.url} target="_blank" rel="noopener noreferrer" className="site-card tile group flex h-full flex-col items-center text-center">
+    <a href={site.url} target="_blank" rel="noopener noreferrer" className="site-card tile spot group flex h-full flex-col items-center text-center">
       <div className="px-6 pt-10 md:pt-12">
         <h3 className="display text-[clamp(1.75rem,3vw,2.5rem)]">{site.name}</h3>
         {site.about && <p className="mt-2 text-muted-foreground md:text-lg">{site.about}</p>}
@@ -23,7 +23,7 @@ export default function SiteCard({ site }: { site: SiteItem }) {
               <Laptop site={site} sizes="(max-width: 767px) 95vw, 600px" />
             </div>
             {site.phone && (
-              <div className="absolute bottom-7 right-[3%] w-[20%] max-w-[8.5rem] md:bottom-8">
+              <div className="phone-pop absolute bottom-7 right-[3%] w-[20%] max-w-[8.5rem] md:bottom-8">
                 <Phone site={site} sizes="(max-width: 767px) 22vw, 136px" alt="" />
               </div>
             )}
