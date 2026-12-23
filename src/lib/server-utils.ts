@@ -1,5 +1,6 @@
 import { cache } from 'react';
-import type { SiteContent } from '@/types';
+import type { Project, ProjectCategory, SiteContent } from '@/types';
+import { toWorkItems, type WorkItem } from '@/lib/projects';
 
 const DOC_PATH = 'pkcreative_siteContent/global';
 
@@ -57,20 +58,37 @@ export const getInitialSiteContent = cache(async (): Promise<SiteContent | null>
 });
 
 /** Public-read collection, ordered by its `order` field. Empty on any failure. */
-export async function getPublicCollection<T>(name: string): Promise<T[]> {
+export const getPublicCollection = cache(async <T>(name: string): Promise<T[]> => {
   const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
   if (!projectId) return [];
 
+  type Page = { documents?: { name: string; fields?: Record<string, FirestoreValue> }[]; nextPageToken?: string };
   try {
-    const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${name}?pageSize=200`;
-    const response = await fetch(url, { next: { revalidate: 300 } });
-    if (!response.ok) return [];
-    const data: { documents?: { name: string; fields?: Record<string, FirestoreValue> }[] } = await response.json();
-    return (data.documents || [])
+    const documents: NonNullable<Page['documents']> = [];
+    let token = '';
+    do {
+      const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${name}?pageSize=200${token ? `&pageToken=${encodeURIComponent(token)}` : ''}`;
+      const response = await fetch(url, { next: { revalidate: 300 } });
+      if (!response.ok) return [];
+      const page: Page = await response.json();
+      documents.push(...(page.documents || []));
+      token = page.nextPageToken || '';
+    } while (token);
+
+    return documents
       .map((d) => ({ id: d.name.split('/').pop(), ...decodeFields(d.fields || {}) }) as unknown as T & { order?: number })
       .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   } catch (error) {
     console.error(`Failed to load ${name}:`, error);
     return [];
   }
-}
+}) as <T>(name: string) => Promise<T[]>;
+
+/** Design work, grouped by job and ready to show. */
+export const getWorkItems = cache(async (): Promise<WorkItem[]> => {
+  const [projects, categories] = await Promise.all([
+    getPublicCollection<Project>('pkcreative_projects'),
+    getPublicCollection<ProjectCategory>('pkcreative_projectCategories'),
+  ]);
+  return toWorkItems(projects, categories);
+});

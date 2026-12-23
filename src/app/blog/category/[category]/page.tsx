@@ -6,8 +6,7 @@ import { getInitialSiteContent } from '@/lib/server-utils';
 import { buildMetadata, breadcrumbJsonLd, webPageJsonLd, absoluteUrl } from '@/lib/seo';
 import { postsByCategory } from '@/lib/posts';
 import { CATEGORIES, getCategory } from '@/content/categories';
-import Header from '@/components/public/header';
-import Footer from '@/components/public/footer';
+import SiteShell from '@/components/public/site-shell';
 import PageHero from '@/components/public/page-hero';
 import PostCard from '@/components/blog/post-card';
 import JsonLd from '@/components/json-ld';
@@ -35,7 +34,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const siteContent = await getInitialSiteContent();
   const path = `/blog/category/${cat.slug}`;
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <SiteShell content={siteContent} tone="sky">
       <JsonLd
         data={[
           webPageJsonLd({ name: cat.title, description: cat.description, path, type: 'CollectionPage' }),
@@ -47,18 +46,14 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/blog' }, { name: cat.name, path }]),
         ]}
       />
-      <Header content={siteContent} />
-      <main id="main-content" className="flex-1 pb-16">
-        <PageHero title={cat.title} description={cat.description} />
-        <section className="container mx-auto grid gap-5 px-4 py-10 md:grid-cols-2 md:px-6 lg:grid-cols-3">
-          {posts.map((p, i) => <PostCard key={p.slug} post={p} index={i} />)}
+        <PageHero tone="sky" title={cat.title} description={cat.description} />
+        <section className="wrap grid gap-x-8 gap-y-12 py-14 md:py-20 md:grid-cols-2 lg:grid-cols-3">
+          {posts.map((p) => <PostCard key={p.slug} post={p} />)}
         </section>
-        <div className="container mx-auto flex flex-wrap items-center justify-center gap-3 px-4 pb-6 text-sm md:px-6">
-          <Link href="/blog" className="rounded-full border border-border px-4 py-2 hover:border-primary/40 hover:text-primary">All guides</Link>
-          <Link href={cat.service.href} className="rounded-full bg-primary px-5 py-2 font-semibold text-primary-foreground">{cat.service.label}</Link>
+        <div className="wrap flex flex-wrap items-center justify-center gap-3 pb-20">
+          <Link href="/blog" className="btn btn-line">All guides</Link>
+          <Link href={cat.service.href} className="btn btn-solid">{cat.service.label}</Link>
         </div>
-      </main>
-      <Footer content={siteContent} />
-    </div>
+    </SiteShell>
   );
 }

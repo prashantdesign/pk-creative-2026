@@ -1,161 +1,122 @@
 'use client';
-import React, { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
-import Logo from '@/components/logo';
-import type { SiteContent } from '@/types';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Button } from '@/components/ui/button';
+
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import Logo from '@/components/logo';
+import type { Tone } from '@/components/public/site-shell';
 
-import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
+const NAV = [
+  { label: 'Work', href: '/work' },
+  { label: 'Services', href: '/services' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+];
 
-const Header = ({ content: initialContent }: { content?: SiteContent | null }) => {
-  const firestore = useFirestore();
-  const siteContentRef = useMemoFirebase(
-    () => (firestore && !initialContent ? doc(firestore, 'pkcreative_siteContent', 'global') : null),
-    [firestore, initialContent]
-  );
-  const { data: fetchedContent } = useDoc<SiteContent>(siteContentRef);
-  const content = initialContent || fetchedContent;
-
+export default function Header({ tone = 'page', siteName, logoUrl }: { tone?: Tone; siteName?: string; logoUrl?: string }) {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 10);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => setIsOpen(false), [pathname]);
+
   useEffect(() => {
-    document.body.style.overflow = isOpen ? 'hidden' : '';
+    if (!isOpen) return;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setIsOpen(false);
+      toggle.current?.focus();
+    };
+    // The menu only exists on small screens, so close it if the window grows past them
+    const wide = window.matchMedia('(min-width: 768px)');
+    const onWide = () => wide.matches && setIsOpen(false);
+    window.addEventListener('keydown', onKey);
+    wide.addEventListener('change', onWide);
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+      wide.removeEventListener('change', onWide);
     };
   }, [isOpen]);
 
-  const navItems = [
-    { label: 'Work', href: '/work' },
-    { label: 'Services', href: '/services' },
-    { label: 'About', href: '/about' },
-    { label: 'Contact', href: '/#contact' },
-  ];
+  const ground = isOpen ? 'tone-violet' : isScrolled ? 'tone-page border-border' : `tone-${tone}`;
+  const isCurrent = (href: string) => pathname === href || pathname?.startsWith(`${href}/`);
 
   return (
     <>
-      <motion.header
-        className={`sticky inset-x-0 top-0 z-50 border-b backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 ${
-          isScrolled || isOpen ? 'border-border/60 bg-background/80' : 'border-transparent bg-background/60'
-        }`}
-      >
-        <div className="container mx-auto flex h-14 items-center justify-between px-4 md:px-6">
-            <Link href="/" className="flex min-h-11 items-center" aria-label="PK Creative home">
-              <Logo siteName={content?.siteName} logoUrl={content?.logoUrl} />
-            </Link>
+      <header className={`sticky top-0 z-50 border-b border-transparent transition-colors duration-300 ${ground}`}>
+        <div className="wrap flex h-16 items-center justify-between md:h-[4.5rem]">
+          <Link href="/" className="flex min-h-11 items-center" aria-label="PK Creative home">
+            <Logo siteName={siteName} logoUrl={logoUrl} />
+          </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-            {navItems.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  className="group relative rounded-lg px-3.5 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
-                >
-                  {item.label}
-                  
-                </Link>
+            {NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                className="inline-flex min-h-11 items-center px-3.5 font-medium underline-offset-8 decoration-2 hover:underline aria-[current=page]:underline"
+              >
+                {item.label}
+              </Link>
             ))}
+            <Link href="/#contact" className="btn btn-solid ml-3 !min-h-11 !px-5 !text-[0.9375rem]">
+              Get a free quote
+            </Link>
           </nav>
 
-          <div className="hidden md:block">
-              <Button
-                asChild
-                className="h-10 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground hover:brightness-110"
-              >
-                <Link href="/#contact">Get a free quote</Link>
-              </Button>
-          </div>
-
           <button
-            className="relative z-50 flex h-11 w-11 items-center justify-center rounded-lg border border-border/60 bg-background/60 backdrop-blur-md md:hidden"
+            ref={toggle}
+            type="button"
+            className="-mr-2 flex h-12 w-12 items-center justify-center md:hidden"
             onClick={() => setIsOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label={isOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isOpen}
+            aria-controls="mobile-menu"
           >
-            <AnimatePresence mode="wait" initial={false}>
-              {isOpen ? (
-                <motion.span
-                  key="x"
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  transition={{ duration: 0.15 }}
-                >
-                  <X className="h-5 w-5" />
-                </motion.span>
-              ) : (
-                <motion.span
-                  key="menu"
-                  initial={{ rotate: 90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: -90, opacity: 0 }}
-                  transition={{ duration: 0.15 }}
-                >
-                  <Menu className="h-5 w-5" />
-                </motion.span>
-              )}
-            </AnimatePresence>
+            <span aria-hidden className="relative block h-3.5 w-6">
+              <span className={`absolute inset-x-0 top-0 h-[2.5px] rounded bg-current transition-transform duration-300 ${isOpen ? 'translate-y-[5.5px] rotate-45' : ''}`} />
+              <span className={`absolute inset-x-0 bottom-0 h-[2.5px] rounded bg-current transition-transform duration-300 ${isOpen ? '-translate-y-[6px] -rotate-45' : ''}`} />
+            </span>
           </button>
         </div>
-      </motion.header>
+      </header>
 
-      {/* Mobile full-screen menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 flex flex-col bg-background/95 backdrop-blur-2xl md:hidden"
-          >
-            <nav className="relative mt-24 flex flex-1 flex-col gap-2 px-6">
-              {navItems.map((item, i) => (
-                <motion.a
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.08 + i * 0.06, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="border-b border-border/60 py-5 font-headline text-3xl font-semibold tracking-tight text-foreground"
-                >
-                  {item.label}
-                </motion.a>
-              ))}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.08 + navItems.length * 0.06, duration: 0.4 }}
-                className="mt-8"
-              >
-                <Button
-                  asChild
-                  size="lg"
-                  className="w-full rounded-lg bg-primary py-6 text-base text-primary-foreground"
-                >
-                  <a href="/#contact" onClick={() => setIsOpen(false)}>
-                    Get a free quote
-                  </a>
-                </Button>
-              </motion.div>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div
+        id="mobile-menu"
+        inert={!isOpen}
+        className={`tone-violet fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto pb-8 pt-20 transition-[opacity,visibility] duration-200 md:hidden ${
+          isOpen ? 'visible opacity-100' : 'invisible opacity-0'
+        }`}
+      >
+        <nav aria-label="Mobile" className="wrap flex flex-col">
+          {NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setIsOpen(false)}
+              className="display border-b border-border py-4 text-5xl"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="wrap mt-8">
+          <Link href="/#contact" onClick={() => setIsOpen(false)} className="btn btn-solid w-full">
+            Get a free quote
+          </Link>
+        </div>
+      </div>
     </>
   );
-};
-
-export default Header;
+}

@@ -1,10 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { getInitialSiteContent } from '@/lib/server-utils';
-import Header from '@/components/public/header';
-import Footer from '@/components/public/footer';
+import SiteShell from '@/components/public/site-shell';
 import ContactSection from '@/components/public/contact-section';
-import PageHero from '@/components/public/page-hero';
 import JsonLd from '@/components/json-ld';
 import { buildMetadata, breadcrumbJsonLd, webPageJsonLd } from '@/lib/seo';
 
@@ -20,35 +18,15 @@ export const metadata: Metadata = buildMetadata({
 export default async function ContactPage() {
   const siteContent = await getInitialSiteContent();
 
-  if (siteContent?.isMaintenanceModeEnabled) {
-    return (
-      <div className="flex flex-col min-h-screen items-center justify-center text-center p-4">
-        <h1 className="text-4xl font-bold tracking-tight mb-4">Under Maintenance</h1>
-        <p className="text-muted-foreground">My portfolio is currently undergoing some updates. Please check back soon!</p>
-      </div>
-    );
-  }
-
   return (
-    <div className="flex flex-col min-h-screen bg-background">
+    <SiteShell content={siteContent} tone="violet">
       <JsonLd
         data={[
           webPageJsonLd({ name: 'Contact PK Creative', description: 'Contact the PK Creative team', path: '/contact', type: 'ContactPage' }),
           breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
         ]}
       />
-      <Header content={siteContent} />
-      
-      <main id="main-content" className="flex-grow">
-        <PageHero
-          title="Tell me what you need"
-          description="Send a few lines about your business. I reply within one business day."
-        />
-
-        <ContactSection content={siteContent} hideHeader />
-      </main>
-
-      <Footer content={siteContent} />
-    </div>
+        <ContactSection content={siteContent} asPage />
+    </SiteShell>
   );
 }
