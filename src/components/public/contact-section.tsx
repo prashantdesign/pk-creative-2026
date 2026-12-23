@@ -8,7 +8,7 @@ import { BRIEF_EVENT, type BriefDetail } from '@/components/public/brief-builder
 
 const initialState: FormState = { message: '', error: false };
 const EMPTY = { name: '', phone: '', email: '', message: '' };
-const LINK = 'text-xl font-bold underline decoration-2 underline-offset-4 hover:decoration-4 [overflow-wrap:anywhere]';
+const LINK = 'text-xl font-medium text-primary underline-offset-4 hover:underline [overflow-wrap:anywhere]';
 
 export default function ContactSection({ content, asPage = false }: { content?: SiteContent | null; asPage?: boolean }) {
   const [state, formAction, pending] = useActionState(submitContactForm, initialState);
@@ -51,7 +51,7 @@ export default function ContactSection({ content, asPage = false }: { content?: 
   const Heading = asPage ? 'h1' : 'h2';
 
   return (
-    <section id="contact" className={`tone-violet ${asPage ? 'pb-20 pt-10 md:pb-28 md:pt-16' : 'band'}`}>
+    <section id="contact" className={`tone-mist ${asPage ? 'pb-20 pt-16 md:pb-32 md:pt-24' : 'band'}`}>
       <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.15fr]">
         <div>
           <Heading className="display display-xl">{plain(content?.contactSectionTitle, COPY.contactTitle)}</Heading>
@@ -75,7 +75,7 @@ export default function ContactSection({ content, asPage = false }: { content?: 
             </div>
             <div>
               <dt className="text-muted-foreground">Address</dt>
-              <dd className="text-xl font-bold">
+              <dd className="text-xl font-medium">
                 {addressLines(content).map((line) => (
                   <span key={line} className="block">{line}</span>
                 ))}
@@ -84,13 +84,13 @@ export default function ContactSection({ content, asPage = false }: { content?: 
           </dl>
         </div>
 
-        <form action={formAction} className="tone-paper relative space-y-6 self-start rounded-3xl p-5 sm:p-8 lg:p-10">
+        <form action={formAction} className="tone-paper reveal relative flex flex-col gap-6 self-start rounded-[1.75rem] p-6 sm:p-8 lg:p-10">
           {state.message && (
             <div
               ref={status}
               tabIndex={-1}
               role={state.error ? 'alert' : 'status'}
-              className={`rounded-xl p-4 font-medium outline-none ${state.error ? 'animate-shake bg-red-100 text-red-900' : 'tone-lilac'}`}
+              className={`rounded-xl p-4 font-medium outline-none ${state.error ? 'animate-shake bg-red-100 text-red-900' : 'bg-secondary'}`}
             >
               {state.message}
               {state.error && whatsapp && (
@@ -104,21 +104,21 @@ export default function ContactSection({ content, asPage = false }: { content?: 
 
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <label htmlFor="name" className="mb-1.5 block font-bold">Name</label>
+              <label htmlFor="name" className="mb-1.5 block text-[0.9375rem] font-medium">Name</label>
               <input id="name" name="name" autoComplete="name" maxLength={100} required value={values.name} onChange={set('name')} className="field" />
             </div>
             <div>
-              <label htmlFor="phone" className="mb-1.5 block font-bold">Phone <span className="font-normal text-muted-foreground">(optional)</span></label>
+              <label htmlFor="phone" className="mb-1.5 block text-[0.9375rem] font-medium">Phone <span className="font-normal text-muted-foreground">(optional)</span></label>
               <input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={30} value={values.phone} onChange={set('phone')} className="field" />
             </div>
           </div>
           <div>
-            <label htmlFor="email" className="mb-1.5 block font-bold">Email</label>
+            <label htmlFor="email" className="mb-1.5 block text-[0.9375rem] font-medium">Email</label>
             <input id="email" name="email" type="email" autoComplete="email" maxLength={200} required value={values.email} onChange={set('email')} className="field" />
           </div>
 
           <fieldset>
-            <legend className="mb-2 font-bold">What do you need?</legend>
+            <legend className="mb-2 text-[0.9375rem] font-medium">What do you need?</legend>
             <div className="flex flex-wrap gap-2">
               {SERVICES.map(({ title }) => (
                 <button key={title} type="button" aria-pressed={services.includes(title)} onClick={() => toggle(title)} className="chip">
@@ -129,7 +129,7 @@ export default function ContactSection({ content, asPage = false }: { content?: 
           </fieldset>
 
           <div>
-            <label htmlFor="message" className="mb-1.5 block font-bold">Message</label>
+            <label htmlFor="message" className="mb-1.5 block text-[0.9375rem] font-medium">Message</label>
             <textarea
               id="message"
               name="message"

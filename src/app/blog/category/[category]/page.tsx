@@ -34,7 +34,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const siteContent = await getInitialSiteContent();
   const path = `/blog/category/${cat.slug}`;
   return (
-    <SiteShell content={siteContent} tone="sky">
+    <SiteShell content={siteContent}>
       <JsonLd
         data={[
           webPageJsonLd({ name: cat.title, description: cat.description, path, type: 'CollectionPage' }),
@@ -46,8 +46,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
           breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/blog' }, { name: cat.name, path }]),
         ]}
       />
-        <PageHero tone="sky" title={cat.title} description={cat.description} />
-        <section className="wrap grid gap-x-8 gap-y-12 py-14 md:py-20 md:grid-cols-2 lg:grid-cols-3">
+        <PageHero title={cat.title} description={cat.description} />
+        <section className="wrap grid gap-5 pb-14 md:pb-20 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((p) => <PostCard key={p.slug} post={p} />)}
         </section>
         <div className="wrap flex flex-wrap items-center justify-center gap-3 pb-20">

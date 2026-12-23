@@ -127,7 +127,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
             ))}
           </ul>
 
-          <aside className="mt-14 tone-violet rounded-3xl p-6 sm:p-10">
+          <aside className="mt-14 tone-ink rounded-[1.75rem] p-6 sm:p-10">
             <h2 className="display display-md">Want this done for you?</h2>
             <p className="mt-2 text-muted-foreground">PK Creative builds fast websites from ₹10,000 with an admin panel and SEO basics included. Tell us what you need and get a free quote within one business day.</p>
             <Link href="/contact" className="btn btn-solid mt-6">

@@ -18,14 +18,14 @@ export default function TestimonialsSection({ content }: { content: SiteContent 
   if (!testimonials || testimonials.length === 0) return null;
 
   return (
-    <section id="testimonials" className="tone-sky band">
+    <section id="testimonials" className="band">
       <div className="wrap">
         <SectionHeader title={content?.testimonialsSectionTitle || 'What clients say'} />
-        <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           {testimonials.map((t) => (
-            <figure key={t.name + t.content} className="border-t-2 border-foreground pt-6">
-              <blockquote className="font-headline text-2xl font-bold leading-snug tracking-tight">&ldquo;{t.content}&rdquo;</blockquote>
-              <figcaption className="mt-5 font-bold">
+            <figure key={t.name + t.content} className="tile reveal p-8 md:p-10">
+              <blockquote className="display text-2xl !leading-snug">&ldquo;{t.content}&rdquo;</blockquote>
+              <figcaption className="mt-6 font-semibold">
                 {t.name}
                 {t.role?.trim() && <span className="block font-normal text-muted-foreground">{t.role}</span>}
               </figcaption>

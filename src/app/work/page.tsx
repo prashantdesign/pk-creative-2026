@@ -32,7 +32,7 @@ export default async function WorkPage() {
   const own = sites.filter((s) => s.own);
 
   return (
-    <SiteShell content={content} tone="ink">
+    <SiteShell content={content}>
       <JsonLd
         data={[
           webPageJsonLd({ name: 'Our Work', description: 'PK Creative portfolio', path: '/work', type: 'CollectionPage' }),
@@ -44,25 +44,25 @@ export default async function WorkPage() {
           breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }]),
         ]}
       />
-      <PageHero tone="ink" title="Work" description="Websites you can visit, and print, packaging and social design.">
-        <div className="flex flex-wrap gap-3">
+      <PageHero title="Work" description="Websites you can visit, and print, packaging and social design.">
+        <div className="flex flex-wrap justify-center gap-3">
           <a href="#websites" className="btn btn-solid">Websites</a>
           {items.length > 0 && <a href="#design" className="btn btn-line">Design</a>}
           <Link href="/gallery" className="btn btn-line">Gallery</Link>
         </div>
       </PageHero>
 
-      <section id="websites" className="band">
+      <section id="websites" className="pb-20 md:pb-32">
         <div className="wrap">
-          <SectionHeader title="Websites" />
+          <h2 className="sr-only">Websites</h2>
           <SiteGrid sites={clients} />
         </div>
       </section>
 
       {items.length > 0 && (
-        <section id="design" className="band tone-lilac">
+        <section id="design" className="band tone-mist">
           <div className="wrap">
-            <SectionHeader title="Print, packaging and social" />
+            <SectionHeader title="Print, packaging and social" center />
             <WorkGrid items={items} />
           </div>
         </section>
@@ -71,7 +71,7 @@ export default async function WorkPage() {
       {own.length > 0 && (
         <section id="own" className="band">
           <div className="wrap">
-            <SectionHeader title="My own sites" />
+            <SectionHeader title="My own sites" center />
             <SiteGrid sites={own} />
           </div>
         </section>

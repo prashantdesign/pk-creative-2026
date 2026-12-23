@@ -2,8 +2,6 @@ import type {Config} from 'tailwindcss';
 
 export default {
   darkMode: ['class'],
-  // Built from a prop at runtime, so Tailwind cannot see the full class names
-  safelist: ['tone-page', 'tone-violet', 'tone-lilac', 'tone-orange', 'tone-sky', 'tone-ink'],
   content: [
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -12,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['var(--font-text)', 'sans-serif'],
-        headline: ['var(--font-display)', 'sans-serif'],
+        body: ['-apple-system', 'BlinkMacSystemFont', 'var(--font-inter)', 'sans-serif'],
+        headline: ['-apple-system', 'BlinkMacSystemFont', 'var(--font-inter)', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {

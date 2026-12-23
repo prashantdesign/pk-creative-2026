@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Red_Hat_Display, Red_Hat_Text } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import FloatingContact from '@/components/public/floating-contact';
 import JsonLd from '@/components/json-ld';
@@ -15,8 +15,8 @@ import {
 import Script from 'next/script';
 import { COPY, plain } from '@/lib/copy';
 
-const text = Red_Hat_Text({ subsets: ['latin'], variable: '--font-text', display: 'swap' });
-const display = Red_Hat_Display({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
+// Apple devices use their own San Francisco; everyone else gets Inter
+const inter = Inter({ subsets: ['latin'], axes: ['opsz'], variable: '--font-inter', display: 'swap' });
 
 export const revalidate = 300;
 
@@ -25,8 +25,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#6329ff' },
-    { media: '(prefers-color-scheme: dark)', color: '#6329ff' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#000000' },
   ],
 };
 
@@ -123,7 +123,7 @@ export default async function RootLayout({
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <JsonLd data={[organizationJsonLd(content), websiteJsonLd(content)]} />
       </head>
-      <body className={`${text.variable} ${display.variable} font-body antialiased`}>
+      <body className={`${inter.variable} font-body antialiased`}>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[10000] focus:rounded-full focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-foreground"

@@ -1,24 +1,38 @@
 import React from 'react';
 import Link from 'next/link';
+import { Globe, MessagesSquare, Palette, PenTool, Search, Smartphone, type LucideIcon } from 'lucide-react';
 import type { SiteContent } from '@/types';
 import { OLD_HEADINGS, SERVICES } from '@/lib/copy';
 import SectionHeader from '@/components/public/section-header';
 
-export function ServiceRows({ services, heading: Heading = 'h3' }: { services: { title: string; href: string; text: string }[]; heading?: 'h2' | 'h3' }) {
+const ICONS: Record<string, LucideIcon> = {
+  '/services/website-design-ahmedabad': Globe,
+  '/services/website-design-rajasthan': Globe,
+  '/services/ui-ux-design': Smartphone,
+  '/services/branding': PenTool,
+  '/services/graphic-design': Palette,
+  '/services/social-media-management': MessagesSquare,
+  '/services/seo': Search,
+};
+
+export function ServiceTiles({ services, heading: Heading = 'h3' }: { services: { title: string; href: string; text: string }[]; heading?: 'h2' | 'h3' }) {
   return (
-    <ul className="border-t-2 border-foreground">
-      {services.map((s) => (
-        <li key={s.href} className="border-b-2 border-foreground">
-          <Link
-            href={s.href}
-            className="group grid gap-x-8 gap-y-1 py-5 transition-[padding,background-color] duration-300 ease-out-expo hover:bg-foreground hover:px-5 hover:text-background md:grid-cols-[1.1fr_1fr_auto] md:items-center md:py-6"
-          >
-            <Heading className="display display-lg !text-[clamp(1.75rem,3.6vw,3.25rem)] !text-inherit">{s.title}</Heading>
-            <p className="max-w-md text-muted-foreground group-hover:text-background md:text-lg">{s.text}</p>
-            <span aria-hidden className="hidden text-3xl transition-transform duration-300 ease-out-expo group-hover:translate-x-1 md:block">→</span>
-          </Link>
-        </li>
-      ))}
+    <ul className="grid gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-6">
+      {services.map((s, i) => {
+        const Icon = ICONS[s.href] || Globe;
+        // Seven tiles: two wide ones on top of a row of three, then two
+        const wide = services.length === 7 && (i < 2 || i > 4);
+        return (
+          <li key={s.href} className={`reveal ${wide ? 'lg:col-span-3' : 'lg:col-span-2'}`} style={{ '--i': i % 3 } as React.CSSProperties}>
+            <Link href={s.href} className="tile group flex h-full min-h-[15rem] flex-col p-7 transition-transform duration-700 ease-out-expo hover:scale-[1.02] md:min-h-[18rem] md:p-8">
+              <Icon aria-hidden strokeWidth={1.5} className="h-10 w-10 text-primary" />
+              <Heading className="display display-md mt-auto pt-10">{s.title}</Heading>
+              <p className="mt-2 leading-relaxed text-muted-foreground">{s.text}</p>
+              <span className="more mt-4">Learn more<span className="sr-only"> about {s.title}</span></span>
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -26,10 +40,10 @@ export function ServiceRows({ services, heading: Heading = 'h3' }: { services: {
 export default function ServicesSection({ content }: { content: SiteContent | null }) {
   const title = content?.servicesSectionTitle || '';
   return (
-    <section id="services" className="tone-lilac band">
+    <section id="services" className="band">
       <div className="wrap">
         <SectionHeader title={OLD_HEADINGS[title] || title || 'Services'} />
-        <ServiceRows services={SERVICES} />
+        <ServiceTiles services={SERVICES} />
       </div>
     </section>
   );

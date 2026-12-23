@@ -7,6 +7,7 @@ import AboutSection from '@/components/public/about-section';
 import SectionHeader from '@/components/public/section-header';
 import Steps from '@/components/public/steps';
 import PageHero from '@/components/public/page-hero';
+import CtaBand from '@/components/public/cta-band';
 import JsonLd from '@/components/json-ld';
 import type { TeamMember } from '@/types';
 import { buildMetadata, breadcrumbJsonLd, webPageJsonLd } from '@/lib/seo';
@@ -34,7 +35,7 @@ export default async function AboutPage() {
   ]);
 
   return (
-    <SiteShell content={siteContent} tone="sky">
+    <SiteShell content={siteContent}>
       <JsonLd
         data={[
           webPageJsonLd({ name: 'About PK Creative', description: 'About the PK Creative agency', path: '/about', type: 'AboutPage' }),
@@ -42,27 +43,21 @@ export default async function AboutPage() {
         ]}
       />
         <PageHero
-          tone="sky"
           title="About PK Creative"
           description="A small studio in Ahmedabad for websites and brand design."
         />
 
         <AboutSection content={siteContent} founder={team[0]} />
-        <section className="tone-lilac band">
+        <section className="band">
           <div className="wrap">
-            <SectionHeader title="How a project runs" />
+            <SectionHeader title="How a project runs" center />
             <Steps steps={STEPS} />
           </div>
         </section>
-        <section className="tone-orange py-14 md:py-20">
-          <div className="wrap flex flex-wrap items-center justify-between gap-6">
-            <h2 className="display display-lg">Have something in mind?</h2>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/contact" className="btn btn-solid">Get a free quote</Link>
-              <Link href="/work" className="btn btn-line">See the work</Link>
-            </div>
-          </div>
-        </section>
+        <CtaBand title="Have something in mind?">
+          <Link href="/contact" className="btn btn-solid">Get a free quote</Link>
+          <Link href="/work" className="btn btn-line">See the work</Link>
+        </CtaBand>
     </SiteShell>
   );
 }

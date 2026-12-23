@@ -1,9 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
-import type { SiteItem } from '@/lib/sites';
+import Link from 'next/link';
 import type { WorkItem } from '@/lib/projects';
-import type { DeskPiece } from '@/components/public/desk';
-import { BrowserFrame, PhoneFrame } from '@/components/public/frames';
 
 /**
  * Real work, cut out of its product photos (public/desk). `slug` is the project page it opens;
@@ -20,37 +18,15 @@ const CUTOUTS = {
 } as const;
 
 export type CutoutId = keyof typeof CUTOUTS;
-type Placement = Pick<DeskPiece, 'at' | 'phone' | 'rotate'>;
 
-export function cutoutPiece(id: CutoutId, place: Placement, items: WorkItem[], priority = false): DeskPiece {
+export default function Cutout({ id, items, sizes, priority }: { id: CutoutId; items: WorkItem[]; sizes: string; priority?: boolean }) {
   const c = CUTOUTS[id];
-  return {
-    id,
-    ...place,
-    href: items.some((i) => i.slug === c.slug) ? `/work/${c.slug}` : '/work',
-    label: c.name,
-    node: (
-      <Image
-        src={c.src}
-        alt={c.name}
-        width={c.w}
-        height={c.h}
-        sizes={`(max-width: 767px) ${Math.round((place.phone || place.at).w)}vw, ${Math.round(place.at.w * 0.6)}vw`}
-        priority={priority}
-        draggable={false}
-        className="cutout block h-auto w-full"
-      />
-    ),
-  };
-}
-
-export function sitePiece(site: SiteItem, kind: 'browser' | 'phone', place: Placement, priority = false): DeskPiece {
-  const sizes = `(max-width: 767px) ${Math.round((place.phone || place.at).w)}vw, ${Math.round(place.at.w * 0.6)}vw`;
-  return {
-    id: `${kind}-${site.host}`,
-    ...place,
-    href: site.url,
-    label: `${site.name} website, opens in a new tab`,
-    node: kind === 'browser' ? <BrowserFrame site={site} sizes={sizes} priority={priority} /> : <PhoneFrame site={site} sizes={sizes} priority={priority} />,
-  };
+  return (
+    <Link
+      href={items.some((i) => i.slug === c.slug) ? `/work/${c.slug}` : '/work'}
+      className="block transition-transform duration-700 ease-out-expo hover:-translate-y-3 hover:scale-[1.03]"
+    >
+      <Image src={c.src} alt={c.name} width={c.w} height={c.h} sizes={sizes} priority={priority} className="cutout block h-auto w-full" />
+    </Link>
+  );
 }

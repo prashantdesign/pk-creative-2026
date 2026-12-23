@@ -28,7 +28,7 @@ export default async function Home() {
   const sites = toSiteItems(websites);
 
   return (
-    <SiteShell content={content} tone="violet">
+    <SiteShell content={content}>
       <JsonLd
         data={[
           webPageJsonLd({
@@ -39,7 +39,7 @@ export default async function Home() {
           faqJsonLd(HOME_FAQS),
         ]}
       />
-      <HeroSection content={content} sites={sites} items={items} />
+      <HeroSection content={content} sites={sites} />
       {content?.isWebsiteShowcaseVisible !== false && <WebsiteShowcaseSection content={content} sites={sites} />}
       {content?.isPortfolioSectionVisible !== false && <DesignWorkSection items={items} />}
       {content?.isServicesSectionVisible !== false && <ServicesSection content={content} />}

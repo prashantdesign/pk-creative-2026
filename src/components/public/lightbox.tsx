@@ -53,7 +53,7 @@ export default function Lightbox({ images, index, onChange }: { images: Lightbox
         swipeFrom.current = null;
         if (Math.abs(dx) > 60) go(dx > 0 ? -1 : 1);
       }}
-      className="m-0 h-dvh max-h-none w-screen max-w-none touch-pan-y bg-[#0e0a17] p-0 text-white backdrop:bg-black"
+      className="m-0 h-dvh max-h-none w-screen max-w-none touch-pan-y bg-black p-0 text-white backdrop:bg-black"
     >
       {image && index !== null && (
         <div className="flex h-full flex-col">

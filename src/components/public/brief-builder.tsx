@@ -58,10 +58,10 @@ export default function BriefBuilder({ whatsappNumber }: { whatsappNumber?: stri
   };
 
   return (
-    <div className="tone-paper grid overflow-hidden rounded-3xl lg:grid-cols-[1.35fr_1fr]">
-      <div className="space-y-8 p-5 sm:p-8 lg:p-10">
+    <div className="tone-paper grid overflow-hidden rounded-[1.75rem] lg:grid-cols-[1.35fr_1fr]">
+      <div className="space-y-10 p-6 sm:p-8 lg:p-12">
         <fieldset>
-          <legend className="mb-3 text-lg font-bold">What do you need?</legend>
+          <legend className="mb-4 text-xl font-semibold tracking-[-0.015em]">What do you need?</legend>
           <div className="flex flex-wrap gap-2">
             {KINDS.map((k) => (
               <label key={k.id} className="chip cursor-pointer">
@@ -83,7 +83,7 @@ export default function BriefBuilder({ whatsappNumber }: { whatsappNumber?: stri
         </fieldset>
 
         <fieldset>
-          <legend className="mb-3 text-lg font-bold">What should it include?</legend>
+          <legend className="mb-4 text-xl font-semibold tracking-[-0.015em]">What should it include?</legend>
           <div className="flex flex-wrap gap-2">
             {NEEDS[kindId].map((n) => (
               <label key={n} className="chip cursor-pointer">
@@ -100,7 +100,7 @@ export default function BriefBuilder({ whatsappNumber }: { whatsappNumber?: stri
         </fieldset>
 
         <fieldset>
-          <legend className="mb-3 text-lg font-bold">When do you want it?</legend>
+          <legend className="mb-4 text-xl font-semibold tracking-[-0.015em]">When do you want it?</legend>
           <div className="flex flex-wrap gap-2">
             {WHEN.map((w) => (
               <label key={w} className="chip cursor-pointer">
@@ -112,12 +112,12 @@ export default function BriefBuilder({ whatsappNumber }: { whatsappNumber?: stri
         </fieldset>
       </div>
 
-      <div className="tone-ink flex flex-col p-5 sm:p-8 lg:p-10">
+      <div className="tone-ink flex flex-col p-6 sm:p-8 lg:p-12">
         <div aria-live="polite">
-          <p className="display text-[clamp(2rem,3.4vw,3rem)]">{kind.price}</p>
+          <p key={kind.price} className="display settle text-[clamp(2rem,3.4vw,3rem)]">{kind.price}</p>
           <p className="mt-2 text-muted-foreground">{kind.time}</p>
         </div>
-        <p className="mb-6 mt-8 rounded-2xl rounded-bl-md bg-secondary p-4 leading-relaxed">{message}</p>
+        <p className="mb-6 mt-8 rounded-[1.25rem] rounded-bl-md bg-secondary px-5 py-4 leading-relaxed">{message}</p>
         <div className="mt-auto flex flex-col gap-3">
           {whatsappNumber && (
             <a

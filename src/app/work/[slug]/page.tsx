@@ -9,6 +9,7 @@ import { absoluteUrl, breadcrumbJsonLd, buildMetadata, SITE_URL } from '@/lib/se
 import SiteShell from '@/components/public/site-shell';
 import ProjectGallery from '@/components/public/project-gallery';
 import WorkTile from '@/components/public/work-tile';
+import CtaBand from '@/components/public/cta-band';
 import JsonLd from '@/components/json-ld';
 
 export const revalidate = 300;
@@ -70,11 +71,11 @@ export default async function ProjectPage({ params }: Params) {
         ]}
       />
       <article className="wrap pb-20 pt-8 md:pb-28 md:pt-12">
-        <Link href="/work" className="inline-flex min-h-11 items-center font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">
+        <Link href="/work" className="inline-flex min-h-11 items-center font-medium text-muted-foreground hover:text-foreground">
           <span aria-hidden className="mr-2">←</span> All work
         </Link>
         <div className="mb-10 mt-3 grid gap-x-12 gap-y-6 md:mb-14 lg:grid-cols-[1.6fr_1fr] lg:items-end">
-          <h1 className="display display-xl text-balance">{item.title}</h1>
+          <h1 className="display display-xl settle">{item.title}</h1>
           <div className="text-lg">
             {item.description && <p className="mb-4 whitespace-pre-line leading-relaxed">{item.description}</p>}
             <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5">
@@ -90,9 +91,9 @@ export default async function ProjectPage({ params }: Params) {
         <ProjectGallery title={item.title} images={item.images} />
 
         {story.length > 0 && (
-          <div className="mt-16 grid gap-10 md:grid-cols-3">
+          <div className="mt-16 grid gap-5 md:grid-cols-3">
             {story.map((s) => (
-              <section key={s.title} className="border-t-2 border-foreground pt-4">
+              <section key={s.title} className="tile reveal p-7 md:p-8">
                 <h2 className="display display-md">{s.title}</h2>
                 <p className="mt-3 whitespace-pre-line leading-relaxed text-muted-foreground">{s.text}</p>
               </section>
@@ -101,26 +102,20 @@ export default async function ProjectPage({ params }: Params) {
         )}
       </article>
 
-      <section className="tone-orange band !py-16">
-        <div className="wrap flex flex-wrap items-center justify-between gap-6">
-          <h2 className="display display-lg max-w-2xl">Need something like this?</h2>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/contact" className="btn btn-solid">Get a free quote</Link>
-            {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-line">WhatsApp me</a>}
-          </div>
-        </div>
-      </section>
-
       {more.length > 0 && (
-        <section className="band !pb-0" aria-labelledby="more-work">
+        <section className="pb-20 md:pb-32" aria-labelledby="more-work">
           <h2 id="more-work" className="wrap display display-lg mb-8">More work</h2>
-          <ul className={`grid ${more.length === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2'}`}>
+          <ul className={`wrap grid gap-4 md:gap-5 ${more.length === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2'}`}>
             {more.map((m) => (
-              <li key={m.slug}><WorkTile item={m} className="aspect-[4/3] md:aspect-square" /></li>
+              <li key={m.slug} className="reveal"><WorkTile item={m} className="aspect-[4/3] md:aspect-square" /></li>
             ))}
           </ul>
         </section>
       )}
+      <CtaBand title="Need something like this?">
+        <Link href="/contact" className="btn btn-solid">Get a free quote</Link>
+        {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-line">WhatsApp me</a>}
+      </CtaBand>
     </SiteShell>
   );
 }

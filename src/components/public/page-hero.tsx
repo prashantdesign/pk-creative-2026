@@ -1,22 +1,16 @@
 import React from 'react';
 
-interface PageHeroProps {
-  title: string;
-  description?: string;
-  /** Match the `tone` given to SiteShell so the header and hero read as one colour field */
-  tone?: 'page' | 'violet' | 'lilac' | 'orange' | 'sky' | 'ink';
-  children?: React.ReactNode;
-}
-
-/** Opening of the inner pages. Server-rendered and visible on first paint. */
-export default function PageHero({ title, description, tone = 'page', children }: PageHeroProps) {
+/** Opening of the inner pages. */
+export default function PageHero({ title, description, children }: { title: string; description?: string; children?: React.ReactNode }) {
   return (
-    <section className={`tone-${tone} pb-12 pt-10 md:pb-20 md:pt-16`}>
-      <div className="wrap">
-        <h1 className="display text-balance text-[clamp(2.75rem,7.5vw,6.5rem)]">{title}</h1>
-        {description && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">{description}</p>}
-        {children && <div className="mt-8">{children}</div>}
-      </div>
+    <section className="wrap pb-12 pt-16 text-center md:pb-20 md:pt-28">
+      <h1 className="display display-xl settle mx-auto max-w-5xl">{title}</h1>
+      {description && (
+        <p className="settle mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-[1.3125rem]" style={{ '--i': 1 } as React.CSSProperties}>
+          {description}
+        </p>
+      )}
+      {children && <div className="settle mt-8 flex justify-center" style={{ '--i': 2 } as React.CSSProperties}>{children}</div>}
     </section>
   );
 }

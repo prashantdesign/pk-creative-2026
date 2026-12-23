@@ -43,10 +43,10 @@ export default function GallerySection({ images, categories }: { images: Gallery
           />
         </div>
       )}
-      <ul className="grid grid-cols-2 gap-1 md:grid-cols-3 md:gap-1.5 xl:grid-cols-4">
+      <ul className="wrap grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
         {shown.slice(0, count).map((image, i) => (
-          <li key={image.id}>
-            <button type="button" onClick={() => setOpen(i)} className="group block w-full cursor-zoom-in overflow-hidden bg-secondary" aria-label={`Open ${image.alt}`}>
+          <li key={image.id} className="reveal">
+            <button type="button" onClick={() => setOpen(i)} className="group block w-full cursor-zoom-in overflow-hidden rounded-2xl bg-secondary md:rounded-[1.5rem]" aria-label={`Open ${image.alt}`}>
               <img
                 src={imgSrc(image.src, 640)}
                 alt={image.alt}

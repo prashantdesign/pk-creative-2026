@@ -5,44 +5,33 @@ import type { SiteItem } from '@/lib/sites';
 const FULL = { width: 960, height: 3300 };
 const PHONE = { width: 520, height: 1125 };
 
-export function BrowserFrame({
-  site,
-  sizes,
-  priority,
-  className = 'aspect-[16/10.5]',
-}: {
-  site: Pick<SiteItem, 'host' | 'name' | 'full'>;
+interface FrameProps {
+  site: Pick<SiteItem, 'name' | 'full' | 'phone'>;
   sizes: string;
   priority?: boolean;
-  className?: string;
-}) {
+  alt?: string;
+}
+
+/** A client site on a laptop. The page is a full-length capture, so it can scroll inside the screen. */
+export function Laptop({ site, sizes, priority, alt }: FrameProps) {
   return (
-    <div className="browser">
-      <div className="browser-bar" aria-hidden>
-        <i /><i /><i />
-        <span>{site.host}</span>
+    <div className="laptop">
+      <div className="laptop-lid">
+        <div className="frame-view aspect-[16/10]">
+          <Image src={site.full!} alt={alt ?? `${site.name} website on a laptop`} {...FULL} sizes={sizes} priority={priority} />
+        </div>
       </div>
-      <div className={`frame-view ${className}`}>
-        <Image src={site.full!} alt={`${site.name} website`} {...FULL} sizes={sizes} priority={priority} draggable={false} />
-      </div>
+      <div className="laptop-base" aria-hidden />
     </div>
   );
 }
 
-export function PhoneFrame({
-  site,
-  sizes,
-  priority,
-  alt,
-}: {
-  site: Pick<SiteItem, 'name' | 'phone'>;
-  sizes: string;
-  priority?: boolean;
-  alt?: string;
-}) {
+export function Phone({ site, sizes, priority, alt }: FrameProps) {
   return (
     <div className="phone">
-      <Image src={site.phone!} alt={alt ?? `${site.name} website on a phone`} {...PHONE} sizes={sizes} priority={priority} draggable={false} className="block h-auto w-full" />
+      <div className="phone-body">
+        <Image src={site.phone!} alt={alt ?? `${site.name} website on a phone`} {...PHONE} sizes={sizes} priority={priority} />
+      </div>
     </div>
   );
 }

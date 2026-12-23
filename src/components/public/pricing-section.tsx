@@ -1,13 +1,14 @@
 import React from 'react';
+import { Layout, MessageSquareText, Search, Smartphone, SquarePen } from 'lucide-react';
 import type { SiteContent } from '@/types';
 import BriefBuilder from '@/components/public/brief-builder';
 
 const INCLUDED = [
-  'A layout designed for your business',
-  'Works properly on phones',
-  'Contact form',
-  'Admin panel to change text, images and links',
-  'Basic SEO setup',
+  { icon: Layout, text: 'A layout designed for your business' },
+  { icon: Smartphone, text: 'Works properly on phones' },
+  { icon: MessageSquareText, text: 'Contact form' },
+  { icon: SquarePen, text: 'Admin panel to change text, images and links' },
+  { icon: Search, text: 'Basic SEO setup' },
 ];
 
 export default function PricingSection({ content }: { content: SiteContent | null }) {
@@ -16,27 +17,26 @@ export default function PricingSection({ content }: { content: SiteContent | nul
   const number = saved.startsWith('http') ? '' : saved.replace(/[^0-9]/g, '');
 
   return (
-    <section id="pricing" className="tone-orange band">
+    <section id="pricing" className="tone-mist band">
       <div className="wrap">
-        <div className="mb-12 grid gap-x-12 gap-y-8 md:mb-16 lg:grid-cols-[1.25fr_1fr] lg:items-end">
-          <div>
-            <h2 className="display text-[clamp(2.75rem,8vw,7rem)]">Websites from ₹10,000</h2>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed">
-              That covers a landing page or business website, usually live in 7 to 10 business days. Online shops and web apps are
-              quoted after we talk, and usually take 3 to 6 weeks.
-            </p>
-          </div>
-          <div>
-            <h3 className="mb-3 text-lg font-bold">Every website includes</h3>
-            <ul className="border-t-2 border-foreground">
-              {INCLUDED.map((item) => (
-                <li key={item} className="border-b border-border py-2.5 text-lg font-medium">{item}</li>
-              ))}
-            </ul>
-          </div>
+        <div className="reveal text-center">
+          <h2 className="display text-[clamp(2.75rem,8.4vw,7rem)] !tracking-[-0.045em]">Websites from ₹10,000</h2>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+            That covers a landing page or business website, usually live in 7 to 10 business days. Online shops and web apps are
+            quoted after we talk, and usually take 3 to 6 weeks.
+          </p>
         </div>
-        <h3 className="display display-md mb-5">Tell me what you have in mind</h3>
-        <BriefBuilder whatsappNumber={number} />
+        <h3 className="sr-only">Every website includes</h3>
+        <ul className="mb-20 mt-14 grid grid-cols-2 gap-x-6 gap-y-10 md:mb-28 md:grid-cols-5">
+          {INCLUDED.map(({ icon: Icon, text }, i) => (
+            <li key={text} className={`reveal text-center ${i === 4 ? 'col-span-2 md:col-span-1' : ''}`} style={{ '--i': i } as React.CSSProperties}>
+              <Icon aria-hidden strokeWidth={1.4} className="mx-auto h-9 w-9 text-primary" />
+              <p className="mx-auto mt-4 max-w-[11rem] font-medium leading-snug">{text}</p>
+            </li>
+          ))}
+        </ul>
+        <h3 className="display display-lg reveal mb-8 text-center md:mb-12">Tell me what you have in mind</h3>
+        <div className="reveal"><BriefBuilder whatsappNumber={number} /></div>
       </div>
     </section>
   );

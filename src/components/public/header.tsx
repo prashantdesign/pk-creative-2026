@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from '@/components/logo';
-import type { Tone } from '@/components/public/site-shell';
 
 const NAV = [
   { label: 'Work', href: '/work' },
@@ -13,14 +12,14 @@ const NAV = [
   { label: 'Contact', href: '/contact' },
 ];
 
-export default function Header({ tone = 'page', siteName, logoUrl }: { tone?: Tone; siteName?: string; logoUrl?: string }) {
+export default function Header({ siteName, logoUrl }: { siteName?: string; logoUrl?: string }) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 40);
+    const onScroll = () => setIsScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -48,15 +47,14 @@ export default function Header({ tone = 'page', siteName, logoUrl }: { tone?: To
     };
   }, [isOpen]);
 
-  const ground = isOpen ? 'tone-violet' : isScrolled ? 'tone-page border-border' : `tone-${tone}`;
   const isCurrent = (href: string) => pathname === href || pathname?.startsWith(`${href}/`);
 
   return (
     <>
-      <header className={`sticky top-0 z-50 border-b border-transparent transition-colors duration-300 ${ground}`}>
-        <div className="wrap flex h-16 items-center justify-between md:h-[4.5rem]">
+      <header className={`sticky top-0 z-50 border-b transition-[border-color] duration-500 ${isOpen ? 'border-transparent bg-background' : `glass ${isScrolled ? 'border-foreground/10' : 'border-transparent'}`}`}>
+        <div className="wrap flex h-[3.25rem] items-center justify-between">
           <Link href="/" className="flex min-h-11 items-center" aria-label="PK Creative home">
-            <Logo siteName={siteName} logoUrl={logoUrl} />
+            <Logo className="!text-xl !font-semibold" siteName={siteName} logoUrl={logoUrl} />
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
@@ -65,12 +63,12 @@ export default function Header({ tone = 'page', siteName, logoUrl }: { tone?: To
                 key={item.href}
                 href={item.href}
                 aria-current={isCurrent(item.href) ? 'page' : undefined}
-                className="inline-flex min-h-11 items-center px-3.5 font-medium underline-offset-8 decoration-2 hover:underline aria-[current=page]:underline"
+                className="inline-flex min-h-11 items-center px-4 text-[0.875rem] text-foreground/80 transition-colors hover:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground"
               >
                 {item.label}
               </Link>
             ))}
-            <Link href="/#contact" className="btn btn-solid ml-3 !min-h-11 !px-5 !text-[0.9375rem]">
+            <Link href="/#contact" className="btn btn-solid ml-3 !min-h-8 !px-4 !text-[0.8125rem]">
               Get a free quote
             </Link>
           </nav>
@@ -84,9 +82,9 @@ export default function Header({ tone = 'page', siteName, logoUrl }: { tone?: To
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
           >
-            <span aria-hidden className="relative block h-3.5 w-6">
-              <span className={`absolute inset-x-0 top-0 h-[2.5px] rounded bg-current transition-transform duration-300 ${isOpen ? 'translate-y-[5.5px] rotate-45' : ''}`} />
-              <span className={`absolute inset-x-0 bottom-0 h-[2.5px] rounded bg-current transition-transform duration-300 ${isOpen ? '-translate-y-[6px] -rotate-45' : ''}`} />
+            <span aria-hidden className="relative block h-2.5 w-5">
+              <span className={`absolute inset-x-0 top-0 h-[1.5px] rounded bg-current transition-transform duration-300 ${isOpen ? 'translate-y-[4.25px] rotate-45' : ''}`} />
+              <span className={`absolute inset-x-0 bottom-0 h-[1.5px] rounded bg-current transition-transform duration-300 ${isOpen ? '-translate-y-[4.25px] -rotate-45' : ''}`} />
             </span>
           </button>
         </div>
@@ -95,17 +93,18 @@ export default function Header({ tone = 'page', siteName, logoUrl }: { tone?: To
       <div
         id="mobile-menu"
         inert={!isOpen}
-        className={`tone-violet fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto pb-8 pt-20 transition-[opacity,visibility] duration-200 md:hidden ${
+        className={`fixed inset-0 bg-background z-40 flex flex-col justify-between overflow-y-auto pb-8 pt-20 transition-[opacity,visibility] duration-300 md:hidden ${
           isOpen ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >
         <nav aria-label="Mobile" className="wrap flex flex-col">
-          {NAV.map((item) => (
+          {NAV.map((item, i) => (
             <Link
               key={item.href}
               href={item.href}
+              style={{ transitionDelay: isOpen ? `${60 + i * 50}ms` : '0ms' }}
               onClick={() => setIsOpen(false)}
-              className="display border-b border-border py-4 text-5xl"
+              className={`display py-3 text-[2rem] transition-[transform,opacity] duration-500 ease-out-expo ${isOpen ? '' : '-translate-y-4 opacity-0'}`}
             >
               {item.label}
             </Link>

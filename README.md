@@ -5,10 +5,11 @@ Studio website + admin panel built with Next.js 15 (App Router), Tailwind and Fi
 ## How the public site is put together
 
 - **Public pages are server-rendered.** They read Firestore on the server and refresh every 5 minutes. Firebase is only sent to the browser under `/pk-admin`, so keep `@/firebase` imports out of `src/components/public`.
-- **Colour fields.** `SiteShell` and sections take a tone (`violet`, `lilac`, `orange`, `sky`, `ink`), defined in `globals.css`. A tone re-points the theme variables, so buttons and text inside adapt by themselves.
+- **Colour.** White, black and the brand purple, with soft greys for grounds. Sections use `tone-mist`, `tone-ink` or `tone-violet` from `globals.css`; each re-points the theme variables, so buttons and text inside adapt by themselves.
+- **Motion.** The home hero, the text that lights up and the scrolling screens are CSS scroll-driven animations; browsers without support show the finished layout. `motion.tsx` fades in `.reveal` elements. All of it respects reduced motion and the animation switch in the admin panel.
 - **Adding a website.** Add it in the admin panel. For the browser and phone previews, also save captures to `public/work/full/<host>.webp` (960px wide) and `public/work/phone/<host>.webp` (520px wide) and add a line in `src/lib/sites.ts`.
 - **Design projects** get their own page at `/work/<title>`. Entries with the same title are shown as one project.
-- **The desk** (hero and service pages) uses cut-outs in `public/desk`, listed in `src/components/public/desk-pieces.tsx`. A hero image or video saved in the admin panel replaces it.
+- **Devices and cut-outs.** `frames.tsx` draws the laptop and phone; cut-outs in `public/desk` are listed in `cutout.tsx`. A hero image or video saved in the admin panel replaces the laptop.
 
 ## Local development
 

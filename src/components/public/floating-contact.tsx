@@ -41,7 +41,7 @@ export default function FloatingContact({ whatsapp }: { whatsapp?: string }) {
       aria-label="Chat with PK Creative on WhatsApp"
       tabIndex={visible ? undefined : -1}
       aria-hidden={!visible}
-      className={`fixed right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-[transform,opacity,visibility] duration-300 ease-out-expo hover:scale-105 sm:right-6 ${
+      className={`fixed right-4 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-[transform,opacity,visibility] duration-300 ease-out-expo hover:scale-105 sm:right-6 ${
         visible ? 'visible opacity-100' : 'invisible translate-y-6 scale-75 opacity-0'
       }`}
       style={{ bottom: 'calc(1.25rem + env(safe-area-inset-bottom))' }}

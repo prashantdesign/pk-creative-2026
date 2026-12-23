@@ -7,6 +7,8 @@ import SiteShell from '@/components/public/site-shell';
 import ServiceVisual from '@/components/public/service-visual';
 import Steps from '@/components/public/steps';
 import FAQSection from '@/components/public/faq-section';
+import CtaBand from '@/components/public/cta-band';
+import LitText from '@/components/public/lit-text';
 import JsonLd from '@/components/json-ld';
 import SectionHeader from '@/components/public/section-header';
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd, webPageJsonLd, SERVICE_LINKS } from '@/lib/seo';
@@ -62,7 +64,7 @@ export default async function SeoServicePage({
   ]);
 
   return (
-    <SiteShell content={siteContent} tone="lilac">
+    <SiteShell content={siteContent}>
       <JsonLd
         data={[
           webPageJsonLd({ name: keywordTitle, description, path }),
@@ -76,39 +78,37 @@ export default async function SeoServicePage({
         ]}
       />
 
-      <section className="tone-lilac overflow-clip">
-        <div className="wrap grid items-center gap-x-10 gap-y-10 pb-14 pt-6 md:pb-20 lg:grid-cols-2">
-          <div>
-            <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-2 text-muted-foreground">
-              <Link href="/services" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Services</Link>
-              <span aria-hidden>/</span>
-              <span className="text-foreground" aria-current="page">{keywordTitle}</span>
-            </nav>
-            <h1 className="display display-xl text-balance">{keywordTitle}</h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">{keywordSubtitle}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className="btn btn-solid">Get a free quote</Link>
-              <Link href="/work" className="btn btn-line">See the work</Link>
-            </div>
+      <section className="overflow-clip">
+        <div className="wrap pb-16 pt-10 text-center md:pb-24 md:pt-20">
+          <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center justify-center gap-2 text-muted-foreground">
+            <Link href="/services" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Services</Link>
+            <span aria-hidden>/</span>
+            <span className="text-foreground" aria-current="page">{keywordTitle}</span>
+          </nav>
+          <h1 className="display display-xl settle mx-auto max-w-5xl">{keywordTitle}</h1>
+          <p className="settle mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-[1.3125rem]" style={{ '--i': 1 } as React.CSSProperties}>{keywordSubtitle}</p>
+          <div className="settle mt-8 flex flex-wrap justify-center gap-3" style={{ '--i': 2 } as React.CSSProperties}>
+            <Link href="/contact" className="btn btn-solid">Get a free quote</Link>
+            <Link href="/work" className="btn btn-line">See the work</Link>
           </div>
           <ServiceVisual path={path} sites={toSiteItems(websites)} items={items} />
         </div>
       </section>
 
-      <section className="band">
-        <div className="wrap">
-          <p className="max-w-4xl whitespace-pre-line text-xl leading-relaxed md:text-2xl md:leading-relaxed">{introductionText}</p>
+      <section className="tone-ink band">
+        <div className="wrap max-w-[64rem]">
+          <LitText text={introductionText} className="text-[clamp(1.5rem,3vw,2.375rem)] font-semibold leading-[1.28] tracking-[-0.02em]" />
         </div>
       </section>
 
-      <section className="tone-ink band">
+      <section className="band">
         <div className="wrap">
-          <SectionHeader title="What you get" />
-          <dl className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((f) => (
-              <div key={f.title}>
-                <dt className="font-headline text-xl font-extrabold tracking-tight">
-                  <span aria-hidden className="mb-4 block text-primary [&_svg]:h-8 [&_svg]:w-8">{f.icon}</span>
+          <SectionHeader title="What you get" center />
+          <dl className="grid gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
+            {features.map((f, i) => (
+              <div key={f.title} className="tile reveal p-7 md:p-8" style={{ '--i': i % 3 } as React.CSSProperties}>
+                <dt className="display text-[1.375rem]">
+                  <span aria-hidden className="mb-8 block text-primary [&_svg]:h-8 [&_svg]:w-8">{f.icon}</span>
                   {f.title}
                 </dt>
                 <dd className="mt-2 leading-relaxed text-muted-foreground">{f.description}</dd>
@@ -118,33 +118,28 @@ export default async function SeoServicePage({
         </div>
       </section>
 
-      <section className="band">
+      <section className="tone-mist band">
         <div className="wrap">
-          <SectionHeader title="How it goes" />
+          <SectionHeader title="How it goes" center />
           <Steps steps={processSteps} />
-        </div>
-      </section>
-
-      <section className="tone-orange py-14 md:py-20">
-        <div className="wrap flex flex-wrap items-center justify-between gap-6">
-          <h2 className="display display-lg max-w-2xl">Tell me about your business</h2>
-          <Link href="/contact" className="btn btn-solid">Get a free quote</Link>
         </div>
       </section>
 
       <FAQSection faqs={faqs} />
 
-      <section className="tone-lilac py-14 md:py-20">
-        <div className="wrap">
-          <h2 className="display display-md mb-6">Other services</h2>
-          <ul className="flex flex-wrap gap-3">
-            {SERVICE_LINKS.filter((l) => l.href !== path).map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} className="chip">{l.label}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <CtaBand title="Tell me about your business">
+        <Link href="/contact" className="btn btn-solid">Get a free quote</Link>
+      </CtaBand>
+
+      <section className="wrap py-16 text-center md:py-24">
+        <h2 className="display display-md mb-6">Other services</h2>
+        <ul className="flex flex-wrap justify-center gap-2.5">
+          {SERVICE_LINKS.filter((l) => l.href !== path).map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="chip">{l.label}</Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </SiteShell>
   );

@@ -14,7 +14,7 @@ export default function ProjectGallery({ title, images }: { title: string; image
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
         {shots.map((s, i) => (
           <li key={s.src} className={i === 0 ? 'col-span-2 row-span-2' : ''}>
-            <button type="button" onClick={() => setOpen(i)} className="group block h-full w-full cursor-zoom-in overflow-hidden rounded-2xl bg-secondary" aria-label={`Open ${s.alt}`}>
+            <button type="button" onClick={() => setOpen(i)} className="group block h-full w-full cursor-zoom-in overflow-hidden rounded-2xl bg-secondary md:rounded-[1.5rem]" aria-label={`Open ${s.alt}`}>
               <img
                 src={imgSrc(s.src, i === 0 ? 1280 : 640)}
                 alt={s.alt}

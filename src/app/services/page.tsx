@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { getInitialSiteContent } from '@/lib/server-utils';
 import { buildMetadata, breadcrumbJsonLd, webPageJsonLd } from '@/lib/seo';
 import SiteShell from '@/components/public/site-shell';
-import { ServiceRows } from '@/components/public/services-section';
+import { ServiceTiles } from '@/components/public/services-section';
 import PageHero from '@/components/public/page-hero';
 import JsonLd from '@/components/json-ld';
 
@@ -30,7 +30,7 @@ const services = [
 export default async function ServicesIndexPage() {
   const siteContent = await getInitialSiteContent();
   return (
-    <SiteShell content={siteContent} tone="lilac">
+    <SiteShell content={siteContent}>
       <JsonLd
         data={[
           webPageJsonLd({ name: 'Services', description: 'All PK Creative services', path: '/services', type: 'CollectionPage' }),
@@ -38,13 +38,12 @@ export default async function ServicesIndexPage() {
         ]}
       />
         <PageHero
-          tone="lilac"
           title="Services"
           description="Websites, branding, design, social media and SEO. Pick one, or ask for them together."
         />
-        <section className="tone-lilac pb-20 md:pb-32">
+        <section className="pb-20 md:pb-32">
           <div className="wrap">
-            <ServiceRows services={services} heading="h2" />
+            <ServiceTiles services={services} heading="h2" />
           </div>
         </section>
     </SiteShell>

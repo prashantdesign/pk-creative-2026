@@ -19,7 +19,7 @@ export default async function ContactPage() {
   const siteContent = await getInitialSiteContent();
 
   return (
-    <SiteShell content={siteContent} tone="violet">
+    <SiteShell content={siteContent}>
       <JsonLd
         data={[
           webPageJsonLd({ name: 'Contact PK Creative', description: 'Contact the PK Creative team', path: '/contact', type: 'ContactPage' }),

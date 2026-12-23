@@ -7,13 +7,13 @@ import type { WebsiteProject } from '@/types';
  * phone capture in /public/work/phone/<host>.webp (520px wide), then add a line here. A website that
  * only exists in the admin panel still appears, using its logo.
  */
-const DETAILS: Record<string, { name?: string; about?: string; ground: string; full?: boolean }> = {
-  'jawaimumal.com': { name: 'Jawai Mumal', about: 'Hotel, restaurant and safari in Bera, Rajasthan', ground: '#2d4a6d', full: true },
-  'captainsofjawai.com': { about: 'Leopard safaris in Jawai, Rajasthan', ground: '#49504a', full: true },
-  'lordsofjawai.com': { about: 'Leopard tracking safaris in Jawai, Rajasthan', ground: '#b4522a', full: true },
-  'mahanaad.in': { name: 'Mahanaad', about: 'Music academy in Ahmedabad', ground: '#c7a35f', full: true },
-  'pk.pkcreative.in': { about: 'Graphic design portfolio', ground: '#e2d3f5' },
-  'portfolio.pkcreative.in': { about: '3D portfolio', ground: '#0f3a3d' },
+const DETAILS: Record<string, { name?: string; about?: string; full?: boolean }> = {
+  'jawaimumal.com': { name: 'Jawai Mumal', about: 'Hotel, restaurant and safari in Bera, Rajasthan', full: true },
+  'captainsofjawai.com': { about: 'Leopard safaris in Jawai, Rajasthan', full: true },
+  'lordsofjawai.com': { about: 'Leopard tracking safaris in Jawai, Rajasthan', full: true },
+  'mahanaad.in': { name: 'Mahanaad', about: 'Music academy in Ahmedabad', full: true },
+  'pk.pkcreative.in': { about: 'Graphic design portfolio' },
+  'portfolio.pkcreative.in': { about: '3D portfolio' },
 };
 
 /** Sites listed even if not yet added under Websites in the admin panel. */
@@ -25,7 +25,6 @@ export interface SiteItem {
   url: string;
   host: string;
   about: string;
-  ground: string;
   full?: string;
   phone?: string;
   logoUrl?: string;
@@ -54,7 +53,6 @@ export function toSiteItems(sites: WebsiteProject[]): SiteItem[] {
         url: s.url,
         host,
         about: d?.about || '',
-        ground: d?.ground || '#e2d3f5',
         full: d?.full ? `/work/full/${host}.webp` : undefined,
         phone: d ? `/work/phone/${host}.webp` : undefined,
         logoUrl: s.logoUrl,

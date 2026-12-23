@@ -20,7 +20,7 @@ export const metadata: Metadata = buildMetadata({
 export default async function TeamPage() {
   const [siteContent, members] = await Promise.all([getInitialSiteContent(), getPublicCollection<TeamMember>('pkcreative_teamMembers')]);
   return (
-    <SiteShell content={siteContent} tone="sky">
+    <SiteShell content={siteContent}>
       <JsonLd
         data={[
           webPageJsonLd({ name: 'Our Team', description: 'The PK Creative team', path: '/team', type: 'AboutPage' }),
@@ -28,7 +28,6 @@ export default async function TeamPage() {
         ]}
       />
         <PageHero
-          tone="sky"
           title="Who you'll work with"
           description="The people who design and build your project."
         />
