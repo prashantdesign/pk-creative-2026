@@ -31,7 +31,7 @@ export default async function TeamPage() {
           title="Who you'll work with"
           description="The people who design and build your project."
         />
-        <section className="wrap py-14 md:py-20">
+        <section className="wrap py-10 md:py-14">
             <TeamGrid members={members} />
         </section>
     </SiteShell>

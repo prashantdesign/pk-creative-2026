@@ -26,7 +26,7 @@ export default function ServiceVisual({ path, sites, items }: { path: string; si
 
   if (laptop?.full) {
     return (
-      <div className="site-card relative mx-auto mt-14 max-w-[62rem] pb-[4%]">
+      <div className="site-card relative mx-auto mt-9 max-w-[62rem] pb-[4%]">
         <div className="settle" style={later(0)}><Laptop site={laptop} sizes="(max-width: 1023px) 95vw, 820px" priority /></div>
         {phones.map((p, i) => (
           <div key={p.host} className={`absolute bottom-0 w-[17%] ${i === 0 ? 'right-[2%]' : 'left-[2%]'}`}>
@@ -39,7 +39,7 @@ export default function ServiceVisual({ path, sites, items }: { path: string; si
 
   if (!v.cutouts && !phones.length) return null;
   return (
-    <ul className="mx-auto mt-14 flex max-w-[54rem] items-end justify-center gap-[4%]">
+    <ul className="mx-auto mt-9 flex max-w-[54rem] items-end justify-center gap-[4%]">
       {(v.cutouts || phones).map((piece, i) => (
         <li key={i} className={`settle ${i === 1 ? 'w-[36%]' : 'w-[27%]'}`} style={later(i)}>
           {typeof piece === 'string' ? (

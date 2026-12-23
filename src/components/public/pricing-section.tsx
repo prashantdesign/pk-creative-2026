@@ -28,7 +28,7 @@ export default function PricingSection({ content }: { content: SiteContent | nul
           </p>
         </div>
         <h3 className="sr-only">Every website includes</h3>
-        <ul className="mb-20 mt-14 grid grid-cols-2 gap-x-6 gap-y-10 md:mb-28 md:grid-cols-5">
+        <ul className="mb-12 mt-9 grid grid-cols-2 gap-x-6 gap-y-7 md:mb-16 md:grid-cols-5">
           {INCLUDED.map(({ icon: Icon, text }, i) => (
             <li key={text} className={`reveal text-center ${i === 4 ? 'col-span-2 md:col-span-1' : ''}`} style={{ '--i': i } as React.CSSProperties}>
               <Icon aria-hidden strokeWidth={1.4} className="draw mx-auto h-9 w-9 text-primary" />
@@ -36,7 +36,7 @@ export default function PricingSection({ content }: { content: SiteContent | nul
             </li>
           ))}
         </ul>
-        <h3 className="display display-lg reveal by-word mb-8 text-center md:mb-12"><Words text="Tell me what you have in mind" /></h3>
+        <h3 className="display display-lg reveal by-word mb-8 text-center md:mb-8"><Words text="Tell me what you have in mind" /></h3>
         <div className="reveal"><BriefBuilder whatsappNumber={number} /></div>
       </div>
     </section>

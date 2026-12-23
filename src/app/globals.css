@@ -186,7 +186,7 @@
     margin-inline: auto;
     padding-inline: max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-left, 0px));
   }
-  .band { padding-block: clamp(5rem, 11vw, 10rem); }
+  .band { padding-block: clamp(3rem, 5.5vw, 5.5rem); }
 
   .display {
     @apply font-headline font-semibold text-foreground;
@@ -282,7 +282,7 @@
   .cutout { filter: drop-shadow(0 18px 18px rgb(0 0 0 / 0.22)); }
 
   /* Hand of covers: equal heights, turned around a point below, centre piece in front */
-  .fan { --h: clamp(13rem, 27vw, 23rem); --step: calc(var(--h) * 0.6); position: relative; height: calc(var(--h) * 1.22); margin-bottom: clamp(3.5rem, 7vw, 6rem); }
+  .fan { --h: clamp(13rem, 27vw, 23rem); --step: calc(var(--h) * 0.6); position: relative; height: calc(var(--h) * 1.22); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
   .fan > li {
     position: absolute; left: 50%; top: 3%; height: var(--h); z-index: calc(5 - var(--a));
     transform: translateX(-50%); transform-origin: 50% 100%;
@@ -335,9 +335,9 @@
 
   /* Line icons draw themselves, and again on hover */
   @keyframes draw { from { stroke-dashoffset: 90; } to { stroke-dashoffset: 0; } }
-  .draw > * { stroke-dasharray: 90; transition: stroke-dashoffset 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.25s; }
+  .draw > * { stroke-dasharray: 90; transition: stroke-dashoffset 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.1s; }
   .reveal[data-wait] .draw > * { stroke-dashoffset: 90; transition: none; }
-  @media (hover: hover) { .group:hover .draw > * { animation: draw 1.2s cubic-bezier(0.65, 0, 0.35, 1); } }
+  @media (hover: hover) { .group:hover .draw > * { animation: draw 0.6s cubic-bezier(0.65, 0, 0.35, 1); } }
 
   .site details { interpolate-size: allow-keywords; }
   .site details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s, content-visibility 0.45s allow-discrete; }
@@ -347,7 +347,7 @@
   @keyframes light-up { from { opacity: 0.45; } to { opacity: 1; } }
   @keyframes grow-in { from { transform: scale(0.88); } to { transform: none; } }
   @keyframes fan-open { from { translate: 0 calc(var(--h) * 0.18); rotate: calc(var(--k) * 1.5deg); scale: 0.86; } }
-  @keyframes expand { from { clip-path: inset(0 5% round 3rem); } to { clip-path: inset(0 0 round 0rem); } }
+  @keyframes expand { from { clip-path: inset(0 clamp(0.5rem, 5vw - 0.75rem, 4rem) round 2.5rem); } to { clip-path: inset(0 0 round 0rem); } }
   @keyframes zoom-out { from { scale: 1.18; } to { scale: 1; } }
   @keyframes phone-pop { from { opacity: 0; translate: 45% 22%; } to { opacity: 1; translate: 0 0; } }
 
@@ -367,7 +367,7 @@
     .phone-pop { animation: phone-pop cubic-bezier(0.22, 1, 0.36, 1) both; animation-timeline: --card; animation-range: entry 55% cover 48%; }
 
     @media (min-height: 560px) {
-      .stage-live { view-timeline: --stage block; height: 270vh; }
+      .stage-live { view-timeline: --stage block; height: 215vh; margin-bottom: -5vh; }
       .stage-live .stage-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; margin-top: -3.25rem; padding-top: 3.25rem; }
       .stage-live .stage-show {
         position: absolute; left: 50%; top: 50%; margin: 0;
@@ -385,11 +385,12 @@
       @keyframes stage-leave { to { opacity: 0; transform: translateY(-14vh) scale(0.94); } }
       @keyframes phone-in { from { opacity: 0; transform: translate(var(--from), 26%); } to { opacity: 1; transform: none; } }
       @media (max-width: 767px) {
+        .stage-live { margin-bottom: -20vh; }
         .stage-live .stage-show { width: 118vw; }
         .stage-live .stage-phone { width: 32%; bottom: -62%; }
         .stage-live .stage-phone-l { left: 14%; }
         .stage-live .stage-phone-r { right: 14%; }
-        @keyframes stage-rise { from { transform: translate(-50%, max(14vh, calc(35.75rem - 50vh))) scale(0.84); } to { transform: translate(-50%, -62%) scale(1); } }
+        @keyframes stage-rise { from { transform: translate(-50%, max(14vh, calc(35.75rem - 50vh))) scale(0.84); } to { transform: translate(-50%, -85%) scale(1); } }
       }
     }
   }

@@ -79,7 +79,7 @@ export default async function SeoServicePage({
       />
 
       <section className="overflow-clip">
-        <div className="wrap pb-16 pt-10 text-center md:pb-24 md:pt-20">
+        <div className="wrap pb-10 pt-6 text-center md:pb-14 md:pt-10">
           <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center justify-center gap-2 text-muted-foreground">
             <Link href="/services" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">Services</Link>
             <span aria-hidden>/</span>
@@ -131,7 +131,7 @@ export default async function SeoServicePage({
         <Link href="/contact" className="btn btn-solid">Get a free quote</Link>
       </CtaBand>
 
-      <section className="wrap py-16 text-center md:py-24">
+      <section className="wrap py-12 text-center md:py-16">
         <h2 className="display display-md mb-6">Other services</h2>
         <ul className="flex flex-wrap justify-center gap-2.5">
           {SERVICE_LINKS.filter((l) => l.href !== path).map((l) => (

@@ -9,21 +9,21 @@ import { Laptop, Phone } from '@/components/public/frames';
 export default function SiteCard({ site }: { site: SiteItem }) {
   return (
     <a href={site.url} target="_blank" rel="noopener noreferrer" className="site-card tile spot group flex h-full flex-col items-center text-center">
-      <div className="px-6 pt-10 md:pt-12">
+      <div className="px-6 pt-8 md:pt-10">
         <h3 className="display text-[clamp(1.75rem,3vw,2.5rem)]">{site.name}</h3>
         {site.about && <p className="mt-2 text-muted-foreground md:text-lg">{site.about}</p>}
         <span className="more mt-3">
           <MoreLabel>Visit site<span className="sr-only"> {site.host}, opens in a new tab</span></MoreLabel>
         </span>
       </div>
-      <div className="mt-auto w-full pt-8 transition-transform duration-1000 ease-out-expo group-hover:scale-[1.03]">
+      <div className="mt-auto w-full pt-6 transition-transform duration-1000 ease-out-expo group-hover:scale-[1.03]">
         {site.full ? (
-          <div className="relative mx-auto w-[92%] max-w-[44rem] pb-10 md:pb-12">
+          <div className="relative mx-auto w-[92%] max-w-[44rem] pb-8 md:pb-10">
             <div>
               <Laptop site={site} sizes="(max-width: 767px) 95vw, 600px" />
             </div>
             {site.phone && (
-              <div className="phone-pop absolute bottom-7 right-[3%] w-[20%] max-w-[8.5rem] md:bottom-8">
+              <div className="phone-pop absolute bottom-5 right-[3%] w-[20%] max-w-[8.5rem] md:bottom-6">
                 <Phone site={site} sizes="(max-width: 767px) 22vw, 136px" alt="" />
               </div>
             )}

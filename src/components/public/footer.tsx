@@ -31,7 +31,7 @@ export default function Footer({ content }: { content: SiteContent | null }) {
 
   return (
     <footer className="tone-mist text-sm">
-      <div className="wrap grid grid-cols-2 gap-x-5 gap-y-10 pb-10 pt-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-x-10 md:pt-16">
+      <div className="wrap grid grid-cols-2 gap-x-5 gap-y-7 pb-7 pt-9 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:gap-x-10 md:pt-11">
         <div className="leading-relaxed text-muted-foreground">
           <p className="max-w-xs whitespace-pre-line text-foreground">{plain(content?.footerDescription, COPY.footerDescription)}</p>
           <address className="mt-4 not-italic">

@@ -41,7 +41,7 @@ export default async function ServicesIndexPage() {
           title="Services"
           description="Websites, branding, design, social media and SEO. Pick one, or ask for them together."
         />
-        <section className="pb-20 md:pb-32">
+        <section className="pb-12 md:pb-20">
           <div className="wrap">
             <ServiceTiles services={services} heading="h2" />
           </div>

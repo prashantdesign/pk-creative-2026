@@ -52,7 +52,7 @@ export default async function WorkPage() {
         </div>
       </PageHero>
 
-      <section id="websites" className="pb-20 md:pb-32">
+      <section id="websites" className="pb-12 md:pb-20">
         <div className="wrap">
           <h2 className="sr-only">Websites</h2>
           <SiteGrid sites={clients} />

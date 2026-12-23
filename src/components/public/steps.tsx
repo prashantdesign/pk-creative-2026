@@ -7,7 +7,7 @@ export default function Steps({ steps }: { steps: { title: string; description: 
       {steps.map((s, i) => (
         <li key={s.title} className="tile spot reveal p-7" style={{ '--i': i } as React.CSSProperties}>
           <span aria-hidden className="display block text-5xl text-primary">{i + 1}</span>
-          <h3 className="display mt-10 text-[1.375rem]">{s.title}</h3>
+          <h3 className="display mt-5 text-[1.375rem]">{s.title}</h3>
           <p className="mt-2 leading-relaxed text-muted-foreground">{s.description}</p>
         </li>
       ))}

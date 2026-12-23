@@ -54,14 +54,14 @@ export default async function BlogIndex() {
           </ul>
         </section>
 
-        <section aria-labelledby="latest" className="wrap py-16 md:py-24">
-          <h2 id="latest" className="display display-lg mb-10 text-center">Latest guides</h2>
+        <section aria-labelledby="latest" className="wrap py-12 md:py-16">
+          <h2 id="latest" className="display display-lg mb-8 text-center">Latest guides</h2>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {latest.map((p) => <PostCard key={p.slug} post={p} />)}
           </div>
         </section>
 
-        <div className="wrap space-y-16 pb-24">
+        <div className="wrap space-y-16 pb-14">
           {CATEGORIES.map((c) => (
             <section key={c.slug} aria-labelledby={`cat-${c.slug}`}>
               <div className="mb-4 flex flex-wrap items-end justify-between gap-2 border-b border-border pb-3">

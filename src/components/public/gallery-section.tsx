@@ -25,11 +25,11 @@ export default function GallerySection({ images, categories }: { images: Gallery
   const used = categories.filter((c) => images.some((i) => i.galleryCategoryId === c.id));
 
   if (images.length === 0) {
-    return <p className="wrap py-20 text-lg text-muted-foreground">The gallery is being updated. Please check back soon.</p>;
+    return <p className="wrap py-12 text-lg text-muted-foreground">The gallery is being updated. Please check back soon.</p>;
   }
 
   return (
-    <section aria-label="Gallery" className="pb-20">
+    <section aria-label="Gallery" className="pb-12">
       {used.length > 1 && (
         <div className="wrap mb-8">
           <FilterChips

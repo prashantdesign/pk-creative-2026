@@ -47,10 +47,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         ]}
       />
         <PageHero title={cat.title} description={cat.description} />
-        <section className="wrap grid gap-5 pb-14 md:pb-20 md:grid-cols-2 lg:grid-cols-3">
+        <section className="wrap grid gap-5 pb-10 md:pb-14 md:grid-cols-2 lg:grid-cols-3">
           {posts.map((p) => <PostCard key={p.slug} post={p} />)}
         </section>
-        <div className="wrap flex flex-wrap items-center justify-center gap-3 pb-20">
+        <div className="wrap flex flex-wrap items-center justify-center gap-3 pb-12">
           <Link href="/blog" className="btn btn-line">All guides</Link>
           <Link href={cat.service.href} className="btn btn-solid">{cat.service.label}</Link>
         </div>

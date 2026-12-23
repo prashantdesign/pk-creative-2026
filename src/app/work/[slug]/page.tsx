@@ -72,11 +72,11 @@ export default async function ProjectPage({ params }: Params) {
           breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }, { name: item.title, path }]),
         ]}
       />
-      <article className="wrap pb-20 pt-8 md:pb-28 md:pt-12">
+      <article className="wrap pb-12 pt-5 md:pb-20 md:pt-8">
         <Link href="/work" className="inline-flex min-h-11 items-center font-medium text-muted-foreground hover:text-foreground">
           <ChevronLeft aria-hidden className="-ml-1 mr-1 h-5 w-5" /> All work
         </Link>
-        <div className="mb-10 mt-3 grid gap-x-12 gap-y-6 md:mb-14 lg:grid-cols-[1.6fr_1fr] lg:items-end">
+        <div className="mb-10 mt-3 grid gap-x-12 gap-y-6 md:mb-10 lg:grid-cols-[1.6fr_1fr] lg:items-end">
           <h1 className="display display-xl settle">{item.title}</h1>
           <div className="text-lg">
             {item.description && <p className="mb-4 whitespace-pre-line leading-relaxed">{item.description}</p>}
@@ -105,7 +105,7 @@ export default async function ProjectPage({ params }: Params) {
       </article>
 
       {more.length > 0 && (
-        <section className="pb-20 md:pb-32" aria-labelledby="more-work">
+        <section className="pb-12 md:pb-20" aria-labelledby="more-work">
           <h2 id="more-work" className="wrap display display-lg mb-8">More work</h2>
           <ul className={`wrap grid gap-x-5 gap-y-8 ${more.length === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2'}`}>
             {more.map((m) => (

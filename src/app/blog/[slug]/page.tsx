@@ -70,7 +70,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           ]),
         ]}
       />
-        <article className="mx-auto w-full max-w-[46rem] px-4 pb-24 pt-8 md:px-6 md:pt-14">
+        <article className="mx-auto w-full max-w-[46rem] px-4 pb-14 pt-6 md:px-6 md:pt-10">
           <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
             <Link href="/" className="hover:text-primary">Home</Link> / <Link href="/blog" className="hover:text-primary">Guides</Link> /{' '}
             <Link href={`/blog/category/${cat.slug}`} className="hover:text-primary">{cat.name}</Link>

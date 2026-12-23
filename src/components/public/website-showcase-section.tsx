@@ -15,7 +15,7 @@ export default function WebsiteShowcaseSection({ content, sites }: { content: Si
 
   return (
     <section id="websites" className="band">
-      <div className="wrap pb-10 text-center md:pb-14">
+      <div className="wrap pb-6 text-center md:pb-8">
         <SectionHeader title={OLD_HEADINGS[title] || title || 'Recent websites'} center className="!mb-3" />
         <Link href="/work" className="more min-h-11"><MoreLabel>See all work</MoreLabel></Link>
       </div>

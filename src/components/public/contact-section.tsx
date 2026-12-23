@@ -54,14 +54,14 @@ export default function ContactSection({ content, asPage = false }: { content?: 
   const Heading = asPage ? 'h1' : 'h2';
 
   return (
-    <section id="contact" className={`tone-mist ${asPage ? 'pb-20 pt-16 md:pb-32 md:pt-24' : 'band'}`}>
-      <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.15fr]">
+    <section id="contact" className={`tone-mist ${asPage ? 'pb-12 pt-10 md:pb-20 md:pt-16' : 'band'}`}>
+      <div className="wrap grid gap-x-16 gap-y-8 lg:grid-cols-[1fr_1.15fr]">
         <div>
           <Heading className="display display-xl">{plain(content?.contactSectionTitle, COPY.contactTitle)}</Heading>
           <p className="mt-5 max-w-md text-xl leading-relaxed text-muted-foreground">
             {plain(content?.contactSectionDescription, COPY.contactDescription)}
           </p>
-          <dl className="mt-10 space-y-6">
+          <dl className="mt-7 space-y-5">
             {whatsapp && (
               <div>
                 <dt className="mb-1 flex items-center gap-2 text-muted-foreground"><WhatsAppIcon className={ICON} /> WhatsApp</dt>
