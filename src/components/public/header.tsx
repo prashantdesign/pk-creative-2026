@@ -4,7 +4,6 @@ import { Menu, X } from 'lucide-react';
 import Logo from '@/components/logo';
 import type { SiteContent } from '@/types';
 import { motion, AnimatePresence } from 'framer-motion';
-import Magnetic from '@/components/motion/magnetic';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
@@ -38,11 +37,9 @@ const Header = ({ content: initialContent }: { content?: SiteContent | null }) =
   }, [isOpen]);
 
   const navItems = [
+    { label: 'Work', href: '/work' },
     { label: 'Services', href: '/services' },
     { label: 'About', href: '/about' },
-    { label: 'Work', href: '/work' },
-    ...(content?.isTeamSectionVisible !== false ? [{ label: 'Team', href: '/team' }] : []),
-    { label: 'Gallery', href: '/gallery' },
     { label: 'Contact', href: '/#contact' },
   ];
 
@@ -54,39 +51,34 @@ const Header = ({ content: initialContent }: { content?: SiteContent | null }) =
         }`}
       >
         <div className="container mx-auto flex h-14 items-center justify-between px-4 md:px-6">
-          <Magnetic strength={10}>
             <Link href="/" className="flex min-h-11 items-center" aria-label="PK Creative home">
               <Logo siteName={content?.siteName} logoUrl={content?.logoUrl} />
             </Link>
-          </Magnetic>
 
           <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
             {navItems.map((item) => (
-              <Magnetic key={item.label} strength={12}>
                 <Link
+                  key={item.label}
                   href={item.href}
-                  className="group relative rounded-full px-3.5 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
+                  className="group relative rounded-lg px-3.5 py-2 text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
                 >
                   {item.label}
                   
                 </Link>
-              </Magnetic>
             ))}
           </nav>
 
           <div className="hidden md:block">
-            <Magnetic strength={14}>
               <Button
                 asChild
-                className="h-10 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground hover:brightness-110"
+                className="h-10 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground hover:brightness-110"
               >
                 <Link href="/#contact">Get a free quote</Link>
               </Button>
-            </Magnetic>
           </div>
 
           <button
-            className="relative z-50 flex h-11 w-11 items-center justify-center rounded-full border border-border/60 bg-background/60 backdrop-blur-md md:hidden"
+            className="relative z-50 flex h-11 w-11 items-center justify-center rounded-lg border border-border/60 bg-background/60 backdrop-blur-md md:hidden"
             onClick={() => setIsOpen((v) => !v)}
             aria-label="Toggle menu"
             aria-expanded={isOpen}
@@ -151,7 +143,7 @@ const Header = ({ content: initialContent }: { content?: SiteContent | null }) =
                 <Button
                   asChild
                   size="lg"
-                  className="w-full rounded-full bg-primary py-6 text-base text-primary-foreground"
+                  className="w-full rounded-lg bg-primary py-6 text-base text-primary-foreground"
                 >
                   <a href="/#contact" onClick={() => setIsOpen(false)}>
                     Get a free quote

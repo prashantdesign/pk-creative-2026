@@ -84,7 +84,7 @@ export default async function SocialMediaManagementPage() {
     },
     {
       question: 'Will I need to provide photos and video clips?',
-      answer: 'Yes, providing your product photos, room videos, or raw footage helps us capture the authenticity of your business. We then polish them, add graphics, captions, and trends to make them go viral.',
+      answer: 'Yes, providing your product photos, room videos, or raw footage helps us capture the authenticity of your business. We then polish them, add graphics, and captions.',
     },
     {
       question: 'Can you set up automatic message (DM) auto-responders?',
@@ -98,10 +98,10 @@ export default async function SocialMediaManagementPage() {
       path="/services/social-media-management"
       description="PK Creative offers full social media management starting at ₹10,000. Curated Instagram grids, reels video editing, content planning, and target audience engagement."
       keywordTitle="Social Media Management"
-      keywordSubtitle="Turn social followers into paying clients with custom visual feeds, reels video edits, and strategy planning starting at ₹10,000/month."
+      keywordSubtitle="Get more from your social pages with custom visual feeds, reels video edits, and strategy planning starting at ₹10,000/month."
       introductionText={`In today's digital landscape, your social media profile acts as a second homepage. At PK Creative, we construct premium social strategies that showcase your products, room details, or services beautifully.
 
-Whether you need curated aesthetic feeds, short-form reels editing to jump on viral algorithms, or content calendars that free up your schedule, we handle it all.`}
+Whether you need curated aesthetic feeds, short-form reels editing , or content calendars that free up your schedule, we handle it all.`}
       features={features}
       processSteps={processSteps}
       faqs={faqs}

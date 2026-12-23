@@ -25,7 +25,7 @@ export default async function SeoServicesPage() {
     },
     {
       title: 'Next.js Speed Tuning',
-      description: 'Optimizing image load metrics and core web vitals to ensure perfect search indexing priority.',
+      description: 'Optimizing image load metrics and core web vitals so pages load quickly.',
       icon: <Zap className="h-6 w-6" />,
     },
     {
@@ -35,7 +35,7 @@ export default async function SeoServicesPage() {
     },
     {
       title: 'Technical Schema Markup',
-      description: 'Creating customized JSON-LD structured data to show stars, prices, and FAQs directly inside Google Search listings.',
+      description: 'Creating customized JSON-LD structured data so Google can understand your business, services and questions.',
       icon: <Code className="h-6 w-6" />,
     },
     {
@@ -80,7 +80,7 @@ export default async function SeoServicesPage() {
     },
     {
       question: 'How long does it take to see results from SEO?',
-      answer: 'Unlike paid ads, SEO is an organic, long-term growth engine. Most businesses start noticing changes in keywords positions and organic clicks within 4 to 8 weeks after deployment.',
+      answer: 'Unlike paid ads, SEO is an organic, long-term growth engine. Most businesses see the first changes in search positions after a few weeks, and meaningful growth over several months. Nobody can promise a position.',
     },
     {
       question: 'What is Schema Markup, and does it help?',
@@ -88,7 +88,7 @@ export default async function SeoServicesPage() {
     },
     {
       question: 'Will you audit my Google Search Console records?',
-      answer: 'Yes! We link your domain to Google Search Console and monitor indexation records, search queries, and crawling errors to ensure Google indexes all your pages.',
+      answer: 'Yes. We link your domain to Google Search Console and monitor indexation records, search queries, and crawling errors to ensure Google indexes all your pages.',
     },
   ];
 
@@ -99,9 +99,9 @@ export default async function SeoServicesPage() {
       description="PK Creative offers complete search engine optimization (SEO) services starting at ₹10,000. On-page optimization, site speed tuning, sitemaps, and local search rankings."
       keywordTitle="SEO Services"
       keywordSubtitle="Boost your search discoverability and drive organic customer leads with search-engine-optimized layouts starting at ₹10,000."
-      introductionText={`Having a website is useless if no one can find it on the web. At PK Creative, we build technical search engine optimization (SEO) foundations that help your agency or local business rank at the top of Google.
+      introductionText={`Having a website is useless if no one can find it on the web. At PK Creative, we build technical search engine optimization (SEO) foundations that help people find your business on Google.
 
-We write clean, lightweight markup using Next.js, structure schema files properly, and optimize page load speeds so search engine crawlers rank your page over bloated competitor templates.`}
+We write clean, lightweight markup using Next.js, structure schema files properly, and optimize page load speeds so search engines can read your site easily.`}
       features={features}
       processSteps={processSteps}
       faqs={faqs}

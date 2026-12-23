@@ -20,7 +20,7 @@ export default async function WebsiteDesignAhmedabadPage() {
   const features = [
     {
       title: 'Mobile-Responsive UX',
-      description: 'Stunning layouts that render flawlessly across iPhones, tablets, and desktops.',
+      description: 'Layouts that work properly on phones, tablets and computers.',
       icon: <Layout className="h-6 w-6" />,
     },
     {
@@ -30,12 +30,12 @@ export default async function WebsiteDesignAhmedabadPage() {
     },
     {
       title: 'Local SEO Engineering',
-      description: 'Optimized page markup and local schema tags to rank high on Ahmedabad local search.',
+      description: 'Page titles, structured data and local details so Google knows you serve Ahmedabad.',
       icon: <Search className="h-6 w-6" />,
     },
     {
       title: 'Next.js App Router Speed',
-      description: 'Engineered for near-instant load speeds to decrease bounce rates and boost rankings.',
+      description: 'Built to open quickly, including on mobile data.',
       icon: <Cpu className="h-6 w-6" />,
     },
     {
@@ -59,7 +59,7 @@ export default async function WebsiteDesignAhmedabadPage() {
     {
       step: '02',
       title: 'Wireframes & Brand Alignment',
-      description: 'We draft interactive wireframes using your preferred brand colors (like our premium purple theme) and typography.',
+      description: 'We draft interactive wireframes using your preferred brand colors and typography.',
     },
     {
       step: '03',
@@ -84,7 +84,7 @@ export default async function WebsiteDesignAhmedabadPage() {
     },
     {
       question: 'How long does it take to launch a website?',
-      answer: 'A standard local business website or custom landing page is typically fully designed, developed, and deployed within 3 to 7 business days.',
+      answer: 'A standard local business website or custom landing page is usually live in 7 to 10 business days.',
     },
     {
       question: 'Can I edit the website contents myself?',
@@ -100,9 +100,9 @@ export default async function WebsiteDesignAhmedabadPage() {
       area="Ahmedabad"
       keywordTitle="Website Design Ahmedabad"
       keywordSubtitle="Capture local leads and bypass high portal commissions with custom, fast-loading business websites starting at ₹10,000."
-      introductionText={`PK Creative is your trusted website development partner in Ahmedabad. We build custom-coded, high-performance landing pages and web apps designed to convert visitors into paying clients.
+      introductionText={`PK Creative is a small studio in Ahmedabad. We build landing pages, business websites and web apps that make it easy for a visitor to contact you.
 
-From real estate brokers in Prahlad Nagar and SG Highway to local boutiques in C.G. Road and cafes in Vastrapur, we ensure your business ranks at the top of local searches. Our websites are built with clean code and no bloated templates, guaranteeing maximum speed and professional aesthetics.`}
+From real estate brokers in Prahlad Nagar and SG Highway to local boutiques in C.G. Road and cafes in Vastrapur, each site is designed for the business it belongs to, with the technical basics for local search set up.`}
       features={features}
       processSteps={processSteps}
       faqs={faqs}

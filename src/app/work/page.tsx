@@ -28,9 +28,8 @@ export default function WorkPage() {
       <Header />
       <main id="main-content" className="flex-1 pb-16">
         <PageHero
-          eyebrow="Portfolio"
-          title="Our Work"
-          description="Explore our latest projects and creative gallery."
+          title="Work"
+          description="Packaging, print, social media and identity work."
         />
         <section className="container mx-auto px-4 py-12 md:px-6 md:py-16">
             <WorkTabs />

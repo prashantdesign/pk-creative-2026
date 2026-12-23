@@ -1,32 +1,35 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import type { SiteContent } from '@/types';
+import React, { useEffect } from 'react';
+import type { Project, SiteContent, TeamMember, WebsiteProject } from '@/types';
 import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 import { MotionConfig } from 'framer-motion';
-import dynamic from 'next/dynamic';
 
 import Header from '@/components/public/header';
 import HeroSection from '@/components/public/hero-section';
+import WebsiteShowcaseSection from '@/components/public/website-showcase-section';
+import DesignWorkSection from '@/components/public/design-work-section';
+import ServicesSection from '@/components/public/services-section';
+import PricingSection from '@/components/public/pricing-section';
 import AboutSection from '@/components/public/about-section';
-const ServicesSection = dynamic(() => import('@/components/public/services-section'), { loading: () => <div className="min-h-[360px]" aria-hidden /> });
-const TargetAudienceSection = dynamic(() => import('@/components/public/target-audience-section'), { loading: () => <div className="min-h-[360px]" aria-hidden /> });
-const WebsiteShowcaseSection = dynamic(() => import('@/components/public/website-showcase-section'), { loading: () => <div className="min-h-[360px]" aria-hidden /> });
-const TestimonialsSection = dynamic(() => import('@/components/public/testimonials-section'), { loading: () => <div className="min-h-[360px]" aria-hidden /> });
-const ContactSection = dynamic(() => import('@/components/public/contact-section'), { loading: () => <div className="min-h-[360px]" aria-hidden /> });
-const ProcessSection = dynamic(() => import('@/components/public/process-section'), { loading: () => <div className="min-h-[360px]" aria-hidden /> });
-const WhyUsSection = dynamic(() => import('@/components/public/why-us-section'), { loading: () => <div className="min-h-[360px]" aria-hidden /> });
-const CtaBanner = dynamic(() => import('@/components/public/cta-banner'), { loading: () => <div className="min-h-[360px]" aria-hidden /> });
-import ServiceStrip from '@/components/public/service-strip';
-const FAQSection = dynamic(() => import('@/components/public/faq-section'), { loading: () => <div className="min-h-[360px]" aria-hidden /> });
+import TestimonialsSection from '@/components/public/testimonials-section';
+import FAQSection from '@/components/public/faq-section';
+import ContactSection from '@/components/public/contact-section';
 import Footer from '@/components/public/footer';
 
-export default function HomeClient({ initialSiteContent }: { initialSiteContent: SiteContent | null }) {
+interface HomeClientProps {
+  initialSiteContent: SiteContent | null;
+  sites: WebsiteProject[];
+  projects: Project[];
+  team: TeamMember[];
+}
+
+export default function HomeClient({ initialSiteContent, sites, projects, team }: HomeClientProps) {
   const firestore = useFirestore();
 
   const siteContentRef = useMemoFirebase(() => firestore ? doc(firestore, 'pkcreative_siteContent', 'global') : null, [firestore]);
-  
+
   // Use initialSiteContent as fallback during loading to prevent layout shifts and keep SSR HTML
   const { data: liveSiteContent } = useDoc<SiteContent>(siteContentRef);
   const siteContent = liveSiteContent || initialSiteContent;
@@ -58,17 +61,14 @@ export default function HomeClient({ initialSiteContent }: { initialSiteContent:
         <Header content={siteContent} />
         <main id="main-content" className="flex-grow">
           <HeroSection content={siteContent} />
-          <AboutSection content={siteContent} />
-          <ServiceStrip />
+          {(siteContent?.isWebsiteShowcaseVisible ?? true) && <WebsiteShowcaseSection content={siteContent} sites={sites} />}
+          <DesignWorkSection projects={projects} />
           {(siteContent?.isServicesSectionVisible ?? true) && <ServicesSection content={siteContent} />}
-          <WhyUsSection />
-          {(siteContent?.isTargetAudienceSectionVisible ?? true) && <TargetAudienceSection content={siteContent} />}
-          <ProcessSection />
-          {(siteContent?.isWebsiteShowcaseVisible ?? true) && <WebsiteShowcaseSection content={siteContent} />}
-          <CtaBanner />
+          <PricingSection />
+          <AboutSection content={siteContent} founder={team[0]} />
+          {(siteContent?.isTestimonialsSectionVisible ?? true) && <TestimonialsSection content={siteContent} />}
           <FAQSection />
           <ContactSection content={siteContent} />
-          {(siteContent?.isTestimonialsSectionVisible ?? true) && <TestimonialsSection content={siteContent} />}
         </main>
         <Footer content={siteContent} />
       </div>

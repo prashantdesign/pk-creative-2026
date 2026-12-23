@@ -6,7 +6,6 @@ import Header from '@/components/public/header';
 import Footer from '@/components/public/footer';
 import PageHero from '@/components/public/page-hero';
 import JsonLd from '@/components/json-ld';
-import { ArrowUpRight, Monitor, Layout, PenTool, Palette, Share2, Search, MapPin } from 'lucide-react';
 
 export const revalidate = 300;
 
@@ -19,13 +18,13 @@ export const metadata: Metadata = buildMetadata({
 });
 
 const services = [
-  { title: 'Website Design in Ahmedabad', href: '/services/website-design-ahmedabad', icon: MapPin, text: 'Custom, fast websites with a built-in admin panel for Ahmedabad businesses.' },
-  { title: 'Website Design in Rajasthan', href: '/services/website-design-rajasthan', icon: Monitor, text: 'Booking-ready websites for hotels, homestays and local brands across Rajasthan.' },
-  { title: 'UI/UX Design', href: '/services/ui-ux-design', icon: Layout, text: 'Research-led interfaces, prototypes and design systems that convert.' },
-  { title: 'Branding', href: '/services/branding', icon: Palette, text: 'Logos, style guides and complete brand identities that get remembered.' },
-  { title: 'Graphic Design', href: '/services/graphic-design', icon: PenTool, text: 'Social creatives, print collateral and marketing visuals with a premium finish.' },
-  { title: 'Social Media Management', href: '/services/social-media-management', icon: Share2, text: 'Content calendars, creatives and community growth across platforms.' },
-  { title: 'SEO Services', href: '/services/seo', icon: Search, text: 'Technical and local SEO that helps you rank and earn organic leads.' },
+  { title: 'Website Design in Ahmedabad', href: '/services/website-design-ahmedabad', text: 'Custom, fast websites with a built-in admin panel for Ahmedabad businesses.' },
+  { title: 'Website Design in Rajasthan', href: '/services/website-design-rajasthan', text: 'Booking-ready websites for hotels, homestays and local brands across Rajasthan.' },
+  { title: 'UI/UX Design', href: '/services/ui-ux-design', text: 'Screens, user flows and prototypes, planned before any code is written.' },
+  { title: 'Branding', href: '/services/branding', text: 'Logo, colours, type and the rules for using them.' },
+  { title: 'Graphic Design', href: '/services/graphic-design', text: 'Packaging, print, social creatives and campaign visuals.' },
+  { title: 'Social Media Management', href: '/services/social-media-management', text: 'A content calendar, post design and publishing.' },
+  { title: 'SEO Services', href: '/services/seo', text: 'Technical and local SEO so people can find you on Google.' },
 ];
 
 export default async function ServicesIndexPage() {
@@ -41,27 +40,21 @@ export default async function ServicesIndexPage() {
       <Header content={siteContent} />
       <main id="main-content" className="flex-1 pb-16">
         <PageHero
-          eyebrow="What we do"
-          title="Services Built To Grow Your Brand"
-          description="From a first website to a full brand and search presence, everything under one creative roof."
+          title="Services"
+          description="Websites, branding, design, social media and SEO. Pick one, or ask for them together."
         />
-        <section className="container mx-auto grid gap-5 px-4 py-14 sm:grid-cols-2 md:px-6 lg:grid-cols-3">
-          {services.map((s) => (
-            <a
-              key={s.href}
-              href={s.href}
-              className="group glow-ring flex flex-col gap-4 rounded-3xl border border-border bg-secondary/20 p-6 transition-colors hover:border-primary/40 sm:p-8"
-            >
-              <div className="flex items-center justify-between">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <s.icon className="h-6 w-6" />
-                </span>
-                <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
-              </div>
-              <h2 className="font-headline text-xl font-bold">{s.title}</h2>
-              <p className="text-sm leading-relaxed text-muted-foreground">{s.text}</p>
-            </a>
-          ))}
+        <section className="container mx-auto px-4 pb-12 md:px-6">
+          <ul className="border-t border-border">
+            {services.map((s) => (
+              <li key={s.href} className="border-b border-border">
+                <a href={s.href} className="group grid gap-1 py-6 md:grid-cols-[1fr_1.5fr_auto] md:items-baseline md:gap-8">
+                  <h2 className="font-headline text-2xl font-semibold group-hover:text-primary">{s.title}</h2>
+                  <p className="text-muted-foreground">{s.text}</p>
+                  <span aria-hidden className="hidden text-muted-foreground group-hover:text-primary md:block">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
       <Footer content={siteContent} />

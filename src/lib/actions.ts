@@ -3,13 +3,36 @@
 import { z } from 'zod';
 import nodemailer from 'nodemailer';
 
+// Keep these limits in step with the contact message rule in firestore.rules
 const contactSchema = z.object({
-  name: z.string().min(1, { message: 'Name is required.' }),
-  email: z.string().email({ message: 'A valid email is required.' }),
-  message: z.string().min(1, { message: 'Message is required.' }),
-  services: z.string().optional(),
-  phone: z.string().optional(),
+  name: z.string().trim().min(1, { message: 'Name is required.' }).max(100, { message: 'Name is too long.' }),
+  email: z.string().trim().email({ message: 'A valid email is required.' }).max(200, { message: 'Email is too long.' }),
+  message: z.string().trim().min(1, { message: 'Message is required.' }).max(5000, { message: 'Message is too long (5000 characters max).' }),
+  services: z.string().max(2000).optional(),
+  phone: z.string().trim().max(30, { message: 'Phone number is too long.' }).nullish(),
 });
+
+const servicesSchema = z.array(z.string().max(100)).max(20);
+
+const CONTACT_SUCCESS = 'Thank you for your message! I will get back to you soon.';
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+
+/** SMTP settings from environment variables (Vercel). Returns null when not fully configured. */
+function smtpFromEnv() {
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_SENDER, ADMIN_EMAIL } = process.env;
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) return null;
+  return {
+    host: SMTP_HOST,
+    port: SMTP_PORT || '587',
+    user: SMTP_USER,
+    pass: SMTP_PASS,
+    sender: SMTP_SENDER || SMTP_USER,
+    adminEmail: ADMIN_EMAIL || SMTP_USER,
+  };
+}
 
 export type FormState = {
   message: string;
@@ -37,11 +60,16 @@ export async function submitContactForm(
   prevState: FormState,
   formData: FormData
 ): Promise<FormState> {
+  // Honeypot: people never see this field, so anything in it came from a bot
+  if (formData.get('hp_field')) {
+    return { message: CONTACT_SUCCESS };
+  }
+
   const parsed = contactSchema.safeParse({
     name: formData.get('name'),
     email: formData.get('email'),
     message: formData.get('message'),
-    services: formData.get('services'),
+    services: formData.get('services') ?? undefined,
     phone: formData.get('phone'),
   });
 
@@ -57,7 +85,7 @@ export async function submitContactForm(
   let servicesArray: string[] = [];
   try {
       if (servicesString) {
-          servicesArray = JSON.parse(servicesString);
+          servicesArray = servicesSchema.parse(JSON.parse(servicesString));
       }
   } catch(e) {}
 
@@ -114,10 +142,15 @@ export async function submitContactForm(
         let smtpSender = '';
         let adminEmail = '';
         
-        let loadedFromAdmin = false;
+        const envSmtp = smtpFromEnv();
+        if (envSmtp) {
+            ({ host: smtpHost, port: smtpPort, user: smtpUser, pass: smtpPass, sender: smtpSender, adminEmail } = envSmtp);
+        }
+
+        let loadedFromAdmin = Boolean(envSmtp);
 
         // Try fetching via firebase-admin first (bypasses security rules in production GCP/Firebase App Hosting)
-        try {
+        if (!envSmtp) try {
             const { initializeApp, getApps } = await import('firebase-admin/app');
             const { getFirestore } = await import('firebase-admin/firestore');
             
@@ -197,7 +230,7 @@ export async function submitContactForm(
             const { logoUrl, siteName } = await fetchBranding(projectId);
 
             const mailOptions = {
-                from: `"${name} via Website" <${targetSenderEmail}>`,
+                from: { name: `${name} via Website`, address: targetSenderEmail },
                 to: targetAdminEmail,
                 replyTo: email,
                 subject: `New Contact Form Submission from ${name}`,
@@ -223,9 +256,9 @@ export async function submitContactForm(
           <tr>
             <td align="center" style="padding: 32px 32px 24px 32px;">
               ${logoUrl ? `
-                <img src="${logoUrl}" alt="${siteName}" style="max-height: 50px; width: auto; display: block;" />
+                <img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(siteName)}" style="max-height: 50px; width: auto; display: block;" />
               ` : `
-                <span style="font-size: 24px; font-weight: bold; color: #1e1b4b; font-family: sans-serif;">${siteName}</span>
+                <span style="font-size: 24px; font-weight: bold; color: #1e1b4b; font-family: sans-serif;">${escapeHtml(siteName)}</span>
               `}
             </td>
           </tr>
@@ -245,13 +278,13 @@ export async function submitContactForm(
                 <!-- Name -->
                 <tr>
                   <td width="30%" valign="top" style="padding-bottom: 16px; font-size: 14px; font-weight: 600; color: #475569; font-family: sans-serif;">Name:</td>
-                  <td width="70%" valign="top" style="padding-bottom: 16px; font-size: 14px; color: #1e293b; font-family: sans-serif;">${name}</td>
+                  <td width="70%" valign="top" style="padding-bottom: 16px; font-size: 14px; color: #1e293b; font-family: sans-serif;">${escapeHtml(name)}</td>
                 </tr>
                 <!-- Email -->
                 <tr>
                   <td width="30%" valign="top" style="padding-bottom: 16px; font-size: 14px; font-weight: 600; color: #475569; font-family: sans-serif;">Email:</td>
                   <td width="70%" valign="top" style="padding-bottom: 16px; font-size: 14px; color: #1e293b; font-family: sans-serif;">
-                    <a href="mailto:${email}" style="color: #612af5; text-decoration: none;">${email}</a>
+                    <a href="mailto:${escapeHtml(email)}" style="color: #612af5; text-decoration: none;">${escapeHtml(email)}</a>
                   </td>
                 </tr>
                 <!-- Phone -->
@@ -259,7 +292,7 @@ export async function submitContactForm(
                 <tr>
                   <td width="30%" valign="top" style="padding-bottom: 16px; font-size: 14px; font-weight: 600; color: #475569; font-family: sans-serif;">Phone:</td>
                   <td width="70%" valign="top" style="padding-bottom: 16px; font-size: 14px; color: #1e293b; font-family: sans-serif;">
-                    <a href="tel:${phone}" style="color: #612af5; text-decoration: none;">${phone}</a>
+                    <a href="tel:${escapeHtml(phone)}" style="color: #612af5; text-decoration: none;">${escapeHtml(phone)}</a>
                   </td>
                 </tr>
                 ` : ''}
@@ -268,7 +301,7 @@ export async function submitContactForm(
                 <tr>
                   <td width="30%" valign="top" style="padding-bottom: 16px; font-size: 14px; font-weight: 600; color: #475569; font-family: sans-serif;">Services:</td>
                   <td width="70%" valign="top" style="padding-bottom: 16px; font-size: 14px; color: #1e293b; font-family: sans-serif;">
-                    ${servicesArray.map(s => `<span style="display: inline-block; background-color: #f1f5f9; color: #475569; padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 500; margin-right: 6px; margin-bottom: 6px; font-family: sans-serif;">${s}</span>`).join('')}
+                    ${servicesArray.map(s => `<span style="display: inline-block; background-color: #f1f5f9; color: #475569; padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 500; margin-right: 6px; margin-bottom: 6px; font-family: sans-serif;">${escapeHtml(s)}</span>`).join('')}
                   </td>
                 </tr>
                 ` : ''}
@@ -276,7 +309,7 @@ export async function submitContactForm(
                 <tr>
                   <td colspan="2" valign="top" style="padding-top: 8px;">
                     <div style="font-size: 14px; font-weight: 600; color: #475569; margin-bottom: 8px; font-family: sans-serif;">Message:</div>
-                    <div style="font-size: 14px; color: #334155; line-height: 1.6; background-color: #fafafc; padding: 16px; border-radius: 8px; border: 1px solid #f0f1f4; white-space: pre-wrap; font-family: sans-serif;">${message}</div>
+                    <div style="font-size: 14px; color: #334155; line-height: 1.6; background-color: #fafafc; padding: 16px; border-radius: 8px; border: 1px solid #f0f1f4; white-space: pre-wrap; font-family: sans-serif;">${escapeHtml(message)}</div>
                   </td>
                 </tr>
               </table>
@@ -297,7 +330,7 @@ export async function submitContactForm(
         <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 600px; margin-top: 24px;">
           <tr>
             <td align="center" style="font-size: 12px; color: #94a3b8; line-height: 1.5; font-family: sans-serif;">
-              &copy; ${new Date().getFullYear()} ${siteName}. All rights reserved.<br>
+              &copy; ${new Date().getFullYear()} ${escapeHtml(siteName)}. All rights reserved.<br>
               This is an automated operational notification.
             </td>
           </tr>
@@ -318,7 +351,7 @@ export async function submitContactForm(
         console.error("Email notification failed to send:", emailError);
     }
 
-    return { message: 'Thank you for your message! I will get back to you soon.' };
+    return { message: CONTACT_SUCCESS };
 
   } catch (error) {
     console.error('Error submitting contact form:', error);
@@ -366,33 +399,40 @@ export async function sendAdminReply(
           }
       });
       
-      if (!settingsResponse.ok) {
+      // Only an admin passes this read (404 = allowed, nothing saved yet). It is the permission check.
+      const envSmtp = smtpFromEnv();
+      if (!settingsResponse.ok && !(envSmtp && settingsResponse.status === 404)) {
           return { message: `Failed to fetch SMTP settings. (Status ${settingsResponse.status})`, error: true };
       }
-      
-      const settingsData = await settingsResponse.json();
-      const fields = settingsData.fields;
-      
-      if (!fields || !fields.smtpHost?.stringValue || !fields.smtpUser?.stringValue || !fields.smtpPass?.stringValue) {
-          return { message: 'SMTP settings are not configured in the Admin Panel.', error: true };
+
+      const fields = settingsResponse.ok ? (await settingsResponse.json()).fields : undefined;
+      const smtp = envSmtp ?? {
+          host: fields?.smtpHost?.stringValue,
+          port: fields?.smtpPort?.stringValue || '587',
+          user: fields?.smtpUser?.stringValue,
+          pass: fields?.smtpPass?.stringValue,
+          sender: fields?.smtpSender?.stringValue || fields?.smtpUser?.stringValue,
+          adminEmail: fields?.adminEmail?.stringValue,
+      };
+
+      if (!smtp.host || !smtp.user || !smtp.pass) {
+          return { message: 'SMTP settings are not configured.', error: true };
       }
 
       const transporter = nodemailer.createTransport({
-          host: fields.smtpHost.stringValue,
-          port: parseInt(fields.smtpPort?.stringValue || '587'),
-          secure: fields.smtpPort?.stringValue === '465',
+          host: smtp.host,
+          port: parseInt(smtp.port),
+          secure: smtp.port === '465',
           auth: {
-              user: fields.smtpUser.stringValue,
-              pass: fields.smtpPass.stringValue,
+              user: smtp.user,
+              pass: smtp.pass,
           }
       });
-
-      const senderEmail = fields.smtpSender?.stringValue || fields.smtpUser.stringValue;
 
       const { logoUrl, siteName } = await fetchBranding(projectId);
 
       const mailOptions = {
-          from: `"${fields.adminEmail?.stringValue || 'Admin'}" <${senderEmail}>`,
+          from: { name: smtp.adminEmail || 'Admin', address: smtp.sender || smtp.user },
           to: toEmail,
           subject: subject,
           html: `
@@ -401,7 +441,7 @@ export async function sendAdminReply(
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${subject}</title>
+  <title>${escapeHtml(subject)}</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
   <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8fafc; padding: 40px 20px;">
@@ -417,9 +457,9 @@ export async function sendAdminReply(
           <tr>
             <td align="left" style="padding: 32px 32px 20px 32px; border-bottom: 1px solid #f1f5f9;">
               ${logoUrl ? `
-                <img src="${logoUrl}" alt="${siteName}" style="max-height: 40px; width: auto; display: block;" />
+                <img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(siteName)}" style="max-height: 40px; width: auto; display: block;" />
               ` : `
-                <span style="font-size: 20px; font-weight: bold; color: #1e1b4b; font-family: sans-serif;">${siteName}</span>
+                <span style="font-size: 20px; font-weight: bold; color: #1e1b4b; font-family: sans-serif;">${escapeHtml(siteName)}</span>
               `}
             </td>
           </tr>
@@ -428,11 +468,11 @@ export async function sendAdminReply(
           <tr>
             <td style="padding: 32px; font-size: 16px; color: #334155; line-height: 1.7; font-family: sans-serif;">
               <p style="margin: 0 0 20px 0; font-family: sans-serif;">Hello,</p>
-              <div style="white-space: pre-wrap; color: #1e293b; font-family: sans-serif;">${message}</div>
+              <div style="white-space: pre-wrap; color: #1e293b; font-family: sans-serif;">${escapeHtml(message)}</div>
               
               <div style="margin-top: 40px; padding-top: 24px; border-top: 1px solid #f1f5f9; font-family: sans-serif;">
                 <p style="margin: 0; font-size: 14px; font-weight: 600; color: #475569; font-family: sans-serif;">Warm regards,</p>
-                <p style="margin: 4px 0 0 0; font-size: 14px; font-weight: 700; color: #612af5; font-family: sans-serif;">${siteName} Team</p>
+                <p style="margin: 4px 0 0 0; font-size: 14px; font-weight: 700; color: #612af5; font-family: sans-serif;">${escapeHtml(siteName)} Team</p>
                 <p style="margin: 4px 0 0 0; font-size: 12px; color: #94a3b8; font-family: sans-serif;"><a href="https://pkcreative.in" style="color: #94a3b8; text-decoration: none;">www.pkcreative.in</a></p>
               </div>
             </td>
@@ -443,7 +483,7 @@ export async function sendAdminReply(
         <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 600px; margin-top: 24px;">
           <tr>
             <td align="center" style="font-size: 12px; color: #94a3b8; line-height: 1.5; font-family: sans-serif;">
-              &copy; ${new Date().getFullYear()} ${siteName}. All rights reserved.
+              &copy; ${new Date().getFullYear()} ${escapeHtml(siteName)}. All rights reserved.
             </td>
           </tr>
         </table>

@@ -55,3 +55,22 @@ export const getInitialSiteContent = cache(async (): Promise<SiteContent | null>
     return null;
   }
 });
+
+/** Public-read collection, ordered by its `order` field. Empty on any failure. */
+export async function getPublicCollection<T>(name: string): Promise<T[]> {
+  const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+  if (!projectId) return [];
+
+  try {
+    const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${name}?pageSize=200`;
+    const response = await fetch(url, { next: { revalidate: 300 } });
+    if (!response.ok) return [];
+    const data: { documents?: { name: string; fields?: Record<string, FirestoreValue> }[] } = await response.json();
+    return (data.documents || [])
+      .map((d) => ({ id: d.name.split('/').pop(), ...decodeFields(d.fields || {}) }) as unknown as T & { order?: number })
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  } catch (error) {
+    console.error(`Failed to load ${name}:`, error);
+    return [];
+  }
+}

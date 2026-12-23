@@ -41,9 +41,8 @@ export default async function ContactPage() {
       
       <main id="main-content" className="flex-grow">
         <PageHero
-          eyebrow="Get in touch"
-          title="Let's Build Together"
-          description="Have a project in mind? We'd love to collaborate. Fill out the form below or reach us directly at info@pkcreative.in."
+          title="Tell me what you need"
+          description="Send a few lines about your business. I reply within one business day."
         />
 
         <ContactSection content={siteContent} hideHeader />
