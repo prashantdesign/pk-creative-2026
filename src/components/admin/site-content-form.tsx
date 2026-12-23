@@ -20,7 +20,7 @@ import { RadioGroup, RadioGroupItem } from '../ui/radio-group';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
 import type { SiteContent } from '@/types';
-import { Trash2 } from 'lucide-react';
+import { Rocket, Sparkles, Trash2 } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 import Image from 'next/image';
 import { Switch } from '../ui/switch';
@@ -311,11 +311,11 @@ export default function SiteContentForm() {
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-primary/10 p-6 rounded-xl border border-primary/20 animate-fade-in-up">
           <div>
-            <h3 className="font-semibold text-lg flex items-center gap-2">🚀 Launch Ready Template</h3>
+            <h3 className="font-semibold text-lg flex items-center gap-2"><Rocket className="h-5 w-5" aria-hidden /> Launch Ready Template</h3>
             <p className="text-sm text-muted-foreground mt-1">Instantly fill all fields with professional agency copywriting and high-quality dummy images.</p>
           </div>
           <Button type="button" onClick={applyProfessionalContent} variant="default" className="whitespace-nowrap h-11 px-6 shadow-md hover:shadow-lg transition-all">
-            ✨ Apply Professional Content
+            <Sparkles className="mr-2 h-4 w-4" aria-hidden /> Apply Professional Content
           </Button>
         </div>
         <Accordion type="multiple" defaultValue={['hero', 'about', 'services', 'audience', 'stats', 'skills', 'tools', 'gallery', 'portfolio', 'theme', 'socials', 'ai']} className="w-full">

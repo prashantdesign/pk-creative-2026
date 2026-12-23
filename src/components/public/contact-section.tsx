@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useActionState, useEffect, useRef, useState } from 'react';
+import { Mail, MapPin } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/public/icons';
 import { submitContactForm, type FormState } from '@/lib/actions';
 import type { SiteContent } from '@/types';
 import { COPY, SERVICES, addressLines, formatPhone, plain, whatsappHref } from '@/lib/copy';
@@ -8,6 +10,7 @@ import { BRIEF_EVENT, type BriefDetail } from '@/components/public/brief-builder
 
 const initialState: FormState = { message: '', error: false };
 const EMPTY = { name: '', phone: '', email: '', message: '' };
+const ICON = 'h-5 w-5 text-primary';
 const LINK = 'text-xl font-medium text-primary underline-offset-4 hover:underline [overflow-wrap:anywhere]';
 
 export default function ContactSection({ content, asPage = false }: { content?: SiteContent | null; asPage?: boolean }) {
@@ -61,7 +64,7 @@ export default function ContactSection({ content, asPage = false }: { content?: 
           <dl className="mt-10 space-y-6">
             {whatsapp && (
               <div>
-                <dt className="text-muted-foreground">WhatsApp</dt>
+                <dt className="mb-1 flex items-center gap-2 text-muted-foreground"><WhatsAppIcon className={ICON} /> WhatsApp</dt>
                 <dd>
                   <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={LINK}>
                     {content?.socials?.whatsapp?.startsWith('http') ? 'Start a chat' : formatPhone(content?.socials?.whatsapp || '')}
@@ -70,11 +73,11 @@ export default function ContactSection({ content, asPage = false }: { content?: 
               </div>
             )}
             <div>
-              <dt className="text-muted-foreground">Email</dt>
+              <dt className="mb-1 flex items-center gap-2 text-muted-foreground"><Mail aria-hidden className={ICON} /> Email</dt>
               <dd><a href={`mailto:${email}`} className={LINK}>{email}</a></dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">Address</dt>
+              <dt className="mb-1 flex items-center gap-2 text-muted-foreground"><MapPin aria-hidden className={ICON} /> Address</dt>
               <dd className="text-xl font-medium">
                 {addressLines(content).map((line) => (
                   <span key={line} className="block">{line}</span>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { WhatsAppIcon } from '@/components/public/icons';
 import Image from 'next/image';
 import type { SiteContent } from '@/types';
 import type { SiteItem } from '@/lib/sites';
@@ -23,9 +24,9 @@ export default function HeroSection({ content, sites }: { content: SiteContent |
       <p className="settle mx-auto mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-muted-foreground md:text-[1.3125rem]" style={{ '--i': 1 } as React.CSSProperties}>
         {plain(content?.heroSubtitle, COPY.heroSubtitle)}
       </p>
-      <div className="settle mt-7 flex flex-wrap justify-center gap-3" style={{ '--i': 2 } as React.CSSProperties}>
-        <a href="#contact" className="btn btn-solid !px-5 md:!px-6">Get a free quote</a>
-        {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-line !px-5 md:!px-6">WhatsApp me</a>}
+      <div className="settle mt-7 flex flex-wrap justify-center gap-2 md:gap-3" style={{ '--i': 2 } as React.CSSProperties}>
+        <a href="#contact" className="btn btn-solid !px-4 !text-[0.9375rem] md:!px-6 md:!text-[1.0625rem]">Get a free quote</a>
+        {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-line !px-4 !text-[0.9375rem] md:!px-6 md:!text-[1.0625rem]"><WhatsAppIcon /> WhatsApp me</a>}
       </div>
     </div>
   );

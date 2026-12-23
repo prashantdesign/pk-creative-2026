@@ -1,4 +1,5 @@
 import React from 'react';
+import { MoreLabel } from '@/components/public/icons';
 import Link from 'next/link';
 import type { SiteContent } from '@/types';
 import type { SiteItem } from '@/lib/sites';
@@ -14,9 +15,9 @@ export default function WebsiteShowcaseSection({ content, sites }: { content: Si
 
   return (
     <section id="websites" className="band">
-      <div className="wrap flex flex-wrap items-end justify-between gap-x-8 gap-y-3 pb-10 md:pb-14">
-        <SectionHeader title={OLD_HEADINGS[title] || title || 'Recent websites'} className="!mb-0" />
-        <Link href="/work" className="more min-h-11">See all work</Link>
+      <div className="wrap pb-10 text-center md:pb-14">
+        <SectionHeader title={OLD_HEADINGS[title] || title || 'Recent websites'} center className="!mb-3" />
+        <Link href="/work" className="more min-h-11"><MoreLabel>See all work</MoreLabel></Link>
       </div>
       <Rail label="Recent websites">
         {clients.map((site) => (

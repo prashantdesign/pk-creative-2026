@@ -116,6 +116,7 @@
   /* Fluid headings – tighten on phones, breathe on desktop */
   h1 { text-wrap: balance; }
   h2, h3 { text-wrap: balance; }
+  p, dd { text-wrap: pretty; }
 
   .no-animations * {
     animation: none !important;
@@ -207,9 +208,9 @@
   .btn-line { color: hsl(var(--primary-text)); box-shadow: inset 0 0 0 1px currentColor; }
   .btn-line:hover { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); box-shadow: none; }
 
-  .more { @apply inline-flex items-center gap-1 text-[1.0625rem]; color: hsl(var(--primary-text)); }
-  .more::after { content: '\203A' / ''; font-size: 1.3em; line-height: 1; translate: 0 -0.06em; transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
-  .more:hover::after, .group:hover .more::after { translate: 0.2em -0.06em; }
+  .more { @apply inline-flex items-center gap-0.5 text-[1.0625rem]; color: hsl(var(--primary-text)); }
+  .more svg { flex: none; transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+  .more:hover svg, .group:hover .more svg { translate: 0.2em 0; }
 
   /* Options in the style of a product configurator: the chosen one gets a ring */
   .chip {
@@ -311,7 +312,7 @@
   @keyframes page-scroll { to { transform: translateY(calc((-100% + 100cqh) * 0.7)); } }
   @keyframes light-up { from { opacity: 0.45; } to { opacity: 1; } }
   @keyframes grow-in { from { transform: scale(0.88); } to { transform: none; } }
-  @keyframes drift { from { translate: 0 calc(var(--drift, 0) * 1px); } to { translate: 0 calc(var(--drift, 0) * -1px); } }
+  @keyframes drift { from { translate: 0 calc(var(--drift, 0) * 1px); } to { translate: 0 0; } }
 
   @supports (animation-timeline: view()) {
     .site-card { view-timeline: --card block; }
@@ -322,7 +323,7 @@
     .lit > span { animation: light-up linear both; animation-timeline: --lit; animation-range: cover calc(18% + var(--p) * 32%) cover calc(24% + var(--p) * 32%); }
 
     .grow { animation: grow-in linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; }
-    .drift { animation: drift linear both; animation-timeline: view(); }
+    .drift { animation: drift linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
 
     @media (min-height: 560px) {
       .stage-live { view-timeline: --stage block; height: 270vh; }
@@ -347,7 +348,7 @@
         .stage-live .stage-phone { width: 32%; bottom: -62%; }
         .stage-live .stage-phone-l { left: 14%; }
         .stage-live .stage-phone-r { right: 14%; }
-        @keyframes stage-rise { from { transform: translate(-50%, max(14vh, calc(35.75rem - 50vh))) scale(0.84); } to { transform: translate(-50%, -78%) scale(1); } }
+        @keyframes stage-rise { from { transform: translate(-50%, max(14vh, calc(35.75rem - 50vh))) scale(0.84); } to { transform: translate(-50%, -62%) scale(1); } }
       }
     }
   }

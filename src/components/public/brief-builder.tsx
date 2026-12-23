@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { WhatsAppIcon } from '@/components/public/icons';
 
 /** Sent to the contact form, which fills itself in. */
 export const BRIEF_EVENT = 'pk:brief';
@@ -126,7 +127,7 @@ export default function BriefBuilder({ whatsappNumber }: { whatsappNumber?: stri
               rel="noopener noreferrer"
               className="btn btn-solid"
             >
-              Send this on WhatsApp
+              <WhatsAppIcon /> Send this on WhatsApp
             </a>
           )}
           <a href="#contact" onClick={fillForm} className={`btn ${whatsappNumber ? 'btn-line' : 'btn-solid'}`}>

@@ -32,7 +32,7 @@ export default function Rail({ label, children }: { label: string; children: Rea
   return (
     <div role="group" aria-label={label} className="reveal">
       <ul ref={list} className="rail">{children}</ul>
-      <div className="wrap mt-6 flex justify-end gap-3">
+      <div className="wrap mt-6 flex justify-center gap-3">
         <button type="button" className={BUTTON} onClick={() => move(-1)} disabled={edge.start} aria-label="Previous"><ChevronLeft className="h-6 w-6" /></button>
         <button type="button" className={BUTTON} onClick={() => move(1)} disabled={edge.end} aria-label="Next"><ChevronRight className="h-6 w-6" /></button>
       </div>

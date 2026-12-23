@@ -1,4 +1,5 @@
 import React from 'react';
+import { MoreLabel } from '@/components/public/icons';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -78,7 +79,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
             <Clock className="h-4 w-4" aria-hidden />
             <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</time>
-            <span>·</span> <span>{post.readMinutes} min read</span> <span>·</span> <span>By PK Creative</span>
+            <span aria-hidden className="h-3 w-px bg-border" /> <span>{post.readMinutes} min read</span> <span aria-hidden className="h-3 w-px bg-border" /> <span>By PK Creative</span>
           </p>
           <p className="mt-8 text-xl leading-relaxed"><RichText text={post.intro} /></p>
 
@@ -150,7 +151,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                   <li key={r.href}><Link href={r.href} className="text-primary hover:underline">{r.label}</Link></li>
                 ))}
               </ul>
-              <p className="mt-4 text-sm"><Link href={`/blog/category/${cat.slug}`} className="text-muted-foreground hover:text-primary">More {cat.name.toLowerCase()} guides →</Link></p>
+              <p className="mt-4 text-sm"><Link href={`/blog/category/${cat.slug}`} className="more !text-sm"><MoreLabel>More {cat.name.toLowerCase()} guides</MoreLabel></Link></p>
             </section>
           )}
         </article>

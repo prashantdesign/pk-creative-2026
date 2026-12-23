@@ -28,7 +28,7 @@ export default function DesignWorkSection({ items }: { items: WorkItem[] }) {
             </li>
           ))}
         </ul>
-        <ul className="grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-5">
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-7 md:grid-cols-6 md:gap-x-5 md:gap-y-10">
           {picks.map((item, i) => (
             <li
               key={item.slug}

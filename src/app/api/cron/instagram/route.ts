@@ -113,7 +113,7 @@ export async function GET(request: Request) {
           await transporter.sendMail({
             from: settings.smtpSender || settings.smtpUser,
             to: settings.adminEmail,
-            subject: `🔔 Time to Post on Instagram!`,
+            subject: `Time to Post on Instagram!`,
             html: `
               <h2>Your scheduled post is ready!</h2>
               <img src="${post.imageUrl}" alt="Post Image" style="max-width: 400px; border-radius: 10px;" />

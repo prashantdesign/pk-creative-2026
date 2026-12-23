@@ -55,7 +55,7 @@ export default async function BlogIndex() {
         </section>
 
         <section aria-labelledby="latest" className="wrap py-16 md:py-24">
-          <h2 id="latest" className="display display-lg mb-8">Latest guides</h2>
+          <h2 id="latest" className="display display-lg mb-10 text-center">Latest guides</h2>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {latest.map((p) => <PostCard key={p.slug} post={p} />)}
           </div>

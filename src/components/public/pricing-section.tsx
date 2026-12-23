@@ -31,7 +31,7 @@ export default function PricingSection({ content }: { content: SiteContent | nul
           {INCLUDED.map(({ icon: Icon, text }, i) => (
             <li key={text} className={`reveal text-center ${i === 4 ? 'col-span-2 md:col-span-1' : ''}`} style={{ '--i': i } as React.CSSProperties}>
               <Icon aria-hidden strokeWidth={1.4} className="mx-auto h-9 w-9 text-primary" />
-              <p className="mx-auto mt-4 max-w-[11rem] font-medium leading-snug">{text}</p>
+              <p className="mx-auto mt-4 max-w-[11rem] text-balance font-medium leading-snug">{text}</p>
             </li>
           ))}
         </ul>

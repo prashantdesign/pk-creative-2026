@@ -1,4 +1,6 @@
 import React from 'react';
+import { Instagram, Linkedin, Mail, Twitter } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/public/icons';
 import Link from 'next/link';
 import type { SiteContent } from '@/types';
 import { SERVICE_LINKS } from '@/lib/seo';
@@ -11,12 +13,12 @@ export default function Footer({ content }: { content: SiteContent | null }) {
   const whatsapp = whatsappHref(content);
 
   const contact = [
-    whatsapp && { label: 'WhatsApp', href: whatsapp },
-    social?.email && { label: social.email, href: `mailto:${social.email}` },
-    social?.instagram && { label: 'Instagram', href: social.instagram },
-    social?.twitter && { label: 'Twitter', href: social.twitter },
-    social?.linkedin && { label: 'LinkedIn', href: social.linkedin },
-  ].filter(Boolean) as { label: string; href: string }[];
+    whatsapp && { label: 'WhatsApp', href: whatsapp, icon: WhatsAppIcon },
+    social?.email && { label: social.email, href: `mailto:${social.email}`, icon: Mail },
+    social?.instagram && { label: 'Instagram', href: social.instagram, icon: Instagram },
+    social?.twitter && { label: 'Twitter', href: social.twitter, icon: Twitter },
+    social?.linkedin && { label: 'LinkedIn', href: social.linkedin, icon: Linkedin },
+  ].filter(Boolean) as { label: string; href: string; icon: React.ComponentType<{ className?: string; 'aria-hidden'?: boolean }> }[];
 
   const explore = [
     { label: 'Work', href: '/work' },
@@ -57,23 +59,24 @@ export default function Footer({ content }: { content: SiteContent | null }) {
 
         <div>
           <h2 className="mb-1 font-semibold">Contact</h2>
-          {contact.map((l) => (
+          {contact.map(({ icon: Icon, ...l }) => (
             <a
               key={l.label}
               href={l.href}
               {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               className={`${LINK} [overflow-wrap:anywhere]`}
             >
+              <Icon aria-hidden className="mr-2.5 h-4 w-4 shrink-0" />
               {l.label}
             </a>
           ))}
         </div>
       </div>
 
-      <div className="wrap flex flex-wrap items-center justify-between gap-x-6 border-t border-border py-4 text-[0.8125rem] text-muted-foreground">
+      <div className="wrap"><div className="flex flex-wrap items-center justify-between gap-x-6 border-t border-border py-4 text-[0.8125rem] text-muted-foreground">
         <p>{content?.footerCopyrightText || `© ${new Date().getFullYear()} PK Creative. All Rights Reserved.`}</p>
         <a href="#top" className={LINK}>Back to top</a>
-      </div>
+      </div></div>
     </footer>
   );
 }

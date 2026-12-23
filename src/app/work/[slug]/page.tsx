@@ -1,4 +1,6 @@
 import React from 'react';
+import { WhatsAppIcon } from '@/components/public/icons';
+import { ChevronLeft } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -72,7 +74,7 @@ export default async function ProjectPage({ params }: Params) {
       />
       <article className="wrap pb-20 pt-8 md:pb-28 md:pt-12">
         <Link href="/work" className="inline-flex min-h-11 items-center font-medium text-muted-foreground hover:text-foreground">
-          <span aria-hidden className="mr-2">←</span> All work
+          <ChevronLeft aria-hidden className="-ml-1 mr-1 h-5 w-5" /> All work
         </Link>
         <div className="mb-10 mt-3 grid gap-x-12 gap-y-6 md:mb-14 lg:grid-cols-[1.6fr_1fr] lg:items-end">
           <h1 className="display display-xl settle">{item.title}</h1>
@@ -105,7 +107,7 @@ export default async function ProjectPage({ params }: Params) {
       {more.length > 0 && (
         <section className="pb-20 md:pb-32" aria-labelledby="more-work">
           <h2 id="more-work" className="wrap display display-lg mb-8">More work</h2>
-          <ul className={`wrap grid gap-4 md:gap-5 ${more.length === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2'}`}>
+          <ul className={`wrap grid gap-x-5 gap-y-8 ${more.length === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2'}`}>
             {more.map((m) => (
               <li key={m.slug} className="reveal"><WorkTile item={m} className="aspect-[4/3] md:aspect-square" /></li>
             ))}
@@ -114,7 +116,7 @@ export default async function ProjectPage({ params }: Params) {
       )}
       <CtaBand title="Need something like this?">
         <Link href="/contact" className="btn btn-solid">Get a free quote</Link>
-        {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-line">WhatsApp me</a>}
+        {whatsapp && <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-line"><WhatsAppIcon /> WhatsApp me</a>}
       </CtaBand>
     </SiteShell>
   );
