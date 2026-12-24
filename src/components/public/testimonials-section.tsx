@@ -20,7 +20,7 @@ export default function TestimonialsSection({ content }: { content: SiteContent 
   return (
     <section id="testimonials" className="band">
       <div className="wrap">
-        <SectionHeader title={content?.testimonialsSectionTitle || 'What clients say'} />
+        <SectionHeader title={content?.testimonialsSectionTitle || 'What clients say'} center />
         <div className="grid gap-5 md:grid-cols-2">
           {testimonials.map((t) => (
             <figure key={t.name + t.content} className="tile reveal p-8 md:p-10">

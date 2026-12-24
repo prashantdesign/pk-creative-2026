@@ -3,7 +3,7 @@ import type { SiteContent, TeamMember } from '@/types';
 import { COPY, plain } from '@/lib/copy';
 import LitText from '@/components/public/lit-text';
 
-export default function AboutSection({ content, founder, heading = "Who you'll work with" }: { content: SiteContent | null; founder?: TeamMember; heading?: string }) {
+export default function AboutSection({ content, founder, heading = "Who you’ll work with" }: { content: SiteContent | null; founder?: TeamMember; heading?: string }) {
   return (
     <section id="about" className="tone-ink expand band">
       <div className="wrap max-w-[64rem]">

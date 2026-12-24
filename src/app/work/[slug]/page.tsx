@@ -106,7 +106,7 @@ export default async function ProjectPage({ params }: Params) {
 
       {more.length > 0 && (
         <section className="pb-12 md:pb-20" aria-labelledby="more-work">
-          <h2 id="more-work" className="wrap display display-lg mb-8">More work</h2>
+          <h2 id="more-work" className="wrap display display-lg mb-8 text-center">More work</h2>
           <ul className={`wrap grid gap-x-5 gap-y-8 ${more.length === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2'}`}>
             {more.map((m) => (
               <li key={m.slug} className="reveal"><WorkTile item={m} className="aspect-[4/3] md:aspect-square" /></li>

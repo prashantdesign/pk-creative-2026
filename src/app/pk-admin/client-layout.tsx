@@ -22,11 +22,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (isLoginPage) {
     return (
-      <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-background p-4">
+      <main id="main-content" className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-background p-4">
         <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[620px] -translate-x-1/2 rounded-full bg-primary/20 blur-[130px]" />
         <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 opacity-30" />
         <div className="relative z-10 flex w-full justify-center">{children}</div>
-      </div>
+      </main>
     );
   }
 
@@ -41,7 +41,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <SidebarProvider>
       <AdminSidebar />
-      <main className="flex flex-1 flex-col">
+      <main id="main-content" className="flex flex-1 flex-col">
         <header className="flex h-14 shrink-0 items-center justify-between border-b bg-background px-4 md:hidden">
             <Logo />
             <SidebarTrigger />

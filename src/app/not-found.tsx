@@ -5,7 +5,10 @@ import Link from 'next/link';
 import { getInitialSiteContent } from '@/lib/server-utils';
 import SiteShell from '@/components/public/site-shell';
 
-export const metadata: Metadata = { title: 'Page not found | PK Creative', robots: { index: false, follow: true } };
+export const metadata: Metadata = { title: 'Page not found | PK Creative',
+  description: 'This page does not exist or has moved.',
+  alternates: { canonical: null },
+  robots: { index: false, follow: true } };
 
 export default async function NotFound() {
   const content = await getInitialSiteContent();

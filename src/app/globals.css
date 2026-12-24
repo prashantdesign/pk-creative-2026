@@ -368,6 +368,8 @@
 
     @media (min-height: 560px) {
       .stage-live { view-timeline: --stage block; height: 215vh; margin-bottom: -5vh; }
+      /* The next section is pulled up over the end of the stage, so it must sit on top to be tappable */
+      .stage-live + * { position: relative; z-index: 1; }
       .stage-live .stage-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; margin-top: -3.25rem; padding-top: 3.25rem; }
       .stage-live .stage-show {
         position: absolute; left: 50%; top: 50%; margin: 0;
@@ -382,7 +384,7 @@
       .stage-live .stage-phone-l { --from: -70%; }
       .stage-live .stage-phone-r { --from: 70%; }
       @keyframes stage-rise { from { transform: translate(-50%, max(17vh, calc(36.5rem - 50vh))) scale(0.72); } to { transform: translate(-50%, -48%) scale(1); } }
-      @keyframes stage-leave { to { opacity: 0; transform: translateY(-14vh) scale(0.94); } }
+      @keyframes stage-leave { to { pointer-events: none; opacity: 0; transform: translateY(-14vh) scale(0.94); } }
       @keyframes phone-in { from { opacity: 0; transform: translate(var(--from), 26%); } to { opacity: 1; transform: none; } }
       @media (max-width: 767px) {
         .stage-live { margin-bottom: -20vh; }

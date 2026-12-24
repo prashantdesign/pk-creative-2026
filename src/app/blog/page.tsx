@@ -1,4 +1,5 @@
 import React from 'react';
+import { MoreLabel } from '@/components/public/icons';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getInitialSiteContent } from '@/lib/server-utils';
@@ -66,7 +67,7 @@ export default async function BlogIndex() {
             <section key={c.slug} aria-labelledby={`cat-${c.slug}`}>
               <div className="mb-4 flex flex-wrap items-end justify-between gap-2 border-b border-border pb-3">
                 <h2 id={`cat-${c.slug}`} className="display display-md">{c.name}</h2>
-                <Link href={`/blog/category/${c.slug}`} className="text-sm font-semibold text-primary hover:underline">All {c.name.toLowerCase()} guides</Link>
+                <Link href={`/blog/category/${c.slug}`} className="more !text-sm"><MoreLabel>See all<span className="sr-only"> in {c.name}</span></MoreLabel></Link>
               </div>
               <ul className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
                 {postsByCategory(c.slug).slice(0, 6).map((p) => (

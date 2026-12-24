@@ -47,6 +47,8 @@ export default function Header({ siteName, logoUrl }: { siteName?: string; logoU
     };
   }, [isOpen]);
 
+  // On the home page the form is further down the same page
+  const quote = pathname === '/' ? '#contact' : '/contact';
   const isCurrent = (href: string) => pathname === href || pathname?.startsWith(`${href}/`);
 
   return (
@@ -68,7 +70,7 @@ export default function Header({ siteName, logoUrl }: { siteName?: string; logoU
                 {item.label}
               </Link>
             ))}
-            <Link href="/#contact" className="btn btn-solid ml-3 !min-h-8 !px-4 !text-[0.8125rem]">
+            <Link href={quote} className="btn btn-solid ml-3 !min-h-8 !px-4 !text-[0.8125rem]">
               Get a free quote
             </Link>
           </nav>
@@ -111,7 +113,7 @@ export default function Header({ siteName, logoUrl }: { siteName?: string; logoU
           ))}
         </nav>
         <div className="wrap mt-8">
-          <Link href="/#contact" onClick={() => setIsOpen(false)} className="btn btn-solid w-full">
+          <Link href={quote} onClick={() => setIsOpen(false)} className="btn btn-solid w-full">
             Get a free quote
           </Link>
         </div>

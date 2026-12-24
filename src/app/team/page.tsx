@@ -28,7 +28,7 @@ export default async function TeamPage() {
         ]}
       />
         <PageHero
-          title="Who you'll work with"
+          title="Who you’ll work with"
           description="The people who design and build your project."
         />
         <section className="wrap py-10 md:py-14">

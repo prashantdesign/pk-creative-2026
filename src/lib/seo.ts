@@ -3,10 +3,12 @@ import type { SiteContent } from '@/types';
 // Must be the exact host Vercel serves WITHOUT redirecting (set NEXT_PUBLIC_BASE_URL to match the
 // primary domain in Vercel > Domains). If this host differs from the one that serves the page, every
 // sitemap URL and canonical redirects and Search Console reports "Page with redirect".
-export const SITE_URL = (process.env.NEXT_PUBLIC_BASE_URL || 'https://pkcreative.in')
+export const SITE_URL = (process.env.NEXT_PUBLIC_BASE_URL || 'https://www.pkcreative.in')
   .trim()
   .replace(/^http:\/\//, 'https://')
-  .replace(/\/+$/, '');
+  .replace(/\/+$/, '')
+  // The bare domain redirects to www in Vercel, so never publish it. Remove this line if that is ever switched round.
+  .replace(/^https:\/\/pkcreative\.in$/, 'https://www.pkcreative.in');
 export const SITE_NAME = 'PK Creative';
 export const DEFAULT_TITLE = 'PK Creative | Website Design, Branding & SEO Agency in India';
 export const DEFAULT_DESCRIPTION =
@@ -36,11 +38,6 @@ export const SERVICE_LINKS = [
   { label: 'Graphic Design', href: '/services/graphic-design' },
   { label: 'Social Media Management', href: '/services/social-media-management' },
   { label: 'SEO Services', href: '/services/seo' },
-];
-
-export const FOOTER_EXTRA_LINKS = [
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
 ];
 
 /** Used wherever the admin panel's business address fields are empty. */

@@ -1,4 +1,5 @@
 import React from 'react';
+import Words from '@/components/public/words';
 import Link from 'next/link';
 import type { SiteContent, WebsiteProject } from '@/types';
 import { getPublicCollection, getWorkItems } from '@/lib/server-utils';
@@ -16,7 +17,7 @@ import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd, webPageJsonLd, SERVICE_LINK
 interface Feature {
   title: string;
   description: string;
-  icon: React.ReactNode;
+  icon: React.ReactElement<{ className?: string }>;
 }
 
 interface ProcessStep {
@@ -85,7 +86,7 @@ export default async function SeoServicePage({
             <span aria-hidden>/</span>
             <span className="text-foreground" aria-current="page">{keywordTitle}</span>
           </nav>
-          <h1 className="display display-xl settle mx-auto max-w-5xl">{keywordTitle}</h1>
+          <h1 className="display display-xl settle-words mx-auto max-w-5xl"><Words text={keywordTitle} /></h1>
           <p className="settle mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-[1.3125rem]" style={{ '--i': 1 } as React.CSSProperties}>{keywordSubtitle}</p>
           <div className="settle mt-8 flex flex-wrap justify-center gap-3" style={{ '--i': 2 } as React.CSSProperties}>
             <Link href="/contact" className="btn btn-solid">Get a free quote</Link>
@@ -106,9 +107,9 @@ export default async function SeoServicePage({
           <SectionHeader title="What you get" center />
           <dl className="grid gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
             {features.map((f, i) => (
-              <div key={f.title} className="tile reveal p-7 md:p-8" style={{ '--i': i % 3 } as React.CSSProperties}>
+              <div key={f.title} className="tile spot group reveal p-7 md:p-8" style={{ '--i': i % 3 } as React.CSSProperties}>
                 <dt className="display text-[1.375rem]">
-                  <span aria-hidden className="mb-8 block text-primary [&_svg]:h-8 [&_svg]:w-8">{f.icon}</span>
+                  <span aria-hidden className="mb-5 block text-primary">{React.cloneElement(f.icon, { className: 'draw h-8 w-8' })}</span>
                   {f.title}
                 </dt>
                 <dd className="mt-2 leading-relaxed text-muted-foreground">{f.description}</dd>

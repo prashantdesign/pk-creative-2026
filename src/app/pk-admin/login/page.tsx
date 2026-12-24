@@ -99,7 +99,7 @@ export default function LoginPage() {
         <div className="mx-auto mb-4">
           <Logo />
         </div>
-        <CardTitle>Admin Access</CardTitle>
+        <CardTitle><h1>Admin Access</h1></CardTitle>
         <CardDescription>Enter your credentials to access the dashboard.</CardDescription>
       </CardHeader>
       <CardContent>

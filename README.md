@@ -23,8 +23,8 @@ npm run dev                   # http://localhost:9002
 
 1. Import the repo in Vercel (framework: Next.js is auto-detected, `vercel.json` sets the install command).
 2. Add every variable from `.env.example` under **Project → Settings → Environment Variables** (Production + Preview).
-   `NEXT_PUBLIC_BASE_URL` must be `https://pkcreative.in`.
-3. **Domains**: add `pkcreative.in` (primary) and `www.pkcreative.in`. Choose which host is primary under Vercel Domains (the site declares `https://pkcreative.in` as canonical, so make the apex primary and let Vercel redirect www to it). Do not add a second redirect in code, it can cause a loop.
+   `NEXT_PUBLIC_BASE_URL` must be `https://www.pkcreative.in`.
+3. **Domains**: add `www.pkcreative.in` (primary) and `pkcreative.in` (redirects to www). The site declares the www address as canonical; to switch, change the primary domain in Vercel and `SITE_URL` in `src/lib/seo.ts` together. Do not add a second redirect in code, it can cause a loop.
 4. Deploy. Public pages are statically generated and refresh from Firestore every 5 minutes (ISR), so admin edits go live without a redeploy.
 
 ### Contact form email
@@ -60,7 +60,7 @@ Vercel Cron on the Hobby plan only supports daily schedules; on Pro add to `verc
 
 - Per-page metadata, canonical URLs, Open Graph/Twitter cards and a generated brand share image (`/opengraph-image`).
 - JSON-LD: LocalBusiness/ProfessionalService, WebSite, WebPage, Service, FAQPage, BreadcrumbList.
-- `sitemap.xml`, `robots.txt`, web app manifest, security headers, long-term caching for static assets, `www` → apex redirect.
+- `sitemap.xml`, `robots.txt`, web app manifest, security headers, long-term caching for static assets, apex → `www` redirect (set in Vercel).
 - Dedicated service landing pages (Ahmedabad, Rajasthan, UI/UX, Branding, Graphic Design, Social Media, SEO) with internal linking.
 - Cloudinary delivery optimisation (`f_auto,q_auto`), AVIF/WebP via `next/image`.
 - Admin: dashboard with live stats and SEO health score, SEO editor with SERP preview and checklist, grouped navigation with unread badge.

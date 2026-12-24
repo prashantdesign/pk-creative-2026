@@ -158,8 +158,8 @@ export default function PrivateSettingsForm() {
           <AccordionItem value="smtp">
             <AccordionTrigger className="text-xl font-semibold">SMTP Email Server</AccordionTrigger>
             <AccordionContent className="pt-4 space-y-4">
-              <div className="flex justify-between items-center pb-2 border-b border-border/20">
-                <span className="text-sm text-muted-foreground">Configure your outgoing email settings here.</span>
+              <div className="flex justify-between items-center gap-4 pb-2 border-b border-border/20">
+                <span className="text-sm text-muted-foreground">Used when you reply to messages from this panel. Contact form emails use the SMTP values saved in Vercel, so change them there too.</span>
                 <Button
                   type="button"
                   variant="outline"

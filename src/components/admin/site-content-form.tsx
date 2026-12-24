@@ -383,6 +383,7 @@ export default function SiteContentForm() {
                   <FormItem className="space-y-4">
                       <div className="space-y-2">
                         <FormLabel>About Us Image URL</FormLabel>
+                        <p className="text-sm text-muted-foreground">Not shown in the current design. Kept in case you want it later.</p>
                         <FormControl><Input placeholder="https://..." {...field} value={field.value ?? ''} onBlur={(e) => handleUrlBlur(e, field)} /></FormControl>
                       </div>
                       <div className="space-y-2">

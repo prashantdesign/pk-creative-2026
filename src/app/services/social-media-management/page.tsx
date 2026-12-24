@@ -9,7 +9,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = buildMetadata({
   title: 'Social Media Management | Creative Content & Account Growth',
-  description: 'PK Creative offers full social media management starting at ₹10,000. Curated Instagram grids, reels video editing, content planning, and target audience engagement.',
+  description: 'Social media management starting at ₹10,000. Curated Instagram grids, reels editing, content planning and audience engagement by PK Creative.',
   path: '/services/social-media-management',
   keywords: ['social media management India', 'Instagram marketing agency', 'social media content creation'],
 });
@@ -96,7 +96,7 @@ export default async function SocialMediaManagementPage() {
     <SeoServicePage
       siteContent={siteContent}
       path="/services/social-media-management"
-      description="PK Creative offers full social media management starting at ₹10,000. Curated Instagram grids, reels video editing, content planning, and target audience engagement."
+      description="Social media management starting at ₹10,000. Curated Instagram grids, reels editing, content planning and audience engagement by PK Creative."
       keywordTitle="Social Media Management"
       keywordSubtitle="Get more from your social pages with custom visual feeds, reels video edits, and strategy planning starting at ₹10,000/month."
       introductionText={`In today's digital landscape, your social media profile acts as a second homepage. At PK Creative, we construct premium social strategies that showcase your products, room details, or services beautifully.

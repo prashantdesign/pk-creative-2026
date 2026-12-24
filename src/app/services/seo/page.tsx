@@ -9,7 +9,7 @@ export const revalidate = 300;
 
 export const metadata: Metadata = buildMetadata({
   title: 'SEO Services | Rank Higher on Google Search Results',
-  description: 'PK Creative offers complete search engine optimization (SEO) services starting at ₹10,000. On-page optimization, site speed tuning, sitemaps, and local search rankings.',
+  description: 'SEO services starting at ₹10,000 from PK Creative, Ahmedabad. On-page optimization, site speed tuning, sitemaps and local search.',
   path: '/services/seo',
   keywords: ['SEO services India', 'local SEO', 'SEO company Ahmedabad', 'on-page SEO', 'technical SEO'],
 });
@@ -96,7 +96,7 @@ export default async function SeoServicesPage() {
     <SeoServicePage
       siteContent={siteContent}
       path="/services/seo"
-      description="PK Creative offers complete search engine optimization (SEO) services starting at ₹10,000. On-page optimization, site speed tuning, sitemaps, and local search rankings."
+      description="SEO services starting at ₹10,000 from PK Creative, Ahmedabad. On-page optimization, site speed tuning, sitemaps and local search."
       keywordTitle="SEO Services"
       keywordSubtitle="Boost your search discoverability and drive organic customer leads with search-engine-optimized layouts starting at ₹10,000."
       introductionText={`Having a website is useless if no one can find it on the web. At PK Creative, we build technical search engine optimization (SEO) foundations that help people find your business on Google.

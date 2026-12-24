@@ -11,9 +11,9 @@ import { BUSINESS_ADDRESS } from '@/lib/seo';
 export const COPY = {
   heroTitle: 'Websites and brand design for businesses in Ahmedabad and Rajasthan',
   heroSubtitle:
-    "I'm Prashant. I design and build websites, logos and social posts. Websites start at ₹10,000, and you can edit them yourself.",
+    "I’m Prashant. I design and build websites, logos and social posts. Websites start at ₹10,000, and you can edit them yourself.",
   aboutText:
-    "I'm Prashant Kumar, and I run PK Creative from Ahmedabad. You talk to me directly: I learn what your business needs, design it, build it and help after it goes live. No sales team in between.",
+    "I’m Prashant Kumar, and I run PK Creative from Ahmedabad. You talk to me directly: I learn what your business needs, design it, build it and help after it goes live. No sales team in between.",
   contactTitle: 'Tell me what you need',
   contactDescription: 'Send a few lines about your business. I reply within one business day.',
   footerDescription: 'Website and brand design studio in Ahmedabad, India.',

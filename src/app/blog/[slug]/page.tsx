@@ -130,7 +130,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
           <aside className="mt-14 tone-ink rounded-[1.75rem] p-6 sm:p-10">
             <h2 className="display display-md">Want this done for you?</h2>
-            <p className="mt-2 text-muted-foreground">PK Creative builds fast websites from ₹10,000 with an admin panel and SEO basics included. Tell us what you need and get a free quote within one business day.</p>
+            <p className="mt-2 text-muted-foreground">PK Creative builds fast websites from ₹10,000 with an admin panel and SEO basics included. Tell me what you need and get a free quote within one business day.</p>
             <Link href="/contact" className="btn btn-solid mt-6">
               Get a free quote <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
@@ -151,7 +151,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                   <li key={r.href}><Link href={r.href} className="text-primary hover:underline">{r.label}</Link></li>
                 ))}
               </ul>
-              <p className="mt-4 text-sm"><Link href={`/blog/category/${cat.slug}`} className="more !text-sm"><MoreLabel>More {cat.name.toLowerCase()} guides</MoreLabel></Link></p>
+              <p className="mt-4 text-sm"><Link href={`/blog/category/${cat.slug}`} className="more !text-sm"><MoreLabel>More in {cat.name}</MoreLabel></Link></p>
             </section>
           )}
         </article>

@@ -12,7 +12,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildMetadata({
   title: 'Services | Website Design, UI/UX, Branding & SEO',
   description:
-    'Explore PK Creative services: website design in Ahmedabad and Rajasthan, UI/UX design, branding, graphic design, SEO and social media management. Websites from ₹10,000.',
+    'Website design in Ahmedabad and Rajasthan, UI/UX design, branding, graphic design, SEO and social media management. Websites from ₹10,000.',
   path: '/services',
   keywords: ['digital agency services India', 'website design services', 'branding services', 'SEO services', 'social media management'],
 });
@@ -20,11 +20,11 @@ export const metadata: Metadata = buildMetadata({
 const services = [
   { title: 'Websites, Ahmedabad', href: '/services/website-design-ahmedabad', text: 'Custom, fast websites with a built-in admin panel for Ahmedabad businesses.' },
   { title: 'Websites, Rajasthan', href: '/services/website-design-rajasthan', text: 'Booking-ready websites for hotels, homestays and local brands across Rajasthan.' },
-  { title: 'UI/UX Design', href: '/services/ui-ux-design', text: 'Screens, user flows and prototypes, planned before any code is written.' },
+  { title: 'UI/UX design', href: '/services/ui-ux-design', text: 'Screens, user flows and prototypes, planned before any code is written.' },
   { title: 'Branding', href: '/services/branding', text: 'Logo, colours, type and the rules for using them.' },
-  { title: 'Graphic Design', href: '/services/graphic-design', text: 'Packaging, print, social creatives and campaign visuals.' },
-  { title: 'Social Media Management', href: '/services/social-media-management', text: 'A content calendar, post design and publishing.' },
-  { title: 'SEO Services', href: '/services/seo', text: 'Technical and local SEO so people can find you on Google.' },
+  { title: 'Graphic design', href: '/services/graphic-design', text: 'Packaging, print, social creatives and campaign visuals.' },
+  { title: 'Social media', href: '/services/social-media-management', text: 'A content calendar, post design and publishing.' },
+  { title: 'SEO', href: '/services/seo', text: 'Technical and local SEO so people can find you on Google.' },
 ];
 
 export default async function ServicesIndexPage() {
